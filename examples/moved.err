@@ -1,0 +1,4 @@
+./main.kq:22:5: error[KQC-E250]: 'batch' has been moved
+   22 |     batch.append("third")
+      |     ^
+Compilation failure (1 error)

@@ -1,0 +1,31 @@
+program main
+
+import io
+
+enum Status { PENDING, PAID, SHIPPED }
+
+//[
+interface Labelled {
+    fn label() -> string
+}
+extension<text : S isfrom string> {
+    fn slug() -> string { return text.trim().lower().replace(" ", "-") }
+}
+extension<items : A isfrom array<T>> {
+    fn first_or(other : T) -> T { return items.len() == 0 ? other : items[0] }
+}
+extension<status : E is enum Status> implements Labelled {
+    fn label() -> string { return status == Status.SHIPPED ? "on its way" : "in preparation" }
+}
+fn tag<T isfrom Labelled>(value : T) -> string { return "[{value.label()}]" }
+//]
+
+fn main() {
+    val lines = ["Desk Lamp", "Oak Desk"]
+    val later : array<string> = []
+    io.println(later.first_or("nothing"))
+//[
+    io.println(lines.first_or("nothing").slug())
+    io.println(tag(Status.SHIPPED))
+//]
+}

@@ -1,0 +1,19 @@
+program main
+
+import io
+
+//[
+actor class Tracker extends Actor {
+    fn follow(order : int32) -> stream<string> {
+        for var step in ["packed", "on the road", "delivered"] {
+            yield "{order} {step}"
+        }
+    }
+}
+fn main() {
+    val tracker = spawn<Tracker>()
+    for await var event in tracker.follow(42) within 1000 {
+        io.println(event)
+    }
+}
+//]

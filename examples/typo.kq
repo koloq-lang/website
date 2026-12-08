@@ -1,0 +1,8 @@
+program main
+
+import io
+
+fn main() {
+    val name = "Ada"
+    io.printn("Hello, {name}!")
+}

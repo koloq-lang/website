@@ -1,0 +1,18 @@
+program main
+
+import io
+
+//[
+const VAT : int64 = 20                 // computed by the compiler
+
+fn total(prices : array<int64>) -> int64 {
+    var sum : int64 = 0                // changes
+    for var price in prices { sum += price }
+    val tax = sum * VAT /: 100         // given once; the type is inferred
+    return sum + tax
+}
+
+fn main() {
+    io.println("{total([4500, 1200, 300])}")
+}
+//]

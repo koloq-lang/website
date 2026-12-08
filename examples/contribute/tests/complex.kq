@@ -1,0 +1,22 @@
+program complex_test
+
+import test
+import complex
+
+fn test_add() {
+    val z = complex.add(complex.of(1.0, 2.0), complex.of(3.0, -1.0))
+    test.assert_eq<float64>(z.re, 4.0)
+    test.assert_eq<float64>(z.im, 1.0)
+}
+
+fn test_i_squared() {
+    val i = complex.of(0.0, 1.0)
+    test.assert_eq<float64>(complex.mul(i, i).re, -1.0)
+}
+
+fn main() -> int32 {
+    var runner : test.TestRunner = test.TestRunner()
+    runner.add("add", test_add)
+    runner.add("i squared is -1", test_i_squared)
+    return runner.run_and_report()
+}

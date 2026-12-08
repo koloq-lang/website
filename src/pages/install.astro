@@ -1,0 +1,132 @@
+---
+// Copyright (c) 2026 Koloq contributors
+// SPDX-License-Identifier: MIT OR Apache-2.0
+// The commands are checked against the installers' sources: scripts/check_install.mjs.
+import Page from '../layouts/Page.astro';
+import d from '../data/install.json';
+import r from '../data/release.json';
+// Until 1.0.0 every release is a pre-release, which the scripts take with --pre.
+const c = r.pre ? { sh: d.shPre, shRuntime: d.shRuntimePre, ps1: d.ps1Pre, ps1Runtime: d.ps1RuntimePre } : d;
+---
+<Page title="Install Koloq" description="Install the Koloq Development Kit or the Koloq Runtime on macOS, Linux or Windows, check it, update it, remove it.">
+  <div class="wrap prose doc">
+    <h1>Install</h1>
+    <p class="lead">There are two products. Install one or the other, never both.</p>
+    {r.pre && <p class="callout" data-pre>Version {r.version} is a pre-release: the scripts take it with <code>--pre</code> (<code>-Pre</code> on Windows), as below. Homebrew, scoop, winget and the <code>.deb</code> packages offer it as they are.</p>}
+    <div class="two">
+      <div class="card">
+        <h3>Koloq Development Kit</h3>
+        <p>To write programs.</p>
+        <p>The compiler, the virtual machine, the standard library, the tools and the documentation. It holds everything the runtime does.</p>
+      </div>
+      <div class="card">
+        <h3>Koloq Runtime</h3>
+        <p>To run programs only.</p>
+        <p>The virtual machine <code>kqvm</code>, <code>kqapp</code>, which installs applications, and the data of the standard library. No compiler.</p>
+      </div>
+    </div>
+    <p class="jump"><a href="#macos">macOS</a> · <a href="#linux">Linux</a> · <a href="#windows">Windows</a> · <a href="#editor">VS Code</a> · <a href="#check">Check it</a> · <a href="#update">Update</a> · <a href="#remove">Remove</a> · <a href="/download/">Download the files</a></p>
+
+    <section class="platform">
+      <h2 id="macos">macOS</h2>
+      <p>macOS 12 or later, on Apple silicon or Intel: the binaries are universal.</p>
+      <h3>Development Kit</h3>
+      <pre class="term" tabindex="0"><code>{c.sh}</code></pre>
+      <p>Or with Homebrew:</p>
+      <pre class="term" tabindex="0"><code>{d.brew}</code></pre>
+      <h3>Runtime</h3>
+      <pre class="term" tabindex="0"><code>{c.shRuntime}</code></pre>
+      <p>Or with Homebrew:</p>
+      <pre class="term" tabindex="0"><code>{d.brewRuntime}</code></pre>
+    </section>
+
+    <section class="platform">
+      <h2 id="linux">Linux</h2>
+      <p>x86_64 or arm64, with glibc 2.31 or later. Systems built on musl, such as Alpine, are not supported yet.</p>
+      <h3>Development Kit</h3>
+      <pre class="term" tabindex="0"><code>{c.sh}</code></pre>
+      <p>Or with Homebrew:</p>
+      <pre class="term" tabindex="0"><code>{d.brew}</code></pre>
+      <p>On Debian and Ubuntu, <a href="/download/">download</a> the two kit packages of your architecture, then:</p>
+      <pre class="term" tabindex="0"><code>{d.deb}</code></pre>
+      <h3>Runtime</h3>
+      <pre class="term" tabindex="0"><code>{c.shRuntime}</code></pre>
+      <p>Or with Homebrew:</p>
+      <pre class="term" tabindex="0"><code>{d.brewRuntime}</code></pre>
+      <p>On Debian and Ubuntu, with the two runtime packages:</p>
+      <pre class="term" tabindex="0"><code>{d.debRuntime}</code></pre>
+      <p><code>apt</code> keeps one product: the commands of one replace those of the other.</p>
+      <p>Homebrew, scoop, winget and the <code>.msi</code> packages hold one product too: each refuses to install while the other is installed.</p>
+    </section>
+
+    <section class="platform">
+      <h2 id="windows">Windows</h2>
+      <p>x64 or arm64, from PowerShell (Windows PowerShell 5.1, or PowerShell 7). The script needs no administrator right.</p>
+      <h3>Development Kit</h3>
+      <pre class="term" tabindex="0"><code>{c.ps1}</code></pre>
+      <p>Or with scoop, without administrator right either:</p>
+      <pre class="term" tabindex="0"><code>{d.scoopBucket}{'\n'}{d.scoop}</code></pre>
+      <p>Or with winget, which installs for the whole machine:</p>
+      <pre class="term" tabindex="0"><code>{d.winget}</code></pre>
+      <h3>Runtime</h3>
+      <pre class="term" tabindex="0"><code>{c.ps1Runtime}</code></pre>
+      <p>Or with scoop, from the same bucket:</p>
+      <pre class="term" tabindex="0"><code>{d.scoopRuntime}</code></pre>
+      <p>Or with winget:</p>
+      <pre class="term" tabindex="0"><code>{d.wingetRuntime}</code></pre>
+      <h3>By .msi</h3>
+      <p>Each product has its own <a href="/download/"><code>.msi</code></a>, for a deployment by GPO or Intune. It installs under <code>%ProgramFiles%\koloq</code>, silently with:</p>
+      <pre class="term" tabindex="0"><code>msiexec /i &lt;file&gt; /qn</code></pre>
+    </section>
+
+    <h2 id="editor">The VS Code extension</h2>
+    <p>Highlighting, completion, diagnostics as you type, and the debugger, in Visual Studio Code. Download <a href={`https://github.com/${d.vscodeRepo}/releases/download/${d.vsixTag}/${d.vsix}`}><code>{d.vsix}</code></a> from its release, <code>{d.vsixTag}</code>, then:</p>
+    <pre class="term" tabindex="0"><code>{d.code}</code></pre>
+    <p>Or, in VS Code: <em>Extensions › … › Install from VSIX…</em>. The extension will come to the Visual Studio Marketplace later.</p>
+
+    <h2 id="check">Check it</h2>
+    <p>The scripts put each version in <code>~/.koloq/toolchains/&lt;version&gt;</code>, <code>runtime-&lt;version&gt;</code> for the runtime, and the commands of the version in use in <code>~/.koloq/bin</code>. On macOS and Linux, <code>install.sh</code> tells you when that directory is missing from your <code>PATH</code>; on Windows, <code>install.ps1</code> adds it, and a new terminal sees it.</p>
+    <pre class="term" tabindex="0"><code># Development Kit
+kqc --version
+
+# Runtime
+kqvm --version</code></pre>
+    <p>Neither needs an environment variable.</p>
+
+    <h2 id="update">Update</h2>
+    <p>With the scripts, run the same command again. The new version goes beside the old one and becomes the one in use.</p>
+    <dl class="uses">
+      <div><dt>winget</dt><dd><code>winget upgrade koloq.koloq</code>, or <code>koloq.Runtime</code></dd></div>
+      <div><dt>.deb</dt><dd>Install the newer packages. The files of two versions live side by side; the commands are those of the last one.</dd></div>
+      <div><dt>.msi</dt><dd>Install the newer one: it replaces the older one of the same product.</dd></div>
+      <div><dt>Homebrew, scoop</dt><dd>As any other package they installed.</dd></div>
+    </dl>
+    <p>With the scripts, list the versions installed and switch from one to another:</p>
+    <pre class="term" tabindex="0"><code># macOS and Linux
+curl -fsSL https://koloq.org/install.sh | sh -s -- --list
+curl -fsSL https://koloq.org/install.sh | sh -s -- --use &lt;version&gt;
+
+# Windows
+& ([scriptblock]::Create((irm https://koloq.org/install.ps1))) -List
+& ([scriptblock]::Create((irm https://koloq.org/install.ps1))) -Use &lt;version&gt;</code></pre>
+    <p>A given build: <code>--version b&lt;N&gt;</code>, or <code>-Version b&lt;N&gt;</code> on Windows. It goes with <code>--runtime</code> or <code>-Runtime</code> too.</p>
+    <p>To go from the runtime to the kit, install the kit, then remove <code>runtime-&lt;version&gt;</code>.</p>
+
+    <h2 id="remove">Remove</h2>
+    <p>The version is the name <code>--list</code> gives: <code>runtime-&lt;version&gt;</code> for a runtime.</p>
+    <pre class="term" tabindex="0"><code># macOS and Linux
+curl -fsSL https://koloq.org/install.sh | sh -s -- --uninstall &lt;version&gt;
+
+# Windows
+& ([scriptblock]::Create((irm https://koloq.org/install.ps1))) -Uninstall &lt;version&gt;</code></pre>
+    <dl class="uses">
+      <div><dt>Debian and Ubuntu</dt><dd><code>sudo apt-get purge 'koloq*'</code></dd></div>
+      <div><dt>.msi</dt><dd><code>msiexec /x &lt;file&gt; /qn</code>, with the file it was installed from</dd></div>
+      <div><dt>Homebrew, scoop, winget</dt><dd>As any other package they installed.</dd></div>
+    </dl>
+    <p>What was downloaded into <code>~/.koloq/store</code> stays there; delete it if you no longer need it.</p>
+
+    <h2 id="trust">What the scripts check</h2>
+    <p>They always check the archive's SHA-256, and refuse an archive that differs. They check the signature of the sums too when <code>minisign</code> is installed; <code>--require-signature</code> (<code>-RequireSignature</code> on Windows) makes it mandatory. To check a file yourself, see <a href="/download/#check">Download</a>.</p>
+  </div>
+</Page>

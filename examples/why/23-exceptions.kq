@@ -1,0 +1,29 @@
+program main
+
+import io
+
+//[
+class OutOfStock extends Exception {
+    fn init(name : string) { super.init(); self.message = "no more {name}" }
+}
+fn take(stock : map<string, int32>, name : string) -> int32 {
+    if stock[name] == 0 { throw OutOfStock(name) }
+    return stock[name] - 1
+}
+fn report(stock : map<string, int32>, name : string) {
+    try { io.println("{name}: {take(stock, name)} left") }
+    catch (e : OutOfStock) { io.println(e.message) }
+    catch (e : KeyNotFoundException) { io.println("{name} is not sold") }
+    finally { io.println("checked {name}") }
+}
+//]
+
+fn main() {
+    val stock = { "lamp": 2, "desk": 0 }
+    val text = "nine"
+    for var name in ["lamp", "desk", "sofa"] { report(stock, name) }
+//[
+    val port = try cast<int32>(text) catch (e : TypeCastException) 8080
+//]
+    io.println("port {port}")
+}

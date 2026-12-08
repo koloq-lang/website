@@ -1,0 +1,67 @@
+---
+// Copyright (c) 2026 Koloq contributors
+// SPDX-License-Identifier: MIT OR Apache-2.0
+// The press kit: the logo , its rules, the colours and the fonts. The files are
+// public/brand/, made by brand/src/build_koloq_logo.py; never edit an SVG by hand.
+import Page from '../layouts/Page.astro';
+const files = [
+  ['koloq_logo_horizontal_dark.svg', 'The logo, on a dark background', 'dark'],
+  ['koloq_logo_horizontal_light.svg', 'The logo, on a light background', 'light'],
+  ['koloq_logo_horizontal_mono_black.svg', 'The logo in one colour, black', 'light'],
+  ['koloq_logo_horizontal_mono_white.svg', 'The logo in one colour, white', 'dark'],
+  ['koloq_mark.svg', 'The mark alone, transparent background', 'light'],
+  ['koloq_app_icon.svg', 'The mark on its tile: applications, installers, marketplaces', 'light'],
+  ['koloq_mark_mono_black.svg', 'The mark in one colour, black', 'light'],
+  ['koloq_mark_mono_white.svg', 'The mark in one colour, white', 'dark'],
+  ['koloq_card_dark.svg', 'The sharing image, dark (1200 × 630)', 'dark'],
+  ['koloq_card_light.svg', 'The sharing image, light (1200 × 630)', 'light'],
+];
+const colours = [['Cyan', '#00F0FF'], ['Cobalt', '#0052FF'], ['Violet', '#7928CA']];
+---
+<Page title="Brand — Koloq" description="The Koloq logo, its files and the rules for using it: colours, fonts, sizes, and how to write the name.">
+  <div class="wrap prose doc wide">
+    <h1>Brand</h1>
+    <p class="lead">The logo is a bar and a chevron with a thin gap between them. It reads as a K, and as the two characters <code>|&lt;</code>. Beside it, the name is always written in lower case: <strong>koloq</strong>, pronounced /ko.lɔk/.</p>
+
+    <h2 id="files">The files</h2>
+    <p>Download them as they are. Each one is an SVG drawing that depends on no font.</p>
+    <div class="brand-files">
+      {files.map(([file, what, bg]) => (
+        <figure class={'brand-file ' + bg}>
+          <a href={'/brand/' + file} download><img src={'/brand/' + file} alt={what} loading="lazy" /></a>
+          <figcaption>{what}<br /><a href={'/brand/' + file} download><code>{file}</code></a></figcaption>
+        </figure>
+      ))}
+    </div>
+    <p>Also: <a href="/brand/koloq_favicon.svg" download><code>koloq_favicon.svg</code></a> for browsers, and the Windows installer's icon, <a href="/brand/koloq_installer.ico" download><code>koloq_installer.ico</code></a>, with its source <a href="/brand/koloq_installer_icon.svg" download><code>koloq_installer_icon.svg</code></a>.</p>
+
+    <h2 id="rules">The rules</h2>
+    <ul>
+      <li>Write the name in one piece, in lower case, with its letters close together: never spaced out, never split.</li>
+      <li>The name has one colour. Do not set one of its letters apart by a colour or a shape.</li>
+      <li>The mark stands beside the name, never inside it.</li>
+      <li>Do not stretch the logo, change the colours of its gradient, or add a shadow or a bevel.</li>
+      <li>Leave around the logo at least the width of one stroke of the mark.</li>
+      <li>Smallest sizes: the mark 16 px (its gap closes, as intended), the whole logo 120 px wide.</li>
+      <li>In plain text (a terminal, a README), the logo is written <code>|&lt; koloq</code>. No Unicode character draws the mark: do not look for one.</li>
+    </ul>
+
+    <h2 id="colours">The colours</h2>
+    <p>The gradient runs at 135°, from Cyan through Cobalt to Violet. It is used on the mark, the main buttons and the accents.</p>
+    <div class="brand-colours">
+      {colours.map(([name, hex]) => <div><span style={`background:${hex}`}></span><strong>{name}</strong> <code>{hex}</code></div>)}
+    </div>
+    <pre class="term" tabindex="0"><code>linear-gradient(135deg, #00F0FF 0%, #0052FF 50%, #7928CA 100%)</code></pre>
+    <p>Pages are dark (<code>#0B0F19</code>, text <code>#F8FAFC</code>) or light (<code>#FFFFFF</code>, text <code>#0F172A</code>).</p>
+
+    <h2 id="fonts">The fonts</h2>
+    <ul>
+      <li>Titles and the name: Plus Jakarta Sans, Bold (700) and ExtraBold (800). In the logo, the name is ExtraBold, set tight (−0.045 em), and drawn as outlines.</li>
+      <li>Code: JetBrains Mono.</li>
+    </ul>
+    <p>Both are under the SIL Open Font License 1.1.</p>
+
+    <h2 id="source">The source</h2>
+    <p>The files are made by a script, <code>brand/src/build_koloq_logo.py</code> in the site's repository, from the font: change the geometry there, never in an SVG by hand. They are under MIT OR Apache-2.0, like the rest of the repository.</p>
+  </div>
+</Page>

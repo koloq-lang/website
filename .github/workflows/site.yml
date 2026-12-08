@@ -1,0 +1,97 @@
+# Copyright (c) 2026 Koloq contributors
+# SPDX-License-Identifier: MIT OR Apache-2.0
+# Builds and checks the site, and keeps it as a private artifact: the preview before the
+# repositories are public. Nothing is deployed.
+#
+# The job `examples` takes the kit and the documentation of the toolchain's newest release, a
+# pre-release included, and runs the site's examples and checks with them:
+# once per push on main, and once per release, started by hand with its tag. It waits for
+# the repository variable KOLOQ_REPO (the toolchain's owner/repo) and the secret
+# KOLOQ_READ_TOKEN (read access to that repository's contents and releases): without them it is
+# skipped on other branches, and fails on main and on a release branch. Before installing,
+# it checks the release's SHA256SUMS with minisign and the project's public key, fixed here and
+# not taken from the release: a wrong signature fails the job with nothing installed.
+name: site
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'The toolchain release to check against (b<N>); empty: the newest'
+        required: false
+permissions:
+  contents: read
+env:
+  # The project's minisign key (Koloq koloq.pub, key id 1F8B3FBE6BCF3187).
+  KOLOQ_PUBLIC_KEY: RWSHMc9rvj+LH5rGcdDZRQ53MsV97xxkrsXQzGW2TH+dWEMhiut5alYF
+concurrency:
+  group: site
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: node --test scripts/release.test.mjs
+      - run: npm run build
+      - run: node scripts/check_site.mjs dist
+      - uses: actions/upload-artifact@v6
+        with:
+          name: site
+          path: dist
+          retention-days: 7
+  examples:
+    # Without KOLOQ_REPO the job is skipped, except on main and a release branch, where it fails:
+    # a check skipped without an error there would hide that nothing was checked.
+    if: vars.KOLOQ_REPO != '' || github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/release/')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: KOLOQ_REPO and KOLOQ_READ_TOKEN are set
+        if: vars.KOLOQ_REPO == ''
+        run: |
+          echo "::error::the repository variable KOLOQ_REPO is not set: set it to the toolchain's owner/repo, and the secret KOLOQ_READ_TOKEN to a token that reads its contents and releases (Settings > Secrets and variables > Actions)"
+          exit 1
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: sudo apt-get install -y --no-install-recommends minisign >/dev/null
+      - run: scripts/ci_toolchain.test.sh
+      - name: The toolchain's newest release, signed, installed
+        id: kit
+        shell: bash  # with pipefail: a refusal of ci_toolchain.sh fails the step, not hidden by tee
+        env:
+          GH_TOKEN: ${{ secrets.KOLOQ_READ_TOKEN }}
+          TAG: ${{ inputs.tag }}
+        run: |
+          scripts/ci_toolchain.sh "${{ vars.KOLOQ_REPO }}" "$RUNNER_TEMP/kq" "$TAG" | tee -a "$GITHUB_OUTPUT"
+          echo "$RUNNER_TEMP/kq/home/bin" >> "$GITHUB_PATH"
+      - uses: actions/checkout@v6
+        with:
+          repository: ${{ vars.KOLOQ_REPO }}
+          ref: ${{ steps.kit.outputs.tag }}
+          token: ${{ secrets.KOLOQ_READ_TOKEN }}
+          path: toolchain
+          fetch-depth: 1
+          persist-credentials: false
+      - run: kqc --version
+      - run: node scripts/check_demo.mjs toolchain HEAD
+      - run: scripts/check_examples.sh
+      - run: node scripts/check_why.mjs toolchain HEAD
+      - run: node scripts/check_install.mjs toolchain HEAD
+      - name: The site with the release's documentation, every link
+        run: |
+          npm run build
+          test -d "$RUNNER_TEMP/kq/docs" || { echo "the release has no documentation archive"; exit 1; }
+          scripts/assemble_docs.sh "${{ steps.kit.outputs.version }}" "$RUNNER_TEMP/kq/docs" latest
+          node scripts/check_site.mjs dist

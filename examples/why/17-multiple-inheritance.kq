@@ -1,0 +1,25 @@
+program main
+
+import io
+
+//[
+class Priced {
+    val cents : int64
+    fn init(cents : int64) { self.cents = cents }
+    fn describe() -> string { return "{self.cents} cents" }
+}
+class Shipped {
+    fn init() {}
+    fn describe() -> string { return ", sent by post" }
+}
+class Parcel extends Priced, Shipped {
+    fn init(cents : int64) { super<Priced>.init(cents); super<Shipped>.init() }
+    fn describe() -> string { return super<Priced>.describe() + super<Shipped>.describe() }
+}
+//]
+
+fn main() {
+//[
+    io.println(Parcel(4500).describe())
+//]
+}

@@ -1,0 +1,32 @@
+program main
+
+import io
+
+//[
+interface Payable {
+    fn pay(cents : int64) -> string
+}
+abstract class Payment implements Payable {
+    fn init() {}
+    abstract fn label() -> string
+    virtual fn fee(cents : int64) -> int64 { return 0 }
+    fn pay(cents : int64) -> string { return "{self.label()}: {cents + self.fee(cents)}" }
+}
+class Card extends Payment {
+    fn init() { super.init() }
+    override fn label() -> string { return "card" }
+    override fn fee(cents : int64) -> int64 { return cents * 2 /: 100 }
+}
+//]
+
+class Transfer extends Payment {
+    fn init() { super.init() }
+    override fn label() -> string { return "transfer" }
+}
+
+fn main() {
+    val methods : array<Payable> = [Card(), Transfer()]
+//[
+    for var method in methods { io.println(method.pay(4500)) }
+//]
+}

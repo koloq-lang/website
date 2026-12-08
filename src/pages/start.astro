@@ -1,0 +1,27 @@
+---
+// Copyright (c) 2026 Koloq contributors
+// SPDX-License-Identifier: MIT OR Apache-2.0
+// The index of the tutorial: its steps are in src/data/tutorial.mjs, its text in the published docs.
+import Page from '../layouts/Page.astro';
+import { href, root, short, steps } from '../data/tutorial.mjs';
+const code = (t: string) => t.replace(/`([^`]+)`/g, '<code>$1</code>');
+const time = (m: number) => m >= 60 ? `${Math.floor(m / 60)} h ${String(m % 60).padStart(2, '0')}` : `${m} min`;
+const total = (list: any[]) => time(list.reduce((n, s) => n + s[4], 0));
+const parts = [['short', 'The short path', 'Steps 0 to 5 are enough to write, test, debug and document a program.', 0, short],
+  ['further', 'Going further', 'Read them in order, or pick one: each starts from the state the step before delivers.', short, steps.length]];
+---
+<Page title="Get started — Koloq" description="The tutorial of Koloq: one application, built step by step, from a first function to an installed package.">
+  <div class="wrap prose doc start">
+    <h1>Get <span class="grad">started</span></h1>
+    <p class="lead">One application, <code>shop</code>, the order book of <a href="/why/">Why</a>, built step by step: from a function that adds up an order to a package that serves its orders over HTTP and installs with <code>kqapp</code>. Each step ends on a program that builds and passes its tests, so you can start at any of them.</p>
+    <p>You need the toolchain: <a href="/install/">install it</a> first, or let step 0 guide you.</p>
+    {parts.map(([id, title, text, from, to]: any) => <>
+      <h2 id={id}>{title} <span class="time">{total(steps.slice(from, to))}</span></h2>
+      <p>{text}</p>
+      <ol class="steps" start={from}>
+        {steps.slice(from, to).map(([page, name, learn, tool, m]: any) => <li><a href={href(page)}>{name}</a> <span class="time">{time(m)}</span><p set:html={code(learn)} /><p class="tool" set:html={code(tool)} /></li>)}
+      </ol>
+    </>)}
+    <p>The tutorial is part of the documentation, versioned with the toolchain: <a href={root}>read it there</a>, beside <a href="/docs/latest/lang/">the guide</a>.</p>
+  </div>
+</Page>

@@ -1,0 +1,26 @@
+program main
+
+import io
+
+actor class Archive extends Actor {
+    private var kept : array<string> = []
+    fn store(batch : array<string>) var { self.kept.extend(batch) }
+    fn priced(prices : frozen map<string, int64>) -> int64 {
+        var sum : int64 = 0
+        for var name in self.kept { sum += prices[name] }
+        return sum
+    }
+}
+fn main() {
+    val archive = spawn<Archive>()
+//[
+    val table : map<string, int64> = { "lamp": 4500, "desk": 24900 }
+    val prices = freeze table
+    var batch = ["lamp", "desk"]
+    archive.store(clone batch)            // a copy: batch may still be changed
+    batch.append("lamp")
+    archive.store(mov batch)              // given away: batch is not used again
+    val total = await archive.priced(prices)     // the same map, not copied
+    io.println("{total}")
+//]
+}

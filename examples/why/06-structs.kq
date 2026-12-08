@@ -1,0 +1,19 @@
+program main
+
+import io
+import collections
+
+//[
+struct Address { street : string, city : string }
+
+fn main() {
+    val home : struct Address = { street: "1 Main St", city: "Lyon" }
+    var work = home                    // a copy
+    work.street = "8 Station Rd"
+    io.println("{home.street}, {home == work}")
+
+    var visited = collections.Set<struct Address>()
+    for var stop in [home, work, home] { _ = visited.add(stop) }
+    io.println("{visited.len()} addresses")
+}
+//]

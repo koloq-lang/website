@@ -1,0 +1,40 @@
+program main
+
+import io
+
+//[
+typedef Result<T> variant<struct Ok { value : T }, struct Err { message : string }>
+
+class Cache<K, V> {
+    private var entries : map<K, V> = {}
+    fn init() {}
+    fn get(key : K, load : fn(K) -> Result<V>) var -> Result<V> {
+        if key in self.entries { return Result.Ok { value: self.entries[key] } }
+        val loaded = load(key)
+        if loaded is Result.Ok { self.entries[key] = loaded.value }
+        return loaded
+    }
+}
+//]
+
+fn price_of(name : string) -> Result<int64> {
+    io.println("loading {name}")
+    if name == "lamp" {
+        return Result.Ok { value: 4500 }
+    }
+    return Result.Err { message: "no article {name}" }
+}
+
+fn main() {
+//[
+    var prices = Cache<string, int64>()
+    for var name in ["lamp", "lamp", "sofa"] {
+        val price = prices.get(name, price_of)
+//]
+        val text = match (price) {
+            Result.Ok: "{name}: {price.value}"
+            Result.Err: price.message
+        }
+        io.println(text)
+    }
+}

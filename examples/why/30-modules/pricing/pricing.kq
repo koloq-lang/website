@@ -1,0 +1,19 @@
+//[
+module pricing
+//]
+
+//[
+/#
+The price of an order line, in cents.
+
+@param cents     The price of one article.
+@param quantity  How many of them.
+@returns         The total, reduced by 10% from ten articles.
+#/
+export fn line(cents : int64, quantity : int64) -> int64 {
+    return discount(cents * quantity, quantity)
+}
+//]
+fn discount(total : int64, quantity : int64) -> int64 {   // private to the module
+    return quantity >= 10 ? total - total /: 10 : total
+}

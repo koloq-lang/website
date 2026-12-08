@@ -1,0 +1,21 @@
+---
+// Copyright (c) 2026 Koloq contributors
+// SPDX-License-Identifier: MIT OR Apache-2.0
+// The articles are in src/data/news.mjs.
+import Page from '../../layouts/Page.astro';
+import { articles, ready } from '../../data/news.mjs';
+---
+<Page title="News — Koloq" description="What is new in Koloq: releases and what they change." draft={!articles.some(ready)}>
+  <div class="wrap prose doc news">
+    <h1>News</h1>
+    <ul class="articles">
+      {articles.map((a) => (
+        <li class="card">
+          <p class="when">{a.date || 'Date to come'} · build {a.tag}</p>
+          <h2><a href={`/news/${a.slug}/`}>{a.title}</a></h2>
+          <p>{a.summary}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</Page>

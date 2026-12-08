@@ -1,0 +1,51 @@
+---
+// Copyright (c) 2026 Koloq contributors
+// SPDX-License-Identifier: MIT OR Apache-2.0
+// From the RC1 release note: no performance figure
+// before the RC1's own measures. The build and the date are filled in at the cut, in src/data/news.mjs.
+import Page from '../../layouts/Page.astro';
+import { articles, ready } from '../../data/news.mjs';
+import d from '../../data/install.json';
+const a = articles.find((x) => x.slug === 'rc1')!;
+---
+<Page title={`${a.title} — Koloq`} description={a.summary} draft={!ready(a)}>
+  <article class="wrap prose doc news" data-unfinished={ready(a) ? undefined : true}>
+    <p class="when">{a.date || 'Date to come'} · build {a.tag}</p>
+    <h1>{a.title}</h1>
+    <p class="lead">{a.summary}</p>
+
+    <h2 id="what">What a release candidate is</h2>
+    <p>The language, the binary format and the standard library's API of {a.version} are the ones 1.0.0 is meant to ship. What changes before 1.0.0 is a fix. It is a pre-release: the install scripts take it with <code>--pre</code>.</p>
+    <pre class="term" tabindex="0"><code># macOS and Linux
+{d.shPre}
+
+# Windows
+{d.ps1Pre}</code></pre>
+    <p>Homebrew, scoop, winget, the <code>.deb</code> packages and the <code>.msi</code> offer it too: see <a href="/install/">Install</a> and <a href="/download/">Download</a>.</p>
+
+    <h2 id="betas">If you used a beta</h2>
+    <p><strong>Every package and application built by a beta is refused</strong>, with a message that says it is to be rebuilt. The identity a built package carries is now <code>koloq-1+f8;1.0.0-rc.1</code>, and a 1.x runtime will run what an older 1.x built.</p>
+    <ul>
+      <li>Rebuild a package with <code>koloq build</code>.</li>
+      <li>Reinstall an application <code>kqapp</code> installed: <code>kqapp upgrade &lt;name&gt;</code>, or <code>kqapp install --force</code>.</li>
+    </ul>
+
+    <h2 id="names">The names</h2>
+    <p>The files are named after the project. The kit is <code>koloq-&lt;version&gt;-&lt;target&gt;</code>, the runtime alone <code>koloq-runtime-&lt;version&gt;-&lt;target&gt;</code>, and the SBOM <code>koloq-&lt;version&gt;.spdx.json</code>. The two products show as <strong>Koloq Development Kit</strong> and <strong>Koloq Runtime</strong>, and Homebrew, scoop and winget offer both. The machine and the tools say Koloq too.</p>
+
+    <h2 id="changes">What changes</h2>
+    <ul>
+      <li>The standard library's public API is cleaned: internals are no longer exported, what was declared without effect is gone, types agree between modules, and there is one certificate type.</li>
+      <li>The compiler is stricter where the language said so: a method that is not <code>var</code> changes nothing of <code>self</code>, <code>nil</code> never goes into an array or a map, an address goes only into a pointer of its very type, and the branches of <code>?:</code> need a common type.</li>
+      <li>A second <code>await</code> on the same future raises an <code>ActorException</code>, which a <code>try</code> catches.</li>
+      <li><code>kqapp</code>'s launchers leave the standard library to the VM, and never replace a file they did not write.</li>
+      <li><code>net.websocket</code>: the time limit of <code>connect</code> covers the opening only, and <code>receive(timeout_ms)</code> waits at most that long.</li>
+      <li>The debugger and the VM no longer race.</li>
+      <li>The VM builds without a single warning under gcc and clang.</li>
+    </ul>
+    <p>Some of these break code that built with a beta. The full list, change by change, is in the <code>CHANGELOG.md</code> of the release.</p>
+
+    <h2 id="next">Next</h2>
+    <p>New to Koloq? <a href="/start/">The tutorial</a> builds one application step by step, and <a href="/why/">Why</a> shows the language by its code. The VS Code extension, <code>{d.vsix}</code>, has its own release: see <a href="/install/#editor">Install</a>.</p>
+  </article>
+</Page>

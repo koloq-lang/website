@@ -1,0 +1,29 @@
+program main
+
+import io
+
+enum Status { PENDING, PAID, SHIPPED }
+
+//[
+fn discount(quantity : int32, member : bool) -> int32 {
+    return match (quantity) {
+        0: 0
+        1..10 if member: 5
+        1..10: 2
+        _: 10
+    }
+}
+fn next_step(order : tuple<enum Status, bool>) -> string {
+    match (order) {
+        (Status.PENDING, _): return "ask for the payment"
+        (Status.PAID, true): return "ship"
+        _: return "wait"
+    }
+}
+//]
+
+fn main() {
+    io.println("4 for a member: {discount(4, true)}%, 12: {discount(12, false)}%")
+    io.println("paid, in stock: {next_step((Status.PAID, true))}")
+    io.println("paid, not in stock: {next_step((Status.PAID, false))}")
+}

@@ -1,0 +1,2 @@
+Pickup { shop: "Lyon" }: 0
+Post { city: "Paris", express: true }: 900

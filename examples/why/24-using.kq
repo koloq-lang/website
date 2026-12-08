@@ -1,0 +1,26 @@
+program main
+
+import io
+
+//[
+class Transaction implements Closeable {
+    private var done : bool = false
+    fn init() {}
+    fn commit() var { self.done = true }
+    fn close() var { io.println(self.done ? "committed" : "rolled back") }
+}
+fn save(total : int64) -> bool {
+    using (transaction = Transaction()) {
+        if total <= 0 { return false }          // closed here too
+        transaction.commit()
+    }
+    return true
+}
+//]
+
+fn main() {
+//[
+    io.println("{save(4500)}")
+    io.println("{save(0)}")
+//]
+}

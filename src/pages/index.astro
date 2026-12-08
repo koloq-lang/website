@@ -1,0 +1,193 @@
+---
+// Copyright (c) 2026 Koloq contributors
+// SPDX-License-Identifier: MIT OR Apache-2.0
+import Page from '../layouts/Page.astro';
+import Example from '../components/Example.astro';
+import catalog from '../data/catalog.json';
+import counts from '../data/counts.json';
+const guide = '/docs/latest/lang/guide/';
+---
+<Page title="Koloq — a simple language for any project, with concurrency built in" description="Koloq is a simple, object-oriented, general-purpose language that runs anywhere. It is typed and compiled, with a standard library and every tool in one kit, and actors when you need concurrency.">
+  <div class="wrap hero">
+    <div>
+      <h1>A simple language for any project. <span class="grad">Concurrency built in.</span></h1>
+      <p class="lead">Koloq is a general-purpose language: object-oriented, typed and compiled, and it runs on macOS, Linux and Windows. The standard library and every tool come in one kit. When you need concurrency, actors are part of the language.</p>
+      <div class="buttons">
+        <a class="button main" href="/install/">Get started</a>
+        <a class="button" href="/why/">Why Koloq</a>
+      </div>
+      <p class="note badge">Beta: 1.0 is being prepared. For macOS, Linux and Windows.</p>
+    </div>
+    <Example name="tasks" />
+  </div>
+
+  <section>
+    <div class="wrap">
+      <h2>Easy to learn</h2>
+      <p class="intro">The program above reads a JSON file and prints a to-do list. Its types are inferred, and checked before it runs. There is no class to write and nothing more to install: files and JSON are in the kit.</p>
+      <div class="pair">
+        <div>
+          <h3>A project in two commands</h3>
+          <p>One tool creates the project, builds it, tests it and runs it. What it creates already runs.</p>
+          <pre class="term" tabindex="0"><code>$ koloq new hi
+Created application 'hi' (kq) at /home/ada/hi
+$ cd hi
+$ koloq run
+   Compiling hi 0.1.0
+Hello, world!</code></pre>
+        </div>
+        <div>
+          <h3>Errors that point to the fix</h3>
+          <p>The compiler shows the line, the column, and the name you probably meant.</p>
+          <Example name="typo" from={5} />
+        </div>
+      </div>
+      <p>The guide has {counts.chapters} chapters: the language, then the standard library. The toolchain's own checks run its examples, except those marked otherwise. <a href="/docs/latest/lang/">Read the guide</a></p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Complete from day one</h2>
+      <h3>{counts.modules} modules, core included</h3>
+      <p class="intro">Reading a file, calling an API, storing in a database, signing a token: the standard library has the module. <a href="/docs/latest/stdlib/">See them all</a></p>
+      <div class="cards">
+        {catalog.domains.map((d) => (
+          <div class="card">
+            <h4>{d.name} <span class="count">{d.modules.length}</span></h4>
+            <p class="modules">{d.modules.map((m) => <><code>{m}</code>{' '}</>)}</p>
+          </div>
+        ))}
+      </div>
+      <h3 class="after">The tools come with it</h3>
+      <p class="intro">Every tool below but the virtual machine is written in Koloq, the compiler included: it compiles itself.</p>
+      <dl class="tools">
+        {catalog.tools.map((t) => <div><dt><code>{t.name}</code></dt><dd>{t.does}</dd></div>)}
+      </dl>
+      <p>An extension for Visual Studio Code uses them in the editor.</p>
+      <p>For coding assistants, <code>koloq mcp</code> serves the compiler and the guide over MCP, and the kit ships skills that teach an agent the language and its tools. <a href={guide + 'appendix-k-koloq-mcp.html'}>Guide: koloq mcp</a></p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>What you can build</h2>
+      <div class="pair">
+        <div>
+          <h3>A web service</h3>
+          <p>This is the whole program: a server that answers in JSON. Each connection is served in an actor of its own, so a slow client does not hold the others. <a href="/docs/latest/stdlib/guide/80-net.http.html">Guide: net.http</a></p>
+          <Example name="serve" />
+        </div>
+        <div>
+          <h3>And more</h3>
+          <dl class="uses">
+            <div><dt>Command-line tools</dt><dd>Options, colours, prompts, files and processes: <code>cli</code>, <code>term</code>, <code>process</code>.</dd></div>
+            <div><dt>Terminal applications</dt><dd>Windows, menus and forms in a terminal: <code>tui</code>.</dd></div>
+            <div><dt>Network services</dt><dd>HTTP, WebSocket and TLS servers, with a database behind: <code>net</code>, <code>db</code>.</dd></div>
+            <div><dt>Assistants and agents</dt><dd>Conversations, tools the model calls, MCP servers: <code>ai</code>, <code>mcp</code>.</dd></div>
+          </dl>
+          <h3>Talk to a language model</h3>
+          <p>One interface for every provider, and a scripted model for your tests, without a network or a key. <code>ai</code> is experimental: it may change between versions. <a href="/docs/latest/stdlib/guide/133-ai.html">Guide: ai</a></p>
+          <Example name="ask" from={7} />
+        </div>
+      </div>
+      <div class="pair">
+        <div>
+          <h3>Ship it as one file</h3>
+          <p>A package holds the program, and its author can sign it. <code>kqapp</code> installs its command; from a URL, it asks for a checksum or the signer's key. <a href={guide + 'appendix-j-kqapp.html'}>Guide: kqapp</a></p>
+          <pre class="term" tabindex="0"><code>$ koloq pack
+   Compiling hi 0.1.0
+      Packed hi 0.1.0 (release) -> /home/ada/hi/target/pack/hi-0.1.0.kqp
+             sha256:e56a649b0976aa3b…
+$ kqapp install target/pack/hi-0.1.0.kqp
+   Installed hi 0.1.0 -> /home/ada/.koloq/installs/hi/0.1.0-e56a649b0976aa3b
+   hi  /home/ada/.koloq/bin/hi
+$ hi
+Hello, world!</code></pre>
+        </div>
+        <div>
+          <h3>Where it runs</h3>
+          <dl class="uses">
+            <div><dt>macOS</dt><dd>Apple silicon and Intel</dd></div>
+            <div><dt>Linux</dt><dd>x86_64 and arm64</dd></div>
+            <div><dt>Windows</dt><dd>x86_64 and arm64</dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Concurrent and safe</h2>
+      <div class="pair">
+        <div>
+          <h3>No shared memory, no locks</h3>
+          <p>An actor owns its state and handles one message at a time. <code>await</code> and <code>async</code> are operators on a call: no function has a colour. <a href={guide + '38-actors-overview.html'}>Guide: actors</a></p>
+          <Example name="counter" />
+        </div>
+        <div>
+          <h3>Mistakes caught before they run</h3>
+          <p>What crosses to another actor is copied or handed over, and you write which: <code>clone</code> or <code>mov</code>. Use a value after giving it away, and the program does not compile. <a href={guide + '42-data-passing-move.html'}>Guide: data passing</a></p>
+          <Example name="moved" from={17} />
+        </div>
+      </div>
+      <div class="cards">
+        <div class="card">
+          <h4>A malformed file is refused</h4>
+          <p>The virtual machine verifies every executable and library it loads. <a href="/docs/latest/kqa/format/kqx.html">The executable format</a></p>
+        </div>
+        <div class="card">
+          <h4>Limit what a program may touch</h4>
+          <p>Under <code>kqvm --limit system,process</code>, a program is refused files, network and processes. It is not a sandbox: for code you do not trust, use the system's isolation too.</p>
+        </div>
+        <div class="card">
+          <h4>Secrets stay where they are</h4>
+          <p>An installed command takes a secret by reference, from a password manager or a file: <code>kqapp</code> never writes its value. <a href={guide + 'appendix-j-kqapp.html'}>Guide: kqapp</a></p>
+        </div>
+        <div class="card">
+          <h4>Actors across machines</h4>
+          <p>Links between nodes carry messages, over TLS from one machine to another: the building block of a cluster runtime, rather than an application's API. <a href="/docs/latest/stdlib/guide/141-net.link.html">Guide: net.link</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Next: from one core <span class="grad">to many machines</span></h2>
+      <p class="intro">Koloq Actor Mesh is coming after 1.0: a runtime, built on Koloq, that will place, supervise and move actors across machines, and resume resident actors on another node after a crash. A call to an actor will be written the same way, local or remote.</p>
+      <div class="buttons">
+        <a class="button" href="/mesh/">What Actor Mesh will bring</a>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Build the ecosystem with us</h2>
+      <p class="intro">The language and its standard library are here. What Koloq needs now is libraries: web frameworks, numerical computing, data, graphics, games, bindings to the C libraries you already use. Pick one, write it, and publish it in the official index.</p>
+      <div class="cards">
+        <div class="card">
+          <h4>Libraries we'd love</h4>
+          <p>A list by domain: what the standard library already does, what is missing, and how hard each library would be. <a href="/ecosystem/">The ecosystem</a></p>
+        </div>
+        <div class="card">
+          <h4>Publish your first library</h4>
+          <p>From an empty folder to the official index, one step at a time, each command ready to copy. <a href="/contribute/">Contribute</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="end">
+    <div class="wrap">
+      <h2>Write your first program</h2>
+      <p class="intro">Install the Koloq Development Kit, create a project, run it.</p>
+      <div class="buttons">
+        <a class="button main" href="/install/">Get started</a>
+        <a class="button" href="/docs/latest/lang/">Read the guide</a>
+      </div>
+    </div>
+  </section>
+</Page>

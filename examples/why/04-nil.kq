@@ -1,0 +1,25 @@
+program main
+
+import io
+
+//[
+class Address {
+    val city : string
+    fn init(city : string) { self.city = city }
+}
+class Customer {
+    val address : Address          // an object, or nil
+    fn init(address : Address) { self.address = address }
+}
+fn city_of(customer : Customer) -> string {
+    return customer?.address?.city ?? "unknown"
+}
+//]
+
+fn main() {
+//[
+    io.println(city_of(Customer(Address("Lyon"))))
+    io.println(city_of(Customer(nil)))
+    io.println(city_of(nil))
+//]
+}

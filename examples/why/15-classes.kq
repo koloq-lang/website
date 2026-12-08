@@ -1,0 +1,27 @@
+program main
+
+import io
+
+//[
+class Article {
+    static var created : int32 = 0
+    val name : string
+    private var stock : int32
+
+    fn init(name : string, stock : int32) {
+        self.name = name
+        self.stock = stock
+        Article.created += 1
+    }
+    fn available() -> int32 { return self.stock }
+    fn take(quantity : int32) var { self.stock -= quantity }
+}
+//]
+
+fn main() {
+//[
+    var lamp = Article("lamp", 5)
+    lamp.take(3)
+    io.println("{lamp.available()} left, {Article.created} article")
+//]
+}

@@ -1,0 +1,23 @@
+program main
+
+import io
+
+//[
+typedef Delivery variant<
+    struct Pickup { shop : string },
+    struct Post { city : string, express : bool }>
+
+fn cost(delivery : Delivery) -> int64 {
+    return match (delivery) {
+        Delivery.Pickup: 0
+        Delivery.Post: delivery.express ? 900 : 400
+    }
+}
+
+fn main() {
+    val pickup : Delivery = Delivery.Pickup { shop: "Lyon" }
+    val post : Delivery = Delivery.Post { city: "Paris", express: true }
+    io.println("{pickup}: {cost(pickup)}")
+    io.println("{post}: {cost(post)}")
+}
+//]

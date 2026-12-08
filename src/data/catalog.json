@@ -1,0 +1,31 @@
+{
+  "domains": [
+    { "name": "Files and I/O", "modules": ["io", "io.file", "io.fmt", "io.lines", "io.stream", "fs", "fs.temp", "fs.watch", "path", "compress"] },
+    { "name": "Network", "modules": ["net", "net.addr", "net.dns", "net.http", "net.link", "net.mail", "net.oauth", "net.smtp", "net.socket", "net.sse", "net.tls", "net.url", "net.websocket"] },
+    { "name": "Formats and data", "modules": ["encoding.binary", "encoding.codecs", "encoding.csv", "encoding.html", "encoding.ini", "encoding.json", "encoding.jsonrpc", "encoding.markdown", "encoding.mime", "encoding.ndjson", "encoding.pem", "encoding.toml", "encoding.xml", "encoding.yaml", "serialize", "template", "db"] },
+    { "name": "Text and languages", "modules": ["text", "regex", "unicode", "convert", "locale", "i18n"] },
+    { "name": "Numbers and collections", "modules": ["math", "bigint", "decimal", "random", "stats", "collections", "iter", "sort", "func", "bytes"] },
+    { "name": "Security and identity", "modules": ["crypto", "crypto.cipher", "crypto.jwt", "crypto.kdf", "crypto.pkey", "crypto.sign", "crypto.x509", "hash", "uuid"] },
+    { "name": "System and time", "modules": ["os", "os.signal", "env", "process", "sys", "time", "datetime", "appdata", "config", "resources", "runtime", "kqp", "semver"] },
+    { "name": "Command line and terminal", "modules": ["cli", "term", "tui", "shell", "log"] },
+    { "name": "Tests", "modules": ["test", "test.bench", "test.clock", "test.fixture"] },
+    { "name": "AI and assistants", "modules": ["ai", "ai.acp", "ai.schema", "ai.testing", "mcp"] },
+    { "name": "Language and actors", "modules": ["root", "stdext", "lang.actor", "lang.dynlib", "lang.ffi", "lang.gc", "lang.reflect", "lang.rtti"] }
+  ],
+  "tools": [
+    { "name": "koloq", "does": "creates, builds, runs and tests a project, and manages its dependencies" },
+    { "name": "kqc", "does": "compiles sources to an executable or a library" },
+    { "name": "kqvm", "does": "runs them: the virtual machine, in portable C", "outside": true },
+    { "name": "koloq repl", "does": "tries code line by line" },
+    { "name": "koloq dbg", "does": "debugs a program, step by step" },
+    { "name": "koloq prof", "does": "shows where a program spends its time" },
+    { "name": "koloq lsp", "does": "gives an editor completion, navigation and diagnostics" },
+    { "name": "koloq doc", "does": "turns doc comments and guides into a documentation site" },
+    { "name": "kqapp", "does": "installs and runs a packaged application" },
+    { "name": "koloq mcp", "does": "gives a coding assistant the compiler and the guide" },
+    { "name": "kqa", "does": "assembles NXA, the low-level language" },
+    { "name": "kql", "does": "links objects and libraries" },
+    { "name": "kqdis", "does": "disassembles what the compiler made" }
+  ],
+  "internal": ["koloq check", "koloq cldr"]
+}

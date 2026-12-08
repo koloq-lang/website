@@ -1,0 +1,14 @@
+program main
+
+import io
+import ai
+import ai.testing
+
+fn main() {
+    var model = ai.testing.MockModel()
+    model.add_text("An actor is an object with a mailbox.")
+
+    var chat = ai.Chat(system="Answer in one sentence.")
+    chat.user("What is an actor?")
+    io.println(model.complete(chat).text())
+}

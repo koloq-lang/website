@@ -1,0 +1,21 @@
+program main
+
+import io
+
+//[
+fn price(cents : int64, quantity : int64 = 1, discount : int64 = 0) -> int64 {
+    fn reduced(amount : int64) -> int64 {
+        return amount - amount * discount /: 100
+    }
+    return reduced(cents * quantity)
+}
+fn price(name : string) -> int64 {
+    return name == "lamp" ? price(4500) : 0
+}
+
+fn main() {
+    io.println("{price(4500, 2)}")
+    io.println("{price(4500, discount=10)}")
+    io.println("{price("lamp")}")
+}
+//]

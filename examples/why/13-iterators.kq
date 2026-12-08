@@ -1,0 +1,25 @@
+program main
+
+import io
+
+//[
+fn pages<T>(items : array<T>, size : int32) -> iterator<array<T>> {
+    var page : array<T> = []
+    for var item in items {
+        page.append(item)
+        if page.len() == size { yield page; page = [] }
+    }
+    if page.len() > 0 { yield page }
+}
+class Orders implements Iterable<int32> {
+    fn init() {}
+    fn iter() -> iterator<int32> { yield 41; yield 42 }
+}
+//]
+
+fn main() {
+//[
+    for var page in pages(["lamp", "desk", "sofa"], 2) { io.println("{page}") }
+    for var id in Orders() { io.println("order {id}") }
+//]
+}

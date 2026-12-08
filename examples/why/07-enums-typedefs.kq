@@ -1,0 +1,20 @@
+program main
+
+import io
+
+//[
+typedef OrderId int64
+typedef CustomerId int64
+typealias Lines map<string, int32>
+enum Status { PENDING = 1, PAID, SHIPPED = 10 }
+
+fn summary(id : OrderId, lines : Lines, status : enum Status) -> string {
+    return "order {id}: {lines.len()} lines, {status}"
+}
+
+fn main() {
+    val id : OrderId = 42
+    io.println(summary(id, { "lamp": 2, "desk": 1 }, Status.PAID))
+    io.println("{id is OrderId} {id is CustomerId} {cast<int32>(Status.SHIPPED)}")
+}
+//]

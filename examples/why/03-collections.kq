@@ -1,0 +1,19 @@
+program main
+
+import io
+
+fn main() {
+//[
+    var stock = { "lamp": 5, "desk": 1 }
+    val order = [("lamp", 2), ("desk", 1)]     // an array of tuples
+
+    for val (name, quantity) in order {
+        stock[name] -= quantity
+    }
+    val (first, _) = order[0]
+    io.println("first line: {first}")
+    for val (name, left) in stock {
+        io.println("{name}: {left}")
+    }
+//]
+}

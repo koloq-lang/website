@@ -1,0 +1,200 @@
+{
+  "example": false,
+  "tag": "b32",
+  "version": "1.0.0-rc.1",
+  "pre": true,
+  "signed": true,
+  "targets": [
+    {
+      "id": "macos-universal",
+      "system": "macOS",
+      "cpu": "Apple silicon and Intel",
+      "kit": [
+        {
+          "kind": "archive",
+          "name": "koloq-1.0.0-rc.1-macos-universal.tar.gz",
+          "size": 44908759,
+          "sha256": "a4262998a11a00cc661eba85623e4e5b02773fdaf78539b2b0ea5d6edbfeb514"
+        }
+      ],
+      "runtime": [
+        {
+          "kind": "archive",
+          "name": "koloq-runtime-1.0.0-rc.1-macos-universal.tar.gz",
+          "size": 7341981,
+          "sha256": "7dea7cd8e4f53287c6e189d15da793d082e139ee311dd8a014e1d1c6e7656918"
+        }
+      ]
+    },
+    {
+      "id": "linux-x86_64",
+      "system": "Linux",
+      "cpu": "x86_64",
+      "kit": [
+        {
+          "kind": "archive",
+          "name": "koloq-1.0.0-rc.1-linux-x86_64.tar.gz",
+          "size": 37975712,
+          "sha256": "3f3f09e1f267f9168c9d0dea89743cd7c046a36aa56d8f9619ccdd06d4dd83af"
+        },
+        {
+          "kind": "deb",
+          "name": "koloq_1.0.0-rc.1_amd64.deb",
+          "size": 1124,
+          "sha256": "4b1831100088760b7bc2e02fd47a7a20eb0f2006398a815bd21dad05deaf891d"
+        },
+        {
+          "kind": "deb",
+          "name": "koloq-1.0.0-rc.1_amd64.deb",
+          "size": 20622756,
+          "sha256": "325b6d983131856922aac20805f19508a2b9f3a9240a95c58e6f40dd77d6a516"
+        }
+      ],
+      "runtime": [
+        {
+          "kind": "archive",
+          "name": "koloq-runtime-1.0.0-rc.1-linux-x86_64.tar.gz",
+          "size": 5061611,
+          "sha256": "accfb636a410f42c8b65e73a37c416f8c6566df73ae4c5c2eb541fac5a9fb966"
+        },
+        {
+          "kind": "deb",
+          "name": "koloq-runtime_1.0.0-rc.1_amd64.deb",
+          "size": 888,
+          "sha256": "51824ca318c0bb6333b33b4b7c4a496b907f6d57423ead1bc425aeb0ec27b01a"
+        },
+        {
+          "kind": "deb",
+          "name": "koloq-runtime-1.0.0-rc.1_amd64.deb",
+          "size": 3858740,
+          "sha256": "0e6d5bf7a95016604645da48d6d0a4158c49c3a1a491d51628a1ffbb469d4caf"
+        }
+      ]
+    },
+    {
+      "id": "linux-arm64",
+      "system": "Linux",
+      "cpu": "arm64",
+      "kit": [
+        {
+          "kind": "archive",
+          "name": "koloq-1.0.0-rc.1-linux-arm64.tar.gz",
+          "size": 38952124,
+          "sha256": "9fb7435fdfce7bed7b8b76e825d81184223fa41b2ddadee2e2684a22b198fe8e"
+        },
+        {
+          "kind": "deb",
+          "name": "koloq_1.0.0-rc.1_arm64.deb",
+          "size": 1124,
+          "sha256": "b451f88fcf86f2ab1a020a60b820a952e5f3152fdd9695720f4e3f60e56d0d17"
+        },
+        {
+          "kind": "deb",
+          "name": "koloq-1.0.0-rc.1_arm64.deb",
+          "size": 21388956,
+          "sha256": "6cfe6a0b8416432d687b0b160597bbf07727d70ee6042f4b0d69c573ecb5d7d9"
+        }
+      ],
+      "runtime": [
+        {
+          "kind": "archive",
+          "name": "koloq-runtime-1.0.0-rc.1-linux-arm64.tar.gz",
+          "size": 5393558,
+          "sha256": "e9f396da267ca93b5aa40787a342e30aef6df8105348a59dd7532bc6287b964b"
+        },
+        {
+          "kind": "deb",
+          "name": "koloq-runtime_1.0.0-rc.1_arm64.deb",
+          "size": 888,
+          "sha256": "4e53d0d5c87bffbdd2a6d84e08842a5d5264c854a5bbcb89efee6735ef361c6a"
+        },
+        {
+          "kind": "deb",
+          "name": "koloq-runtime-1.0.0-rc.1_arm64.deb",
+          "size": 4112564,
+          "sha256": "9ef42d03f5b1df6c79f9e7a86ef4631c32f453c343f67da7b3d11c289cc0b3f6"
+        }
+      ]
+    },
+    {
+      "id": "windows-x86_64",
+      "system": "Windows",
+      "cpu": "x64",
+      "kit": [
+        {
+          "kind": "archive",
+          "name": "koloq-1.0.0-rc.1-windows-x86_64.zip",
+          "size": 46121779,
+          "sha256": "641a63be16e9700f076a9691cec0215226dc92fd84d9d6e7290dfe4369874c56"
+        },
+        {
+          "kind": "msi",
+          "name": "koloq-1.0.0-rc.1-windows-x86_64.msi",
+          "size": 27796268,
+          "sha256": "b261f9cee134f5021e8eec65effb8ee8a1ad3c59ece7d467d734dad52ba9487b"
+        }
+      ],
+      "runtime": [
+        {
+          "kind": "archive",
+          "name": "koloq-runtime-1.0.0-rc.1-windows-x86_64.zip",
+          "size": 4983628,
+          "sha256": "dee01433e5cd6a1fea35959502dba0997019b5854cecb08f3e0066e2b85a7d72"
+        },
+        {
+          "kind": "msi",
+          "name": "koloq-runtime-1.0.0-rc.1-windows-x86_64.msi",
+          "size": 4075520,
+          "sha256": "092f4edfe86d84659604b9ff92cc34963fa36bf0c6a8673696d818cca520d7fc"
+        }
+      ]
+    },
+    {
+      "id": "windows-arm64",
+      "system": "Windows",
+      "cpu": "arm64",
+      "kit": [
+        {
+          "kind": "archive",
+          "name": "koloq-1.0.0-rc.1-windows-arm64.zip",
+          "size": 46409299,
+          "sha256": "0b0b505f2f610330e2110e3dfc9311940aa2ee691ff0ccb650a34c880a73a8b9"
+        },
+        {
+          "kind": "msi",
+          "name": "koloq-1.0.0-rc.1-windows-arm64.msi",
+          "size": 28496684,
+          "sha256": "90972406c73c5ecbc3c730fce43684e4bda2a7665342eb1d93f87c4d4cdc2aa0"
+        }
+      ],
+      "runtime": [
+        {
+          "kind": "archive",
+          "name": "koloq-runtime-1.0.0-rc.1-windows-arm64.zip",
+          "size": 5107157,
+          "sha256": "879e3fac30efb68ac2fd30eb07febc68f249d1cae0faabc22538404218ff5467"
+        },
+        {
+          "kind": "msi",
+          "name": "koloq-runtime-1.0.0-rc.1-windows-arm64.msi",
+          "size": 4390912,
+          "sha256": "c789078cc30800e7577fda08a5df5a91f82a10949bc00b0dc8aaa4ad9c9406cb"
+        }
+      ]
+    }
+  ],
+  "common": [
+    {
+      "kind": "docs",
+      "name": "koloq-docs-1.0.0-rc.1.tar.gz",
+      "size": 6584655,
+      "sha256": "44b9d8922a144866746cf68569c2eed71f2f319256d7991d7db24899355741df"
+    },
+    {
+      "kind": "sbom",
+      "name": "koloq-1.0.0-rc.1.spdx.json",
+      "size": 5827,
+      "sha256": "8f5f81440e35c0f37acfacc2379ebb455479bcb54a82065fa619a5ea997287d3"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+---
+// Copyright (c) 2026 Koloq contributors
+// SPDX-License-Identifier: MIT OR Apache-2.0
+// The sources of a sentence of the Why page (src/data/why.mjs).
+const of = Astro.props.of.filter((s: any, i: number, all: any[]) => all.findIndex((o) => o.href === s.href) === i);
+---
+<span class="sources">{of.map((s: any) => <>{' '}<a href={s.href}>{s.label}</a></>)}</span>

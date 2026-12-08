@@ -1,0 +1,23 @@
+program main
+
+import io
+import net.http
+import encoding.json
+
+fn hello(req : net.http.Request) -> net.http.Response {
+    var body = encoding.json.json_object()
+    body.set("message", encoding.json.json_string("Hello from Koloq"))
+
+    var reply = net.http.Response(200)
+    reply.headers().set("Content-Type", "application/json")
+    reply.set_body(encoding.json.stringify(body).bytes())
+    return reply
+}
+
+fn main() {
+    var server = net.http.Server()
+    server.route(net.http.Method.GET, "/hello", hello)
+    val port = server.bind("127.0.0.1:8080")
+    io.println("listening on port {port}")
+    server.serve()
+}

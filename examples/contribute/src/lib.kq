@@ -1,0 +1,35 @@
+module complex
+
+import math
+
+/#
+A complex number, `re + im·i`.
+#/
+export struct Complex { re : float64, im : float64 }
+
+/#
+The complex number `re + im·i`.
+
+```
+val z = complex.of(3.0, 4.0)
+assert(complex.abs(z) == 5.0)
+```
+#/
+export fn of(re : float64, im : float64) -> struct Complex {
+    return { re: re, im: im }
+}
+
+/# The sum of `a` and `b`. #/
+export fn add(a : struct Complex, b : struct Complex) -> struct Complex {
+    return { re: a.re + b.re, im: a.im + b.im }
+}
+
+/# The product of `a` and `b`. #/
+export fn mul(a : struct Complex, b : struct Complex) -> struct Complex {
+    return { re: a.re * b.re - a.im * b.im, im: a.re * b.im + a.im * b.re }
+}
+
+/# The modulus of `z`, its distance to 0. #/
+export fn abs(z : struct Complex) -> float64 {
+    return math.sqrt(z.re * z.re + z.im * z.im)
+}

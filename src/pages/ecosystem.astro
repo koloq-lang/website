@@ -1,0 +1,30 @@
+---
+// Copyright (c) 2026 Koloq contributors
+// SPDX-License-Identifier: MIT OR Apache-2.0
+// The ecosystem: the call to build libraries, the wishlist (src/data/wishlist.md), and
+// the community's packages once the official index has some.
+import Page from '../layouts/Page.astro';
+import { Content as Wishlist } from '../data/wishlist.md';
+---
+<Page title="Ecosystem — Koloq" description="The libraries Koloq needs, by domain: what the standard library already does, what is missing, and how hard each library would be. Pick one and publish it.">
+  <div class="wrap prose doc wide">
+    <h1>Build the <span class="grad">ecosystem</span></h1>
+    <p class="lead">The language, its virtual machine and its standard library are here. The libraries around them are not, yet: that is where Koloq most needs contributors.</p>
+    <div class="cards">
+      <div class="card">
+        <h4>Publish a library</h4>
+        <p>From an empty folder to the official index, step by step. <a href="/contribute/">Contribute</a></p>
+      </div>
+      <div class="card">
+        <h4>Bind a C library</h4>
+        <p><code>lang.ffi</code> calls C directly: the shortest way to numerical code, images, sound and games. <a href="/docs/latest/stdlib/guide/90-lang.ffi.html">Guide: lang.ffi</a></p>
+      </div>
+      <div class="card">
+        <h4>Community packages</h4>
+        <p>The packages of the official index will be listed here, with their authors.</p>
+      </div>
+    </div>
+    <h2 id="wishlist">Libraries we'd love</h2>
+    <Wishlist />
+  </div>
+</Page>

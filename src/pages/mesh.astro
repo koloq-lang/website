@@ -1,0 +1,70 @@
+---
+// Copyright (c) 2026 Koloq contributors
+// SPDX-License-Identifier: MIT OR Apache-2.0
+// Actor Mesh: what KAM will bring, always "coming", never "available". Every
+// technical sentence is confirmed by the VM session before publication. The beta sign-up is a
+// GitHub Discussions thread that opens with the public release: this site collects nothing.
+import Page from '../layouts/Page.astro';
+---
+<Page title="Actor Mesh — Koloq" description="Koloq Actor Mesh is coming: a runtime, built on Koloq, that will place, supervise and move actors across many machines.">
+  <div class="wrap prose doc">
+    <h1>Actor Mesh: from one core <span class="grad">to many machines</span></h1>
+    <p class="lead">Koloq's actors run side by side on one machine today. Koloq Actor Mesh (KAM) will take them to many: a runtime of its own, built on Koloq, for a fleet of actors spread across machines.</p>
+    <p class="note badge">Coming after Koloq 1.0. Not available yet.</p>
+
+    <h2 id="call">The same call, local or remote</h2>
+    <p>Calling an actor on another machine will be written like calling one on the same machine. Actor Mesh will not pretend the network is not there: a call that leaves the node may fail, time out or arrive twice, and the program will be told.</p>
+
+    <h2 id="will">What it will do</h2>
+    <div class="cards">
+      <div class="card">
+        <h4>Reach any actor</h4>
+        <p>An actor will be named by an identity that does not say where it runs.</p>
+      </div>
+      <div class="card">
+        <h4>Place and supervise</h4>
+        <p>Actors will be placed on nodes, started on demand, put to sleep, stopped and supervised; resident actors will also be moved between nodes.</p>
+      </div>
+      <div class="card">
+        <h4>Survive a crash</h4>
+        <p>When its node fails, a resident actor will by default resume on another node from its last saved image.</p>
+      </div>
+      <div class="card">
+        <h4>Move live</h4>
+        <p>A resident actor will move from one node to another, even in the middle of handling a message (captured where it waits), pausing only for the move.</p>
+      </div>
+      <div class="card">
+        <h4>Protect</h4>
+        <p>Actors will be confined (each resident actor on its own, an application as a whole process), callers will be identified, and a policy will decide who may do what.</p>
+      </div>
+      <div class="card">
+        <h4>Deploy and operate</h4>
+        <p>Packages will be deployed to a cluster, and what runs there will be operated from one tool.</p>
+      </div>
+    </div>
+
+    <h2 id="forms">Two kinds of program</h2>
+    <dl class="uses">
+      <div><dt>The distributed application</dt><dd>Ordinary Koloq, whose actors call actors on other nodes. It keeps what belongs to one machine: files, native libraries, devices.</dd></div>
+      <div><dt>The resident actor</dt><dd>An actor compiled for Actor Mesh, without globals, native resources or raw pointers, so that it can be saved, moved and resumed. What it may not hold, it will ask of a service.</dd></div>
+    </dl>
+
+    <h2 id="steps">Delivered in steps</h2>
+    <p>Each step will be usable on its own, and will contain the ones before it.</p>
+    <dl class="uses">
+      <div><dt>0. One machine</dt><dd>Koloq programs talking to each other without a cluster, with JSON-RPC and MCP interfaces.</dd></div>
+      <div><dt>1. Many machines</dt><dd>The distributed application: the cluster, fixed placement, the directory, security.</dd></div>
+      <div><dt>2. Resident actors</dt><dd>Resident actors that are durable between two messages: the Actor Mesh package, services, saved images, recovery after a crash.</dd></div>
+      <div><dt>3. Live migration</dt><dd>Resident actors captured while they wait on a call, and moved live.</dd></div>
+    </dl>
+
+    <h2 id="not">What it will not do</h2>
+    <p>Actor Mesh will not create machines, containers or networks: it will use the nodes it is given. It will run without Kubernetes, and under Kubernetes it will leave to Kubernetes what Kubernetes already does. Storage will come from your infrastructure. And every Koloq program will still run without Actor Mesh: it will not be part of the language, the virtual machine or the standard library.</p>
+
+    <h2 id="beta">Try it first</h2>
+    <p>We will look for beta testers: people with a real use for actors across machines, ready to run early versions and tell us what breaks. Sign-up will be a thread in Koloq's GitHub Discussions, open to everyone. This site collects nothing.</p>
+    <div class="buttons">
+      <span class="button" aria-disabled="true">Beta sign-up opens with the public release</span>
+    </div>
+  </div>
+</Page>

@@ -1,0 +1,5 @@
+./main.kq:7:8: error[KQC-E204]: Module 'io' has no member 'printn'
+   7 |     io.printn("Hello, {name}!")
+     |        ^
+   help: did you mean `println`?
+Compilation failure (1 error)

@@ -1,0 +1,27 @@
+program main
+
+import io
+
+//[
+fn highest<T isfrom Comparable<T>>(values : array<T>) -> T {
+    var best = values[0]
+    for var value in values {
+        if value > best { best = value }
+    }
+    return best
+}
+fn add<T is numeric>(a : T, b : T) -> T { return a + b }
+
+class Price implements Comparable<Price> {
+    val cents : int64
+    fn init(cents : int64) { self.cents = cents }
+    operator < (other : Price) -> bool { return self.cents < other.cents }
+}
+//]
+
+fn main() {
+//[
+    val top = highest([Price(1200), Price(4500)])
+    io.println("{top.cents} {highest(["desk", "lamp"])} {add(1.5, 2.0)}")
+//]
+}

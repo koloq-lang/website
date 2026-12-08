@@ -1,0 +1,30 @@
+program main
+
+import io
+
+//[
+class Basket {
+    private var lines : map<string, int32> = {}
+    fn init() {}
+    operator [] (name : string) -> int32 { return name in self.lines ? self.lines[name] : 0 }
+    operator []= (name : string, quantity : int32) var { self.lines[name] = quantity }
+    operator + (other : Basket) -> Basket {
+        var sum = Basket()
+        for val (name, n) in self.lines { sum[name] = n }
+        for val (name, n) in other.lines { sum[name] = sum[name] + n }
+        return sum
+    }
+    operator string () -> string { return "{self.lines}" }
+}
+//]
+
+fn main() {
+    var morning = Basket()
+    morning["lamp"] = 2
+    var evening = Basket()
+    evening["lamp"] = 1
+//[
+    evening["desk"] = 1
+    io.println(cast<string>(morning + evening))
+//]
+}

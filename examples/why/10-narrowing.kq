@@ -1,0 +1,31 @@
+program main
+
+import io
+
+class Article {
+    val name : string
+    fn init(name : string) { self.name = name }
+}
+
+//[
+class Book extends Article {
+    val pages : int32
+    fn init(name : string, pages : int32) { super.init(name); self.pages = pages }
+}
+
+fn describe(article : Article) -> string {
+    if article is Book and article.pages > 0 {
+        return "{article.name}, {article.pages} pages"   // here article is a Book
+    }
+    return article.name
+}
+fn shown<T>(id : T) -> string { return T isfrom int ? "a number" : "a text" }
+//]
+
+fn main() {
+//[
+    io.println(describe(Book("Dune", 412)))
+    io.println(describe(Article("lamp")))
+//]
+    io.println("{shown(42)}, {shown("ORD-42")}")
+}

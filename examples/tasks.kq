@@ -1,0 +1,16 @@
+program main
+
+import io
+import io.file
+import encoding.json
+
+fn main() {
+    val text = io.file.read_file("tasks.json")
+    val tasks = encoding.json.parse(text)
+
+    for var task in tasks {
+        val mark = task["done"].as_bool() ? "x" : " "
+        val title = task["title"].as_string()
+        io.println("[{mark}] {title}")
+    }
+}

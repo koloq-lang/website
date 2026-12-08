@@ -1,0 +1,15 @@
+program main
+
+import io
+
+fn main() {
+//[
+    val reference = "ORD-2026-0042"
+    val name = "desk lamp"
+    val quantity = 3
+    val price = 1249.5
+    io.println("order {reference[9:]} of {reference[4:8]}")
+    io.println("{name:<12}|{quantity:>4}|{price:>10.2f}")
+    io.println("{price * quantity:,.2f}, discount {0.085:.1%}")
+//]
+}

@@ -1,0 +1,110 @@
+---
+// Copyright (c) 2026 Koloq contributors
+// SPDX-License-Identifier: MIT OR Apache-2.0
+// Generated from src/data/release.json, which scripts/release.mjs writes.
+import Page from '../layouts/Page.astro';
+import r from '../data/release.json';
+import d from '../data/install.json';
+const url = (name: string) => `https://github.com/koloq-lang/koloq/releases/download/${r.tag}/${encodeURIComponent(name)}`;
+const size = (n: number) => n >= 1e6 ? `${(n / 1e6).toFixed(1)} MB` : `${Math.max(1, Math.round(n / 1e3))} kB`;
+const kinds: Record<string, string> = { archive: 'Archive', deb: 'Debian package', msi: 'Windows Installer', docs: 'The documentation, in HTML', sbom: 'The software bill of materials (SPDX)' };
+const products = [['kit', 'Development Kit'], ['runtime', 'Runtime']] as const;
+---
+<Page title="Download Koloq" description="The Koloq Development Kit and the Koloq Runtime for each system, with their sizes, sums and signature." draft={r.example}>
+  <div class="wrap prose doc">
+    <h1>Download</h1>
+    {r.example && <p class="example-note" data-example><strong>This is an example.</strong> No release is public yet: the names, sizes and sums below are made up, and nothing can be downloaded.</p>}
+    <p class="lead">Version {r.version}, build {r.tag}.</p>
+    {r.pre && <p class="callout" data-pre>This version is a pre-release, to be tried before 1.0.0.</p>}
+    <dl class="uses">
+      <div><dt>Koloq Development Kit</dt><dd>To write programs: the compiler, the tools, the standard library and the documentation. It runs programs too.</dd></div>
+      <div><dt>Koloq Runtime</dt><dd>To run programs only: the virtual machine, <code>kqapp</code> and the data of the standard library.</dd></div>
+    </dl>
+    <p>Take one or the other, never both. To install with one command instead, see <a href="/install/">Install</a>.</p>
+    <p id="yours" hidden></p>
+    <p class="jump">{r.targets.map((t, i) => <>{i > 0 && ' · '}<a href={`#${t.id}`}>{t.system} {t.id.startsWith('macos') ? '' : t.cpu}</a></>)} · <a href="#every">Every system</a> · <a href="#editor">VS Code</a> · <a href="#check">Check a file</a></p>
+
+    {r.targets.map((t) => (
+      <section class="target" data-target={t.id}>
+        <h2 id={t.id}>{t.system}, {t.cpu} <span class="mine" hidden>your system</span></h2>
+        {products.map(([key, label]) => (
+          <>
+            <h3>{label}</h3>
+            <ul class="files">
+              {t[key].map((f) => (
+                <li>
+                  {r.example ? <code>{f.name}</code> : <a href={url(f.name)}><code>{f.name}</code></a>}
+                  <span class="meta">{kinds[f.kind]}, {size(f.size)}</span>
+                  <span class="sum">SHA-256 <code>{f.sha256}</code></span>
+                </li>
+              ))}
+            </ul>
+          </>
+        ))}
+      </section>
+    ))}
+    <p>The <code>.deb</code> packages go by two: one holds the files of its version, the other its commands. <a href="/install/#linux">Install</a> gives the command for both.</p>
+
+    <section class="target">
+      <h2 id="every">Every system</h2>
+      <ul class="files">
+        {r.common.map((f) => (
+          <li>
+            {r.example ? <code>{f.name}</code> : <a href={url(f.name)}><code>{f.name}</code></a>}
+            <span class="meta">{kinds[f.kind]}, {size(f.size)}</span>
+            <span class="sum">SHA-256 <code>{f.sha256}</code></span>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="target">
+      <h2 id="editor">The VS Code extension</h2>
+      <p>It has its own release, <code>{d.vsixTag}</code>: <a href={`https://github.com/${d.vscodeRepo}/releases/download/${d.vsixTag}/${d.vsix}`}><code>{d.vsix}</code></a>, for every system. <a href="/install/#editor">Install</a> says how to add it to VS Code.</p>
+    </section>
+
+    <h2 id="check">Check a file</h2>
+    <p>The release's <code>SHA256SUMS</code> lists the SHA-256 of every file{!r.example && <>: <a href={url('SHA256SUMS')}>download it</a></>}. In the directory that holds it and your file:</p>
+    <pre class="term" tabindex="0"><code># Linux
+sha256sum --ignore-missing -c SHA256SUMS
+
+# macOS
+shasum -a 256 --ignore-missing -c SHA256SUMS
+
+# Windows: compare with the sum above
+Get-FileHash -Algorithm SHA256 &lt;file&gt;</code></pre>
+    {r.signed && <>
+      <p><code>SHA256SUMS</code> is signed with the project's key, by <a href="https://jedisct1.github.io/minisign/">minisign</a>. With <code>SHA256SUMS.minisig</code>{!r.example && <> (<a href={url('SHA256SUMS.minisig')}>download it</a>)</>} beside it:</p>
+      <pre class="term" tabindex="0"><code>minisign -V -P {d.publicKey} -m SHA256SUMS</code></pre>
+    </>}
+    <p><strong>A file downloaded with a browser</strong> is held back by the system the first time. On macOS, after checking it, remove the quarantine mark with <code>xattr -dr com.apple.quarantine &lt;directory&gt;</code>; on Windows, SmartScreen asks for a confirmation.</p>
+    <p>An archive runs wherever you unpack it, with no variable: put its <code>bin</code> on your <code>PATH</code>.</p>
+  </div>
+  <script is:inline>
+    // Points at the reader's system; every other one stays on the page.
+    (async () => {
+      const ua = navigator.userAgent, data = navigator.userAgentData;
+      if (/Android|iPhone|iPad/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) return;
+      let ids = [];
+      if (/Macintosh/.test(ua)) ids = ['macos-universal'];
+      else if (/Windows/.test(ua)) {
+        ids = ['windows-x86_64', 'windows-arm64'];
+        try {
+          const { architecture } = await data.getHighEntropyValues(['architecture']);
+          if (architecture === 'x86') ids = ['windows-x86_64'];
+          if (architecture === 'arm') ids = ['windows-arm64'];
+        } catch {}
+      } else if (/Linux/.test(ua)) ids = [/aarch64|arm64/.test(ua) ? 'linux-arm64' : 'linux-x86_64'];
+      const links = ids.map((id) => {
+        const h = document.getElementById(id);
+        if (ids.length === 1) h.querySelector('.mine').hidden = false;
+        return `<a href="#${id}">${h.firstChild.textContent.trim()}</a>`;
+      });
+      if (!links.length) return;
+      const p = document.getElementById('yours');
+      p.innerHTML = (links.length === 1 ? 'Your system seems to be ' : 'Your system seems to be one of ') + links.join(' or ') + '.';
+      p.hidden = false;
+      if (ids.length === 1) document.querySelector(`[data-target="${ids[0]}"]`).classList.add('yours');
+    })();
+  </script>
+</Page>

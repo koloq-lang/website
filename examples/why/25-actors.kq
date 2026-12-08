@@ -1,0 +1,39 @@
+program main
+
+import io
+
+//[
+actor class Stock extends Actor {
+    private var left : map<string, int32> = { "lamp": 3 }
+
+    fn take(name : string) var -> bool {
+        if self.left[name] == 0 { return false }
+        self.left[name] -= 1
+        return true
+    }
+}
+actor class Shop extends Actor {
+    fn sell(stock : Stock) -> bool {
+        val sold = await stock.take("lamp")
+        return sold
+    }
+}
+//]
+
+fn main() {
+    val stock = spawn<Stock>()
+    var sales : array<future<bool>> = []
+    for var i in 0..5 {
+        val shop = spawn<Shop>()
+        val sale = async shop.sell(stock)
+        sales.append(sale)
+    }
+    var sold = 0
+//[
+    val answers = await all_responses(sales)
+//]
+    for var ok in answers {
+        if ok { sold += 1 }
+    }
+    io.println("{sold} lamps sold, of 5 asked")
+}

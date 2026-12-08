@@ -1,0 +1,29 @@
+# Koloq
+
+> Koloq is a compiled, statically typed programming language with actors built in. Programs compile to a portable bytecode that a virtual machine runs on macOS, Linux and Windows. It comes with a standard library (files, network, HTTP, JSON, databases, cryptography, AI providers and more) and its own tools: a compiler, a package manager, a debugger, a profiler, a REPL, a language server and an MCP server for coding agents.
+
+The documentation below is the one of the latest release, versioned with the toolchain. The guide and the specification also come as Markdown, in the kit's optional archive `koloq-doc-md.zip`, which `koloq mcp` reads.
+
+## Learn
+
+- [Tutorial](https://koloq.org/docs/latest/lang/tutorial/index.html): one application, built step by step, from a first function to an installed package
+- [Why Koloq](https://koloq.org/why/): the language by its code, one feature at a time, each with an example and what it prints
+- [Install](https://koloq.org/install/): the Development Kit or the Runtime, on macOS, Linux and Windows
+
+## Reference
+
+- [User guide](https://koloq.org/docs/latest/lang/index.html): the language, chapter by chapter, then the tools in its appendices
+- [Language specification](https://koloq.org/docs/latest/lang/spec/index.html): the normative rules of the language and of its executable format
+- [Standard library](https://koloq.org/docs/latest/stdlib/index.html): every module, with its API reference and its guide
+- [Format specifiers](https://koloq.org/docs/latest/lang/guide/appendix-d-format-specifiers.html): string interpolation and formatting
+
+## Tools for coding agents
+
+- [koloq mcp](https://koloq.org/docs/latest/lang/guide/appendix-k-koloq-mcp.html): the toolchain's MCP server: an agent checks and runs code, looks up the standard library and the guide, builds and tests a project, and debugs a program
+- Skills for coding agents ship with the kit: `koloq skills install --user` links them
+
+## Optional
+
+- [KQA, the assembly language](https://koloq.org/docs/latest/kqa/index.html): the bytecode's assembly language and the binary formats
+- [Download](https://koloq.org/download/): the files of the release, their SHA-256 and signature
+- [News](https://koloq.org/news/): releases and what they change

@@ -1,0 +1,28 @@
+program main
+
+import io
+import lang.reflect
+import lang.rtti
+
+class Article {
+    var name : string = "lamp"
+    var cents : int64 = 4500
+    fn init() {}
+}
+
+//[
+fn dump<T>(value : T) {
+    val object = lang.reflect.box<T>(value)
+    io.println(object.type().name())
+    for var field in object.type().fields() {
+        val content = lang.reflect.get_field(object, field.name())
+        io.println("  {field.name()} = {content.to_string()}")
+    }
+}
+//]
+
+fn main() {
+//[
+    dump(Article())
+//]
+}

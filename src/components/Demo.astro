@@ -1,0 +1,33 @@
+---
+// Copyright (c) 2026 Koloq contributors
+// SPDX-License-Identifier: MIT OR Apache-2.0
+// A block of the Why page: the useful part of a program of examples/why, what it prints, and
+// the whole program, folded.
+import { Code } from 'astro:components';
+import grammar from '../grammars/koloq.tmLanguage.json';
+import { excerpt, filesOf, whole } from '../data/demo.mjs';
+const { block: [name, title, text, chapters] } = Astro.props as { block: any };
+const prefix = '../../examples/why/';
+const raw = import.meta.glob('../../examples/why/**/*.{kq,out}', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
+const all = Object.keys(raw).map((f) => f.slice(prefix.length));
+const files = filesOf(name, all);
+const output = raw[`${prefix}${name}.out`].trimEnd();
+const lang = { ...(grammar as any), name: 'kq' };
+const themes = { light: 'github-light', dark: 'github-dark' } as const;
+const label = (c: string) => c.replace(/^\d+-/, '').replaceAll('-', ' ');
+const html = text.replace(/[<&]/g, (c: string) => (c === '<' ? '&lt;' : '&amp;')).replace(/`([^`]+)`/g, '<code>$1</code>');
+---
+<section class="demo" id={name.replace(/^\d+-/, '')}>
+  <h3><a href={`#${name.replace(/^\d+-/, '')}`}>{title}</a></h3>
+  <p><Fragment set:html={html} /></p>
+  <figure class="example">
+    {files.map((f) => <Code code={excerpt(raw[prefix + f])} lang={lang} themes={themes} defaultColor={false} />)}
+    <figcaption><p>It prints</p><pre tabindex="0"><code>{output}</code></pre></figcaption>
+  </figure>
+  <div class="more">
+    <details><summary>The whole program</summary>
+      {files.map((f) => <>{files.length > 1 && <p><code>{f.split('/').slice(1).join('/')}</code></p>}<div class="example"><Code code={whole(raw[prefix + f])} lang={lang} themes={themes} defaultColor={false} /></div></>)}
+    </details>
+    <p class="sources">Guide:{chapters.map((c: string) => <>{' '}<a href={`/docs/latest/${c.includes('.') ? 'stdlib' : 'lang'}/guide/${c}.html`}>{label(c)}</a></>)}</p>
+  </div>
+</section>

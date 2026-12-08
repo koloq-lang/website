@@ -1,0 +1,16 @@
+program main
+
+import io
+import os
+import lang.ffi
+
+//[
+fn main() {
+    val name = os.platform() == "windows" ? "ucrtbase" : "c"
+    using (libc = lang.ffi.load(name)) {
+        val abs = libc.symbol("abs", lang.ffi.CType.I32, [lang.ffi.CType.I32])
+        val result = abs.call([lang.ffi.cint(-42, lang.ffi.CType.I32)])
+        io.println("{result.as_int()}")
+    }
+}
+//]

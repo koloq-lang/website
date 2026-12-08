@@ -1,0 +1,18 @@
+---
+// Copyright (c) 2026 Koloq contributors
+// SPDX-License-Identifier: MIT OR Apache-2.0
+// A program of examples/, as scripts/check_examples.sh compiles and runs it.
+import { Code } from 'astro:components';
+import grammar from '../grammars/koloq.tmLanguage.json';
+interface Props { name: string; from?: number; to?: number; result?: boolean }
+const { name, from, to, result = true } = Astro.props;
+const files = import.meta.glob('../../examples/*', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
+const read = (ext: string) => files[`../../examples/${name}.${ext}`];
+const code = read('kq').trimEnd().split('\n').slice((from ?? 1) - 1, to).join('\n');
+const output = (read('out') ?? read('err') ?? read('http') ?? '').trimEnd();
+const lang = { ...(grammar as any), name: 'kq' };
+---
+<figure class="example">
+  <Code code={code} lang={lang} themes={{ light: 'github-light', dark: 'github-dark' }} defaultColor={false} />
+  {result && output && <figcaption><pre tabindex="0"><code>{output}</code></pre></figcaption>}
+</figure>

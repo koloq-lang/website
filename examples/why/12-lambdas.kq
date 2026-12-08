@@ -1,0 +1,18 @@
+program main
+
+import io
+
+fn main() {
+//[
+    val prices = [4500, 1200, 300]
+    val limit = 1000
+    val large = prices.filter(| p : int32 | { p >= limit })     // limit is captured
+    val total = large.reduce(0, | sum : int32, p : int32 | { sum + p })
+    io.println("{large}: {total}")
+
+    val rules = [| p : int32 | { p - 100 }, | p : int32 | { p * 9 /: 10 }]
+    var price = 4500
+    for var rule in rules { price = rule(price) }
+    io.println("{price}")
+//]
+}

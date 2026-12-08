@@ -1,0 +1,10 @@
+program main
+
+import io
+//[
+import pricing as price
+
+fn main() {
+    io.println("{price.line(4500, 12)}")
+}
+//]

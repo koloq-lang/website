@@ -1,0 +1,28 @@
+program main
+
+import io
+import time
+
+actor class Carrier extends Actor {
+    fn quote(grams : int32, ms : int64) -> int32 {
+        time.sleep(time.Duration.from_millis(ms))
+        return grams * 2
+    }
+}
+fn main() {
+    val fast = spawn<Carrier>()
+    val slow = spawn<Carrier>()
+//[
+    val first = async fast.quote(100, 0)         // both run at once
+    val second = async slow.quote(200, 50)
+    val quotes = await all_responses([first, second])
+    io.println("{quotes}")
+    val late = async slow.quote(300, 500)
+    try {
+        val price = await late within 20         // milliseconds
+        io.println("{price}")
+    } catch (e : ActorTimeoutException) {
+        io.println("too late")
+    }
+//]
+}

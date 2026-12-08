@@ -1,0 +1,24 @@
+program main
+
+import io
+
+actor class Archive extends Actor {
+    private var lines : array<string> = []
+
+    fn store(batch : array<string>) var {
+        lines.extend(batch)
+    }
+
+    fn count() -> int32 {
+        return lines.len()
+    }
+}
+
+fn main() {
+    val archive = spawn<Archive>()
+    var batch : array<string> = ["first", "second"]
+    archive.store(clone batch)  // a copy goes
+    archive.store(mov batch)    // its ownership goes
+    val n = await archive.count()
+    io.println("{n} lines stored")
+}
