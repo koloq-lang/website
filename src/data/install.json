@@ -20,6 +20,6 @@
   "vscodeRepo": "koloq-lang/vscode-koloq",
   "vscodeVersion": "0.20.0",
   "vsixTag": "v0.20.0",
-  "vsix": "vscode-koloq-0.20.0.vsix",
-  "code": "code --install-extension vscode-koloq-0.20.0.vsix"
+  "vsix": "koloq-vscode-0.20.0.vsix",
+  "code": "code --install-extension koloq-vscode-0.20.0.vsix"
 }

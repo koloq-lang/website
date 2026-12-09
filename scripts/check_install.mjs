@@ -46,7 +46,7 @@ for (const [path, texts] of Object.entries(expected)) {
 }
 if (vscodeRepo) {
   const pkg = JSON.parse(execFileSync('git', ['-C', vscodeRepo, 'show', `${vscodeRef}:package.json`], { encoding: 'utf8' }));
-  const want = { name: 'vscode-koloq', publisher: 'koloq', version: d.vscodeVersion };
+  const want = { name: 'koloq-vscode', publisher: 'koloq', version: d.vscodeVersion };
   for (const [k, v] of Object.entries(want)) if (pkg[k] !== v) { console.error(`vscode-koloq package.json: ${k} is ${JSON.stringify(pkg[k])}, not ${JSON.stringify(v)}`); bad++; }
   if (d.vsix !== `${pkg.name}-${pkg.version}.vsix` || d.vsixTag !== `v${pkg.version}` || !d.code.endsWith(d.vsix)) { console.error('install.json: vsix, vsixTag or code do not follow the extension\'s name and version'); bad++; }
 }
