@@ -23,7 +23,7 @@ python3 -m http.server 8080 -d <directory>   # http://localhost:8080
 toolchain; once the site is built, it is put in place and indexed:
 
 ```bash
-scripts/assemble_docs.sh 1.0-beta.6 <directory> latest
+scripts/assemble_docs.sh 1.0.0-rc.1 <directory> latest
 npx pagefind --site dist --glob 'docs/latest/**/*.html'
 ```
 

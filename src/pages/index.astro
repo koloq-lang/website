@@ -5,7 +5,10 @@ import Page from '../layouts/Page.astro';
 import Example from '../components/Example.astro';
 import catalog from '../data/catalog.json';
 import counts from '../data/counts.json';
+import r from '../data/release.json';
 const guide = '/docs/latest/lang/guide/';
+// The stage of the release Download offers, from its version: a release candidate, a beta, or a release.
+const stage = /-rc\./.test(r.version) ? 'Release candidate' : /beta/.test(r.version) ? 'Beta' : '';
 ---
 <Page title="Koloq — a simple language for any project, with concurrency built in" description="Koloq is a simple, object-oriented, general-purpose language that runs anywhere. It is typed and compiled, with a standard library and every tool in one kit, and actors when you need concurrency.">
   <div class="wrap hero">
@@ -16,7 +19,7 @@ const guide = '/docs/latest/lang/guide/';
         <a class="button main" href="/install/">Get started</a>
         <a class="button" href="/why/">Why Koloq</a>
       </div>
-      <p class="note badge">Beta: 1.0 is being prepared. For macOS, Linux and Windows.</p>
+      {!r.example && <p class="note badge">{stage && <><strong>{stage}:</strong> </>}<a href="/download/">Koloq {r.version}</a> is available for macOS, Linux and Windows.</p>}
     </div>
     <Example name="tasks" />
   </div>
