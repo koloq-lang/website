@@ -1,14 +1,15 @@
 # Copyright (c) 2026 Koloq contributors
 # SPDX-License-Identifier: MIT OR Apache-2.0
-# Builds and checks the site, and keeps it as a private artifact: the preview before the
-# repositories are public. Nothing is deployed.
+# Builds and checks the site. On main, the site with the newest release's documentation is
+# deployed to GitHub Pages, at koloq.org (public/CNAME), once every check has passed.
 #
 # The job `examples` takes the kit and the documentation of the toolchain's newest release, a
 # pre-release included, and runs the site's examples and checks with them:
 # once per push on main, and once per release, started by hand with its tag. It waits for
-# the repository variable KOLOQ_REPO (the toolchain's owner/repo) and the secret
-# KOLOQ_READ_TOKEN (read access to that repository's contents and releases): without them it is
-# skipped on other branches, and fails on main and on a release branch. Before installing,
+# the repository variable KOLOQ_REPO (the toolchain's owner/repo): without it the job is skipped
+# on other branches, and fails on main and on a release branch. A private toolchain repository
+# also needs the secret KOLOQ_READ_TOKEN (read access to its contents and releases); a public one
+# is read with the workflow's own token. Before installing,
 # it checks the release's SHA256SUMS with minisign and the project's public key, fixed here and
 # not taken from the release: a wrong signature fails the job with nothing installed.
 name: site
@@ -54,10 +55,10 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
-      - name: KOLOQ_REPO and KOLOQ_READ_TOKEN are set
+      - name: KOLOQ_REPO is set
         if: vars.KOLOQ_REPO == ''
         run: |
-          echo "::error::the repository variable KOLOQ_REPO is not set: set it to the toolchain's owner/repo, and the secret KOLOQ_READ_TOKEN to a token that reads its contents and releases (Settings > Secrets and variables > Actions)"
+          echo "::error::the repository variable KOLOQ_REPO is not set: set it to the toolchain's owner/repo, and, if that repository is private, the secret KOLOQ_READ_TOKEN to a token that reads its contents and releases (Settings > Secrets and variables > Actions)"
           exit 1
       - uses: actions/checkout@v6
       - uses: actions/setup-node@v6
@@ -71,7 +72,7 @@ jobs:
         id: kit
         shell: bash  # with pipefail: a refusal of ci_toolchain.sh fails the step, not hidden by tee
         env:
-          GH_TOKEN: ${{ secrets.KOLOQ_READ_TOKEN }}
+          GH_TOKEN: ${{ secrets.KOLOQ_READ_TOKEN || github.token }}
           TAG: ${{ inputs.tag }}
         run: |
           scripts/ci_toolchain.sh "${{ vars.KOLOQ_REPO }}" "$RUNNER_TEMP/kq" "$TAG" | tee -a "$GITHUB_OUTPUT"
@@ -80,7 +81,7 @@ jobs:
         with:
           repository: ${{ vars.KOLOQ_REPO }}
           ref: ${{ steps.kit.outputs.tag }}
-          token: ${{ secrets.KOLOQ_READ_TOKEN }}
+          token: ${{ secrets.KOLOQ_READ_TOKEN || github.token }}
           path: toolchain
           fetch-depth: 1
           persist-credentials: false
@@ -95,3 +96,26 @@ jobs:
           test -d "$RUNNER_TEMP/kq/docs" || { echo "the release has no documentation archive"; exit 1; }
           scripts/assemble_docs.sh "${{ steps.kit.outputs.version }}" "$RUNNER_TEMP/kq/docs" latest
           node scripts/check_site.mjs dist
+      - name: The site as it goes online
+        if: github.ref == 'refs/heads/main' && inputs.tag == ''
+        run: node scripts/check_site.mjs dist --public
+      - uses: actions/upload-pages-artifact@v5
+        if: github.ref == 'refs/heads/main' && inputs.tag == ''
+        with:
+          path: dist
+  deploy:
+    # Only main, with the newest release: a run started by hand for an older tag checks it and
+    # deploys nothing.
+    if: github.ref == 'refs/heads/main' && inputs.tag == ''
+    needs: [build, examples]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

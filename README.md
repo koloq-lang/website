@@ -69,11 +69,16 @@ checks them and the name rule.
 
 **The CI's `examples` job** installs the newest release's kit (`scripts/ci_toolchain.sh`) and
 runs the checks above with it, and the site with that release's documentation. It waits for
-the repository variable `KOLOQ_REPO` and the secret `KOLOQ_READ_TOKEN` (`.github/workflows/site.yml`).
+the repository variable `KOLOQ_REPO`; a private toolchain repository also needs the secret
+`KOLOQ_READ_TOKEN` (`.github/workflows/site.yml`).
 Before installing, it checks the release's `SHA256SUMS.minisig` with minisign and the project's
 public key, fixed in the workflow (`KOLOQ_PUBLIC_KEY`), then each archive's SHA-256: a
 wrong signature or sum fails the job with nothing installed. `scripts/ci_toolchain.test.sh`
 tests that on a release it signs itself (it needs minisign).
+
+**On main, that site is deployed** to GitHub Pages, at `koloq.org` (`public/CNAME`), once
+`build` and `examples` have passed and `check_site.mjs --public` too. A run started by hand
+for an older tag checks it and deploys nothing.
 
 **Every program a page shows is a file of `examples/`**, with what it must print (`.out`) or
 the diagnostics that refuse it (`.err`).
