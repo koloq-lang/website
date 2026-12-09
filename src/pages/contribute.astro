@@ -16,6 +16,9 @@ const themes = { light: 'github-light', dark: 'github-dark' } as const;
 const sh = r.pre ? d.shPre : d.sh, ps1 = r.pre ? d.ps1Pre : d.ps1;
 const guide = '/docs/latest/lang/guide/';
 const pkg = guide + 'appendix-g-koloq.html';
+// Before build b34, koloq has no default index: the commands that read or write it name the official one.
+const indexUrl = 'https://github.com/koloq-lang/index.git';
+const index = Number(r.tag.replace(/^b/, '')) < 34 ? ` --index ${indexUrl}` : '';
 ---
 <Page title="Contribute — Koloq" description="Publish a Koloq library in the official index: choose it, create it, test it, document it, sign it and open the pull request, one step at a time.">
   <div class="wrap prose doc">
@@ -27,7 +30,8 @@ const pkg = guide + 'appendix-g-koloq.html';
       <h2 id="choose">1. Choose</h2>
       <p>Take an entry of <a href="/ecosystem/">the ecosystem's wishlist</a>, or your own idea. A <em>good first library</em> is written in Koloq on top of the standard library, in a few hundred lines. To wrap a C library, read the <a href="/docs/latest/stdlib/guide/90-lang.ffi.html">guide to <code>lang.ffi</code></a> first.</p>
       <p>Before you start, look in the official index: a library may already do it, and its author may welcome help.</p>
-      <pre class="term" tabindex="0"><code>koloq search complex</code></pre>
+      <pre class="term" tabindex="0"><code>koloq search complex{index}</code></pre>
+      {index && <p>Version {r.version} has no default index yet: the commands that read or write it name the official one, as here. You can also set it once, with <code>export KOLOQ_INDEX_URL={indexUrl}</code>.</p>}
     </section>
 
     <section class="step">
@@ -56,7 +60,7 @@ claude mcp add koloq -- koloq mcp</code></pre>
       <h2 id="create">3. Create</h2>
       <pre class="term" tabindex="0"><code>koloq new complex --lib
 cd complex</code></pre>
-      <p>The name is also the module others will <code>import</code>: letters, digits and <code>_</code>. <code>koloq new</code> writes the manifest and <code>src/lib.kq</code>:</p>
+      <p>The name is also the module others will <code>import</code>: letters, digits and <code>_</code>. Your repository may have another name: <code>my-lib</code> for the package <code>my_lib</code>. <code>koloq new</code> writes the manifest and <code>src/lib.kq</code>:</p>
       <pre class="term" tabindex="0"><code>complex/
 ├── koloq.toml      the manifest
 ├── .gitignore
@@ -99,12 +103,12 @@ git remote add origin https://github.com/you/complex.git
 koloq release 0.1.0 --push</code></pre>
         </li>
         <li><strong>Open the pull request.</strong> You cannot push to the index: <code>koloq publish</code> forks it with your GitHub account, adds your version and opens the pull request.
-          <pre class="term" tabindex="0"><code>koloq publish --pull-request --repo https://github.com/you/complex --tag v0.1.0</code></pre>
+          <pre class="term" tabindex="0"><code>koloq publish --pull-request --repo https://github.com/you/complex --tag v0.1.0{index}</code></pre>
         </li>
         <li><strong>Add a signed built package, if you wish.</strong> Users can then take your library without compiling it. Make a signing key once and keep its file private; then pack, sign, and add the package to the version you published, by another pull request.
           <pre class="term" tabindex="0"><code>koloq key new ~/.koloq/complex.key
 koloq pack --sign ~/.koloq/complex.key
-koloq publish --kqp target/pack/complex-0.1.0.kqp --pull-request</code></pre>
+koloq publish --kqp target/pack/complex-0.1.0.kqp --pull-request{index}</code></pre>
         </li>
       </ol>
       <p>The index's checks then verify that only your library's file changed, that the tag builds, that a built package rebuilds identically from your sources and is signed by your key, that your dependencies are in the index, and that the licence is declared. A new name is read by a person before it is merged: answer the review in the pull request, and push a new tag if you change something. A published version never changes; the next one is <code>koloq release patch</code>. <a href={pkg + '#g9-publishing-to-a-package-index'}>Guide: publishing to an index</a></p>
