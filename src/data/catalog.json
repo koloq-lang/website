@@ -23,7 +23,7 @@
     { "name": "koloq doc", "does": "turns doc comments and guides into a documentation site" },
     { "name": "kqapp", "does": "installs and runs a packaged application" },
     { "name": "koloq mcp", "does": "gives a coding assistant the compiler and the guide" },
-    { "name": "kqa", "does": "assembles NXA, the low-level language" },
+    { "name": "kqa", "does": "assembles KQA, the low-level language" },
     { "name": "kql", "does": "links objects and libraries" },
     { "name": "kqdis", "does": "disassembles what the compiler made" }
   ],

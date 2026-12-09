@@ -10,8 +10,8 @@ import { join, dirname } from 'node:path';
 const args = process.argv.slice(2);
 const root = args.find((a) => a !== '--public') ?? 'dist';
 const problems = [];
-// The project's and its tools' former names: none on a public page.
-const OLD = /\b(?:Nexus|nxlang|nx-lang|nxpkg|nxc|nvm|nxapp|nxrepl|nxdbg|nxprof|nxlsp|nxdoc|nxmcp|dnx)\b|\.nx\b/i;
+// The project's and its tools' former names (NXA, NXO, NXE, NXL, NXD among them): none on a public page.
+const OLD = /\b(?:Nexus|nxlang|nx-lang|nxpkg|nxc|nvm|nxapp|nxrepl|nxdbg|nxprof|nxlsp|nxdoc|nxmcp|dnx|nx[aoeld])\b|\.nx\b/i;
 const walk = (dir) => readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
   const p = join(dir, e.name);
   if (e.isDirectory()) return p === join(root, 'docs') || p === join(root, 'pagefind') ? [] : walk(p);
