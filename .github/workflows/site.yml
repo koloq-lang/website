@@ -98,6 +98,10 @@ jobs:
           # next toolchain release containing koloq's commits 4883a88 and a7f277d (kq- classes, K mark, KQA).
           scripts/patch_docs_t248.sh "$RUNNER_TEMP/kq/docs"
           scripts/assemble_docs.sh "${{ steps.kit.outputs.version }}" "$RUNNER_TEMP/kq/docs" latest
+          # The install scripts the pages give, https://koloq.org/install.sh and install.ps1: those
+          # of the release whose kits the site offers, at its tag, not main's, which may already
+          # expect what the next release brings.
+          cp toolchain/install/install.sh toolchain/install/install.ps1 dist/
           node scripts/check_site.mjs dist
       - name: The site as it goes online
         if: github.ref == 'refs/heads/main' && inputs.tag == ''
@@ -122,3 +126,9 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v5
+      # The install commands work once online: each script answers 200.
+      - name: The install scripts online
+        run: |
+          for f in install.sh install.ps1; do
+            curl -fsS --retry 5 --retry-delay 10 --retry-all-errors -o /dev/null "https://koloq.org/$f"
+          done

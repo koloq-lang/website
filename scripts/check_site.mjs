@@ -39,6 +39,16 @@ for (const file of walk(root)) {
   if (args.includes('--public') && html.includes('data-unfinished')) problems.push(`${file}: an article without its build or date`);
   if (/<(?:script|link|img)[^>]+(?:src|href)="https?:/.test(html.replace(/<link rel="canonical"[^>]*>/g, '')))
     problems.push(`${file}: a resource of another site`);
+  // --public: every koloq.org address a page gives, in a link or a command to copy (the install
+  // scripts, https://koloq.org/install.sh and install.ps1), is a file of the site that goes online.
+  if (args.includes('--public'))
+    for (const [, path] of html.matchAll(/https:\/\/koloq\.org(\/[A-Za-z0-9._\/-]*)/g)) {
+      let target = join(root, path);
+      if (existsSync(target) && statSync(target).isDirectory()) target = join(target, 'index.html');
+      // /404/ is 404.html, the page Pages serves for an address it does not have.
+      if (!existsSync(target) && !existsSync(join(root, path.replace(/\/$/, '') + '.html')))
+        problems.push(`${file}: https://koloq.org${path} is not served`);
+    }
 }
 const llms = join(root, 'llms.txt');
 if (!existsSync(llms)) problems.push('llms.txt: missing');
