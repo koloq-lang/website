@@ -94,9 +94,6 @@ jobs:
         run: |
           npm run build
           test -d "$RUNNER_TEMP/kq/docs" || { echo "the release has no documentation archive"; exit 1; }
-          # TEMPORARY (decision M332): remove this line and scripts/patch_docs_t248.sh at the
-          # next toolchain release containing koloq's commits 4883a88 and a7f277d (kq- classes, K mark, KQA).
-          scripts/patch_docs_t248.sh "$RUNNER_TEMP/kq/docs"
           scripts/assemble_docs.sh "${{ steps.kit.outputs.version }}" "$RUNNER_TEMP/kq/docs" latest
           # The install scripts the pages give, https://koloq.org/install.sh and install.ps1: those
           # of the release whose kits the site offers, at its tag, not main's, which may already
