@@ -7,7 +7,7 @@ import '@fontsource/jetbrains-mono/latin-400.css';
 import '../styles/site.css';
 interface Props { title: string; description: string; draft?: boolean }
 const { title, description, draft = false } = Astro.props;
-const nav = [['Why', '/why/'], ['Install', '/install/'], ['Download', '/download/'], ['Start', '/start/'], ['Ecosystem', '/ecosystem/'], ['Contribute', '/contribute/'], ['Docs', '/docs/latest/'], ['News', '/news/'], ['Community', '/community/']];
+const nav = [['Why', '/why/'], ['Install', '/install/'], ['Download', '/download/'], ['Start', '/start/'], ['Playground', 'https://play.koloq.org/'], ['Ecosystem', '/ecosystem/'], ['Contribute', '/contribute/'], ['Docs', '/docs/latest/'], ['News', '/news/'], ['Community', '/community/']];
 const path = Astro.url.pathname;
 ---
 <!doctype html>

@@ -18,6 +18,7 @@ const stage = /-rc\./.test(r.version) ? 'Release candidate' : /beta/.test(r.vers
       <div class="buttons">
         <a class="button main" href="/install/">Get started</a>
         <a class="button" href="/why/">Why Koloq</a>
+        <a class="button" href="https://play.koloq.org/">Try it</a>
       </div>
       {!r.example && <p class="note badge">{stage && <><strong>{stage}:</strong> </>}<a href="/download/">Koloq {r.version}</a> is available for macOS, Linux and Windows.</p>}
     </div>
