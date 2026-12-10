@@ -1,8 +1,36 @@
 ---
 // Copyright (c) 2026 Koloq contributors
 // SPDX-License-Identifier: MIT OR Apache-2.0
+// Community: only the places that exist today, where to follow the project, ask, report and take part.
 import Page from '../layouts/Page.astro';
+const gh = 'https://github.com/koloq-lang';
 ---
-<Page title="Community — Koloq" description="Community" draft>
-  <div class="wrap prose stub"><h1>Community</h1><p>This page is not written yet.</p></div>
+<Page title="Community — Koloq" description="Where to follow Koloq, ask a question, report a problem and take part.">
+  <div class="wrap prose doc">
+    <h1>Community</h1>
+    <p class="lead">Koloq is developed in the open, on GitHub. Here is where to follow it, ask, report and take part.</p>
+
+    <h2 id="follow">Follow</h2>
+    <ul>
+      <li><a rel="me" href="https://mastodon.social/@koloq">@koloq on Mastodon</a>: releases and news.</li>
+      <li><a href="/news/">News</a>, on this site.</li>
+      <li>The source of everything: <a href={gh}>github.com/koloq-lang</a>.</li>
+    </ul>
+
+    <h2 id="ask">Ask and report</h2>
+    <ul>
+      <li>A bug, a question or an idea for the toolchain: open an issue in <a href={`${gh}/koloq/issues`}>koloq-lang/koloq</a>. Say which version you run (<code>koloq --version</code>) and how to reproduce it.</li>
+      <li>A security problem: never in a public issue. Report it privately, as <a href={`${gh}/koloq/blob/main/SECURITY.md`}>SECURITY.md</a> explains.</li>
+    </ul>
+
+    <h2 id="take-part">Take part</h2>
+    <ul>
+      <li><a href="/contribute/">Publish a library</a> in the official index: the page takes you from an idea to a merged pull request.</li>
+      <li>Fix the toolchain or its documentation: read <a href={`${gh}/koloq/blob/main/CONTRIBUTING.md`}>CONTRIBUTING.md</a>.</li>
+      <li>Change the language: a proposal in the <a href={`${gh}/evolution`}>evolution</a> repository comes first.</li>
+    </ul>
+
+    <h2 id="conduct">Code of conduct</h2>
+    <p>Everyone who takes part follows the <a href={`${gh}/koloq/blob/main/CODE_OF_CONDUCT.md`}>code of conduct</a>.</p>
+  </div>
 </Page>
