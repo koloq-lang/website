@@ -10,9 +10,10 @@ export struct Complex { re : float64, im : float64 }
 /#
 The complex number `re + im·i`.
 
+@example
 ```
 val z = complex.of(3.0, 4.0)
-assert(complex.abs(z) == 5.0)
+complex.abs(z) // => 5.0
 ```
 #/
 export fn of(re : float64, im : float64) -> struct Complex {

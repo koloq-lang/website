@@ -6,6 +6,8 @@
 #   <name>.err  the program must be refused, with exactly these diagnostics
 #   <name>.http the program serves on 127.0.0.1:8080, and answers the `$ curl` line with the rest
 #               (run on another port, in case this one is taken)
+# Then the library of /contribute, examples/contribute/: `koloq test` must pass its test program
+# and the example of its documentation, as the page shows.
 # A program finds the files of examples/data/ beside it.
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -57,4 +59,11 @@ for src in examples/*.kq; do
     if diff -u "$want" got; then echo "ok   $name"; else echo "FAIL $name"; failed=1; fi
     cd "$root"
 done
+cp -r examples/contribute "$work/contribute"
+if (cd "$work/contribute" && koloq test) >"$work/contribute.log" 2>&1 &&
+    grep -qx 'test doc/complex.of ... ok' "$work/contribute.log"; then
+    echo "ok   contribute"
+else
+    cat "$work/contribute.log"; echo "FAIL contribute"; failed=1
+fi
 exit $failed

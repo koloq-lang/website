@@ -26,7 +26,7 @@ const pkg = guide + 'appendix-g-koloq.html';
     <section class="step">
       <h2 id="choose">1. Choose</h2>
       <p>Take an entry of <a href="/ecosystem/">the ecosystem's wishlist</a>, or your own idea. A <em>good first library</em> is written in Koloq on top of the standard library, in a few hundred lines. To wrap a C library, read the <a href="/docs/latest/stdlib/guide/90-lang.ffi.html">guide to <code>lang.ffi</code></a> first.</p>
-      <p>Before you start, look in the official index: a library may already do it, and its author may welcome help.</p>
+      <p>Before you start, look in the official index: a library may already do it, and its author may welcome help. Once Koloq is installed (step 2), <code>koloq search</code> lists the packages whose name contains a word; try the words of your topic:</p>
       <pre class="term" tabindex="0"><code>koloq search complex</code></pre>
     </section>
 
@@ -36,6 +36,9 @@ const pkg = guide + 'appendix-g-koloq.html';
       <pre class="term" tabindex="0"><code>{sh}</code></pre>
       <p>On Windows, in PowerShell:</p>
       <pre class="term" tabindex="0"><code>{ps1}</code></pre>
+      <p>If the installer asks you to add its <code>bin</code> directory to your <code>PATH</code>, do it as it shows, open a new terminal, and check:</p>
+      <pre class="term" tabindex="0"><code>koloq --version</code></pre>
+      <p>It prints the version, {r.version}; the installer also names the release by its build, {r.tag}: both are the same release. With <a href="https://jedisct1.github.io/minisign/">minisign</a> installed, the installer also checks the signature of the release's checksums; without it, it says so and goes on.</p>
       <p>Then choose how you work. Both ways lead to the same library.</p>
       <div class="two">
         <div class="card">
@@ -54,6 +57,7 @@ claude mcp add koloq -- koloq mcp</code></pre>
 
     <section class="step">
       <h2 id="create">3. Create</h2>
+      <p>The example's library is <code>complex</code>. Yours has its own name: write it wherever this page writes <code>complex</code>, in the commands, the <code>module</code> and <code>import</code> lines, and the URLs.</p>
       <pre class="term" tabindex="0"><code>koloq new complex --lib
 cd complex</code></pre>
       <p>The name is also the module others will <code>import</code>: letters, digits and <code>_</code>. Your repository may have another name: <code>my-lib</code> for the package <code>my_lib</code>. <code>koloq new</code> writes the manifest and <code>src/lib.kq</code>:</p>
@@ -62,7 +66,7 @@ cd complex</code></pre>
 ├── .gitignore
 └── src/
     └── lib.kq      the library's sources</code></pre>
-      <p>Add a <code>license</code> line, an SPDX expression: the official index refuses a library without one.</p>
+      <p>In <code>koloq.toml</code>, add a <code>license</code> line to <code>[package]</code>: an SPDX expression, <code>"MIT"</code>, <code>"Apache-2.0"</code> or, as here, both. The official index refuses a library without one.</p>
       <Code code={manifest.trimEnd()} lang="toml" themes={themes} defaultColor={false} />
     </section>
 
@@ -70,19 +74,21 @@ cd complex</code></pre>
       <h2 id="test">4. Write and test</h2>
       <p>Write the library in <code>src/lib.kq</code>. What it exports is its API:</p>
       <Code code={lib.trimEnd()} lang={lang} themes={themes} defaultColor={false} />
-      <p>Every file of <code>tests/</code> is a test program, built against your library. This one is <code>tests/complex.kq</code>:</p>
+      <p>Every file of <code>tests/</code> is a test program, built against your library. <code>koloq new</code> does not make the folder: <code>mkdir tests</code>, then write <code>tests/complex.kq</code>:</p>
       <Code code={test.trimEnd()} lang={lang} themes={themes} defaultColor={false} />
       <pre class="term" tabindex="0"><code>$ koloq build
    Compiling complex 0.1.0
     Finished complex 0.1.0 [kqs] -> …/complex/target/debug/complex.kqs
 $ koloq test
 test complex ... ok
-koloq test: 1 passed, 0 failed</code></pre>
+test doc/complex.of ... ok
+koloq test: 2 passed, 0 failed</code></pre>
+      <p><code>koloq test</code> also runs the <code>@example</code> blocks of the documentation comments (step 5): here, the example of <code>of</code>. The build writes <code>koloq.lock</code>, the exact versions of your dependencies: keep it, and commit it with the rest.</p>
     </section>
 
     <section class="step">
       <h2 id="document">5. Document</h2>
-      <p>The <code>/# … #/</code> comments are the documentation. Say what each exported name does, and give an example where it helps. Then build the pages and read them:</p>
+      <p>The <code>/# … #/</code> comments are the documentation. Say what each exported name does, and give an example where it helps: an <code>@example</code> block is shown in the pages and run by <code>koloq test</code>, and a line ending with <code>// =&gt; value</code> checks that it gives that value. Then build the pages and read them:</p>
       <pre class="term" tabindex="0"><code>$ koloq doc
   complex 0.1.0 -> …/complex/target/doc/complex
 …/complex/target/doc/index.html</code></pre>
@@ -91,15 +97,23 @@ koloq test: 1 passed, 0 failed</code></pre>
 
     <section class="step">
       <h2 id="publish">6. Publish</h2>
-      <p>The official index takes libraries whose sources are public. Put yours in a public git repository, on GitHub for example, then:</p>
+      <p>The official index takes libraries whose sources are public. Before the commands, you need:</p>
+      <ul>
+        <li>an empty public repository on GitHub, <code>https://github.com/you/complex</code>, and git able to push to it;</li>
+        <li>git's identity, <code>git config --global user.name</code> and <code>user.email</code>: your commits, the tag and the index's entry carry it, in public (GitHub's <code>noreply</code> address keeps yours private);</li>
+        <li>a GitHub login for <code>koloq publish</code>: <a href="https://cli.github.com/"><code>gh auth login</code></a> once, or a token in <code>GH_TOKEN</code>.</li>
+      </ul>
+      <p>Then:</p>
       <ol>
-        <li><strong>Release the version.</strong> The working tree must be clean: the tag names exactly what was tested. <code>koloq release</code> runs the tests again, tags <code>v0.1.0</code> and pushes the tag.
+        <li><strong>Release the version.</strong> The working tree must be clean: the tag names exactly what was tested. <code>koloq release</code> runs the tests again, tags <code>v0.1.0</code> and, with <code>--push</code>, pushes the branch and the tag. The manifest already says 0.1.0, so it tags your commit without making one. <code>--dry-run</code> shows what it would do; without <code>--push</code>, it tags locally and prints the push command.
           <pre class="term" tabindex="0"><code>git init -b main && git add . && git commit -m "complex 0.1.0"
 git remote add origin https://github.com/you/complex.git
+koloq release 0.1.0 --dry-run
 koloq release 0.1.0 --push</code></pre>
         </li>
-        <li><strong>Open the pull request.</strong> You cannot push to the index: <code>koloq publish</code> forks it with your GitHub account, adds your version and opens the pull request.
-          <pre class="term" tabindex="0"><code>koloq publish --pull-request --repo https://github.com/you/complex --tag v0.1.0</code></pre>
+        <li><strong>Open the pull request.</strong> You cannot push to the index: <code>koloq publish</code> forks it with your GitHub account, adds your version and opens the pull request. Without <code>--pull-request</code>, it only prepares the entry in a local copy of the index, for you to read first. (<code>koloq release --publish</code> pushes to the index itself, which only its maintainers can do.)
+          <pre class="term" tabindex="0"><code>koloq publish --repo https://github.com/you/complex --tag v0.1.0
+koloq publish --pull-request --repo https://github.com/you/complex --tag v0.1.0</code></pre>
         </li>
         <li><strong>Add a signed built package, if you wish.</strong> Users can then take your library without compiling it. Make a signing key once and keep its file private; then pack, sign, and add the package to the version you published, by another pull request.
           <pre class="term" tabindex="0"><code>koloq key new ~/.koloq/complex.key
