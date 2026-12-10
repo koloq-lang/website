@@ -46,11 +46,11 @@ for (const [name, , , chapters] of blocks) {
     cpSync(join(root, name), dir, { recursive: true });
     for (const f of files.filter((f) => f.split('/').length === 3)) {
       const module = f.split('/')[1];
-      const lib = run(dir, 'kqc', module, '-s', '.', '-d', '.', '-c', './cache', '-kqs', `${module}.kqs`, '--warn-doc', 'strict');
+      const lib = run(dir, 'kqc', module, '-s', '.', '-d', '.', '-c', './cache', '--kqs', `${module}.kqs`, '--warn-doc', 'strict');
       if (lib.status !== 0 || /warning/.test(lib.stdout + lib.stderr)) failure = lib.stdout + lib.stderr;
     }
   }
-  const built = failure ? null : run(dir, 'kqc', 'main.kq', '-s', '.', '-l', '.', '-d', '.', '-c', './cache', '-kqx', 'p.kqx');
+  const built = failure ? null : run(dir, 'kqc', 'main.kq', '-s', '.', '-l', '.', '-d', '.', '-c', './cache', '--kqx', 'p.kqx');
   if (built && (built.status !== 0 || /warning|error/.test(built.stdout + built.stderr))) failure = built.stdout + built.stderr;
   if (failure) { fail(name, failure); continue; }
   const ran = run(dir, 'kqvm', 'p.kqx');
