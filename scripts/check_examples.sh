@@ -24,14 +24,14 @@ for src in examples/*.kq; do
     cd "$dir"
     if [ -f "$root/examples/$name.out" ]; then
         want="$root/examples/$name.out"
-        if kqc main.kq -d . -c ./cache -kqx "$name" --silent >build.log 2>&1; then
+        if kqc main.kq -d . -c ./cache --kqx "$name" --quiet >build.log 2>&1; then
             kqvm "$name.kqx" >got 2>&1 || echo "exit status $?" >>got
         else
             cp build.log got
         fi
     elif [ -f "$root/examples/$name.err" ]; then
         want="$root/examples/$name.err"
-        if kqc main.kq -d . -c ./cache -kqx "$name" >build.log 2>&1; then
+        if kqc main.kq -d . -c ./cache --kqx "$name" >build.log 2>&1; then
             echo "compiled, and must not" >got
         else
             grep -v '^Compiling program' build.log >got || true
@@ -41,7 +41,7 @@ for src in examples/*.kq; do
         port=$((20000 + RANDOM % 20000))
         sed -i "s/127\.0\.0\.1:8080/127.0.0.1:$port/" main.kq
         head -1 "$want" >got
-        if kqc main.kq -d . -c ./cache -kqx "$name" --silent >build.log 2>&1; then
+        if kqc main.kq -d . -c ./cache --kqx "$name" --quiet >build.log 2>&1; then
             timeout 20 kqvm "$name.kqx" >served 2>&1 &
             pid=$!
             url="$(sed -n '1s/^\$ curl //p' "$want")"
