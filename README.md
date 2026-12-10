@@ -41,7 +41,7 @@ node scripts/check_install.mjs <checkout of the toolchain> <ref> [<checkout of v
 ```
 
 **The Download page is generated** from a release's files, its `SHA256SUMS` and their list:
-`src/data/release.json` is never written by hand; it holds `b28`, 1.0.0-rc.1. The example of
+`src/data/release.json` is never written by hand; it holds the release the site offers. The example of
 `examples/release/`, made up, tests the script; the page says when it shows it, and
 `check_site.mjs --public` refuses it:
 

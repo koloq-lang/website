@@ -1,7 +1,7 @@
 {
   "example": false,
-  "tag": "b34",
-  "version": "1.0.0-rc.1",
+  "tag": "b35",
+  "version": "1.0.0-rc.2",
   "pre": true,
   "signed": true,
   "targets": [
@@ -12,17 +12,17 @@
       "kit": [
         {
           "kind": "archive",
-          "name": "koloq-1.0.0-rc.1-macos-universal.tar.gz",
-          "size": 44840711,
-          "sha256": "4620b42a8f3907e3632ada7de51a3f180592831c8aecc63a9878f8df1cd5f76e"
+          "name": "koloq-1.0.0-rc.2-macos-universal.tar.gz",
+          "size": 44854593,
+          "sha256": "05e3c583fd5bc6f836f80567081ac20921a686e7a04906729960129600296be4"
         }
       ],
       "runtime": [
         {
           "kind": "archive",
-          "name": "koloq-runtime-1.0.0-rc.1-macos-universal.tar.gz",
-          "size": 7359475,
-          "sha256": "2ef1f46231d311e2422fb3d09d82f209b4645b6f5ab5c5a3cf8bf4a6b3bd53a9"
+          "name": "koloq-runtime-1.0.0-rc.2-macos-universal.tar.gz",
+          "size": 7361490,
+          "sha256": "1554a27b13ae7f6f1a8bfa948920fc272e185f4b1490f6a3c92ac64d9b8db8d3"
         }
       ]
     },
@@ -33,41 +33,41 @@
       "kit": [
         {
           "kind": "archive",
-          "name": "koloq-1.0.0-rc.1-linux-x86_64.tar.gz",
-          "size": 37870620,
-          "sha256": "8a23c1e8adfe39e2abea495d9e101a277cacbb5d10ffe12158a5970a10f3e84e"
+          "name": "koloq-1.0.0-rc.2-linux-x86_64.tar.gz",
+          "size": 37883497,
+          "sha256": "be994cda31d599595255ab86518f63d11029c5d764b81304af2e1141af1251bd"
         },
         {
           "kind": "deb",
-          "name": "koloq_1.0.0-rc.1_amd64.deb",
-          "size": 1124,
-          "sha256": "5aece41649fc1aabed9bead348006bab46b36f86e444be287d6c1854172ba7ed"
+          "name": "koloq_1.0.0-rc.2_amd64.deb",
+          "size": 1120,
+          "sha256": "241521d633753a5441c36d89226b61e6d6c00853338bc1c2931bd5c45dad2586"
         },
         {
           "kind": "deb",
-          "name": "koloq-1.0.0-rc.1_amd64.deb",
-          "size": 20578528,
-          "sha256": "7de56caa582f3cfdd9bd3e3e2994d6d7be485e260b278e90fb1b2718a71d8d21"
+          "name": "koloq-1.0.0-rc.2_amd64.deb",
+          "size": 20592572,
+          "sha256": "1b4e6d689dd0aabf830314ab41fafbf7e36d5a73263f2d4084a2c87208a24cb7"
         }
       ],
       "runtime": [
         {
           "kind": "archive",
-          "name": "koloq-runtime-1.0.0-rc.1-linux-x86_64.tar.gz",
-          "size": 5068065,
-          "sha256": "e4e0b3ef6dca92233b6bb7e28eb29ac3821908e9522b6ef83414db171b2c4f61"
+          "name": "koloq-runtime-1.0.0-rc.2-linux-x86_64.tar.gz",
+          "size": 5071101,
+          "sha256": "a2d8f7f8ab17de92492ed595e162b95e39f967f47b92b19d27d11b41dd4e18b6"
         },
         {
           "kind": "deb",
-          "name": "koloq-runtime_1.0.0-rc.1_amd64.deb",
+          "name": "koloq-runtime_1.0.0-rc.2_amd64.deb",
           "size": 888,
-          "sha256": "34e932a2581fa74cb70abe276fdc6a52ddfc631165cf6ad01d39dabba5991234"
+          "sha256": "8714022593130f269d88d929f29f6be7da63b005334ac7b2abfb6c3a06ac2c38"
         },
         {
           "kind": "deb",
-          "name": "koloq-runtime-1.0.0-rc.1_amd64.deb",
-          "size": 3861044,
-          "sha256": "25513dbb1dfff716c67fefa5a7798f9662242f6089d926a91434703b1fb9ce73"
+          "name": "koloq-runtime-1.0.0-rc.2_amd64.deb",
+          "size": 3862832,
+          "sha256": "538827e99b7ca8a174d6139b593104db8a6893f35f990e313988a62d296c5b6f"
         }
       ]
     },
@@ -78,41 +78,41 @@
       "kit": [
         {
           "kind": "archive",
-          "name": "koloq-1.0.0-rc.1-linux-arm64.tar.gz",
-          "size": 38847523,
-          "sha256": "f6b9bb782a0bf0a05b8674a59243fca69047d82a4ce5be9fc439f980de96ee34"
+          "name": "koloq-1.0.0-rc.2-linux-arm64.tar.gz",
+          "size": 38859123,
+          "sha256": "2d324a9496b352ed6fee1e2529bdcfddac7a72da2800ecc515a4afbfa759d242"
         },
         {
           "kind": "deb",
-          "name": "koloq_1.0.0-rc.1_arm64.deb",
-          "size": 1124,
-          "sha256": "894da458bfbb2562ef290220f723029354b50ab876aaab3056f47d3546bc721f"
+          "name": "koloq_1.0.0-rc.2_arm64.deb",
+          "size": 1120,
+          "sha256": "4197292c4d24c1e7a72d41fa576ce6ed440742bac3a154ec85c29ef3ea075dab"
         },
         {
           "kind": "deb",
-          "name": "koloq-1.0.0-rc.1_arm64.deb",
-          "size": 21339332,
-          "sha256": "7bb3014937c3bf301fadea404491b90c8b1ae0e1f6d768b74ffc10f33ac571f2"
+          "name": "koloq-1.0.0-rc.2_arm64.deb",
+          "size": 21356580,
+          "sha256": "059f2f1ebd7816d7484a20612f1e0dae329d1b2b42ef3393d29d86efaf596031"
         }
       ],
       "runtime": [
         {
           "kind": "archive",
-          "name": "koloq-runtime-1.0.0-rc.1-linux-arm64.tar.gz",
-          "size": 5399625,
-          "sha256": "0ab2691d2473a2198c98bc5efe7dfc842e27e03d698ce44e6c39801f64523e36"
+          "name": "koloq-runtime-1.0.0-rc.2-linux-arm64.tar.gz",
+          "size": 5401293,
+          "sha256": "35ec8a32fbb7db2bb0ae7ca08fae16c0e6613acba6027a6604e616ea255a7cc1"
         },
         {
           "kind": "deb",
-          "name": "koloq-runtime_1.0.0-rc.1_arm64.deb",
+          "name": "koloq-runtime_1.0.0-rc.2_arm64.deb",
           "size": 888,
-          "sha256": "c6b723e55a98bfd77829eed468f5b375b1e69f47f63d652557ffa718fcc6bf2a"
+          "sha256": "cbfc62c826a5e31d946bba626133c490bec56e4cfb22a350305a8b7ee00ed356"
         },
         {
           "kind": "deb",
-          "name": "koloq-runtime-1.0.0-rc.1_arm64.deb",
-          "size": 4117124,
-          "sha256": "01339a6c5c8528360a05f0a83c2ab89a5cd15878766d08322ba68be484419865"
+          "name": "koloq-runtime-1.0.0-rc.2_arm64.deb",
+          "size": 4114216,
+          "sha256": "c0185246af6bf417d2d19df1de761691d9351b0f4557884dbaec643f5c117454"
         }
       ]
     },
@@ -123,29 +123,29 @@
       "kit": [
         {
           "kind": "archive",
-          "name": "koloq-1.0.0-rc.1-windows-x86_64.zip",
-          "size": 46226919,
-          "sha256": "7a5622ee3924f3a8c5a6a89b227e94a61d2baa2ef93779824611b447781b40cc"
+          "name": "koloq-1.0.0-rc.2-windows-x86_64.zip",
+          "size": 46244197,
+          "sha256": "a10c51ccd3cf9e66aba789657fa64884ddadc799cf7e5e87789092102453d18d"
         },
         {
           "kind": "msi",
-          "name": "koloq-1.0.0-rc.1-windows-x86_64.msi",
-          "size": 27676390,
-          "sha256": "7479c1cd935c8981e82b0a596c4b199eefc3be2e2cd782ee022e85d832a933f4"
+          "name": "koloq-1.0.0-rc.2-windows-x86_64.msi",
+          "size": 27676670,
+          "sha256": "49122af12a6268c7aac57af5eb69e1f7145c0014b42f5484d9545d2483a3c79e"
         }
       ],
       "runtime": [
         {
           "kind": "archive",
-          "name": "koloq-runtime-1.0.0-rc.1-windows-x86_64.zip",
-          "size": 4992498,
-          "sha256": "7b428055e3c2ce2696cfb52b4415e82f09a5f535072c6be993b9c237cb7add7f"
+          "name": "koloq-runtime-1.0.0-rc.2-windows-x86_64.zip",
+          "size": 4993702,
+          "sha256": "d3f0fa8f807a32ffb03d00b5b3100b43280b0bc6802fe2821a141b7215a8f108"
         },
         {
           "kind": "msi",
-          "name": "koloq-runtime-1.0.0-rc.1-windows-x86_64.msi",
-          "size": 4075520,
-          "sha256": "93d85f4ac0458de604991ef88f7845126d28f4fd737f0e8b6ec0e5ba21bf7da7"
+          "name": "koloq-runtime-1.0.0-rc.2-windows-x86_64.msi",
+          "size": 4083712,
+          "sha256": "c0f4a9d8c93245a94ea9b9de81ec551a2ae9e445e2061da4a141c7ce5924cac2"
         }
       ]
     },
@@ -156,29 +156,29 @@
       "kit": [
         {
           "kind": "archive",
-          "name": "koloq-1.0.0-rc.1-windows-arm64.zip",
-          "size": 46515864,
-          "sha256": "217e30e9acaf3253a541d11b267204e9ca883e8fac92c10ed8083d1cb36f94ac"
+          "name": "koloq-1.0.0-rc.2-windows-arm64.zip",
+          "size": 46532988,
+          "sha256": "a6a27ba3aee7078188051381ec3ed3a78fd8e65030fb7ca89966e85fad32892c"
         },
         {
           "kind": "msi",
-          "name": "koloq-1.0.0-rc.1-windows-arm64.msi",
-          "size": 28475110,
-          "sha256": "4e09fd6200b371c6c9ed6612563dfe29f652deab3f0dc0a8430a85392b845a0f"
+          "name": "koloq-1.0.0-rc.2-windows-arm64.msi",
+          "size": 28504062,
+          "sha256": "c1fd705a02c668559b81a6d11d88274ecaaf33828630c452fa7003c815467343"
         }
       ],
       "runtime": [
         {
           "kind": "archive",
-          "name": "koloq-runtime-1.0.0-rc.1-windows-arm64.zip",
-          "size": 5117919,
-          "sha256": "cdc903f9028231ce14cd056bb04a0d627f3c06218a0e846daaae9461134eef9b"
+          "name": "koloq-runtime-1.0.0-rc.2-windows-arm64.zip",
+          "size": 5119361,
+          "sha256": "9b8d4042a5628a3d05a61a187e9c4d929cfc069b31d686c50968f24bfa89f28b"
         },
         {
           "kind": "msi",
-          "name": "koloq-runtime-1.0.0-rc.1-windows-arm64.msi",
-          "size": 4403200,
-          "sha256": "3499e9449d2091b52ba57faa685548cda39295f8733d0590096ff2b4d384a6dc"
+          "name": "koloq-runtime-1.0.0-rc.2-windows-arm64.msi",
+          "size": 4399104,
+          "sha256": "8b53ff3f378bbfb2ef7c8b842ec8f29db5fc7f8ee3abe3904e2574b6a6969eaa"
         }
       ]
     }
@@ -186,15 +186,15 @@
   "common": [
     {
       "kind": "docs",
-      "name": "koloq-docs-1.0.0-rc.1.tar.gz",
-      "size": 6509266,
-      "sha256": "4c207fc0ef3526ed8066e2f65b8b1b283a7f5d6240557f5ae6040aafafbb9470"
+      "name": "koloq-docs-1.0.0-rc.2.tar.gz",
+      "size": 6513427,
+      "sha256": "88fbcbfc73d91d040c021c3036ccd6e0669ccf5ce8438923b6eeb85b59585708"
     },
     {
       "kind": "sbom",
-      "name": "koloq-1.0.0-rc.1.spdx.json",
-      "size": 5827,
-      "sha256": "a0eb68c9bcb6b516d104e239fa1bad05ff60bb64ab3b770d560bae39081e1e34"
+      "name": "koloq-1.0.0-rc.2.spdx.json",
+      "size": 5833,
+      "sha256": "a191280414d5bff04323f6565f69b6f1f2b0d60f5bbfc8f720d69644c6724ad2"
     }
   ]
 }
