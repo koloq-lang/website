@@ -20,7 +20,7 @@ const bench = 'https://github.com/koloq-lang/koloq/tree/16cf33c/vm/bench/signatu
     <p class="when">{a.date || 'Date to come'} · {a.version}, build {a.tag}</p>
     <h1>{a.title}</h1>
     <p class="byline">By {a.author || 'TODO: the author, at the review (M261)'}</p>
-    <p class="lead">Koloq is a simple, object-oriented, general-purpose language that runs anywhere, with concurrency built in. Today its second release candidate, {a.version}, is public: the language, the virtual machine, the standard library and the tools, under the MIT and Apache 2.0 licences.</p>
+    <p class="lead">Koloq is a simple, object-oriented, general-purpose language that runs anywhere, with concurrency built in. Today its second release candidate, {a.version}, is public: the language, the virtual machine, the standard library and the tools, under your choice of the MIT or Apache 2.0 licence.</p>
 
     <h2 id="why">Why Koloq</h2>
     <p>Most programs start on one core and one machine, and many of them end up needing more. In most languages that is the moment you change tools: threads and locks, a framework, a message broker, another runtime. Koloq wants the program you start with to be the one that grows.</p>
@@ -28,14 +28,14 @@ const bench = 'https://github.com/koloq-lang/koloq/tree/16cf33c/vm/bench/signatu
 
     <h2 id="different">What it does differently</h2>
     <ul>
-      <li><strong>An actor is a class.</strong> You declare it with <code>actor class</code>, start it with <code>spawn</code>, and call its methods. A call returns at once; <code>await</code> waits for the answer. <a href={`${guide}38-actors-overview.html`}>The guide</a> says the rest: an actor handles one message at a time, so its fields need no lock.</li>
+      <li><strong>An actor is a class.</strong> You declare it with <code>actor class</code>, start it with <code>spawn</code>, and call its methods. A plain call sends the message and returns at once; <code>await</code> waits for the answer; <code>async</code> gives a future. <a href={`${guide}38-actors-overview.html`}>The guide</a> says the rest: an actor handles one message at a time, so its fields need no lock.</li>
       <li><strong>No shared mutable memory.</strong> Each actor has its own heap. What you send to an actor is copied (<code>clone</code>), given away (<code>mov</code>), or frozen and shared without a copy (<a href={`${guide}139-frozen-values.html`}><code>freeze</code></a>); a mutable reference cannot cross, and the compiler says so. <a href={`${guide}42-data-passing-move.html`}>Data passing, <code>mov</code> and <code>clone</code></a>.</li>
       <li><strong>One kit, built by itself.</strong> The compiler is written in Koloq and compiles itself; the virtual machine is portable C99. The kit holds the compiler, the package manager, a debugger, a profiler, a language server, a REPL, a documentation generator and an MCP server for coding agents, on Linux, macOS and Windows. <a href="/why/">Why Koloq</a> gives the source of each claim.</li>
       <li><strong>Portable bytecode.</strong> A package built once runs on every platform's virtual machine.</li>
     </ul>
 
     <h2 id="program">A program with actors</h2>
-    <p>This program counts the primes below 200,000 twice: once with a plain object, then with four actors that each take a quarter of the range and run at the same time. The class does the work in both cases; the actor only gives it a mailbox.</p>
+    <p>This program counts the primes below 200,000 twice: once with a plain object, then with four actors that each take a quarter of the range and run at the same time. The class <code>Primes</code> does the work in both cases, by trial division; the actor only gives it a mailbox.</p>
     <pre class="code" tabindex="0"><code>{program}</code></pre>
     <p>What it prints:</p>
     <pre class="term" tabindex="0"><code>{output}</code></pre>
@@ -46,7 +46,7 @@ const bench = 'https://github.com/koloq-lang/koloq/tree/16cf33c/vm/bench/signatu
     <ul>
       <li><strong>An actor round trip</strong>, a call and its <code>await</code>, takes 6.2 µs (3,000 round trips, the empty program's time taken off).</li>
       <li><strong>Memory.</strong> An empty program uses 5.3 MB (peak RSS). Each actor adds about 16 KB: 200 actors fit in 8.4 MB.</li>
-      <li><strong>Speed.</strong> Seven small programs, each also written in Python, Lua and Java. The virtual machine is an interpreter, without a JIT. On these programs it runs 1.5 to 14 times as fast as CPython 3.14, and faster than Lua 5.4 on five of the seven; Lua is faster on <code>string</code> and <code>map</code>. Java 21 with its JIT is faster than all three on six of the seven.</li>
+      <li><strong>Speed.</strong> Seven small programs, each also written in Python, Lua and Java. The virtual machine is an interpreter, without a JIT. On these programs it runs 1.5 to 14 times as fast as CPython 3.14, and faster than Lua 5.4 on five of the seven; Lua is faster on <code>string</code> and <code>map</code>. Java 21 with its JIT is faster than Koloq on all seven.</li>
     </ul>
     <table>
       <thead><tr><th>program</th><th>Koloq</th><th>CPython 3.14</th><th>Lua 5.4</th></tr></thead>
@@ -65,7 +65,7 @@ const bench = 'https://github.com/koloq-lang/koloq/tree/16cf33c/vm/bench/signatu
 vm/bench/signature/signature.sh --out out --only M2,M3,M5</code></pre>
 
     <h2 id="next">What comes next</h2>
-    <p>{a.version} is a release candidate: the language, the binary format and the standard library are the ones 1.0.0 is meant to ship, and what changes before 1.0.0 is a fix. Tell us what breaks: that is what this phase is for.</p>
+    <p>{a.version} is a release candidate. 1.0.0 will be close to it: a few additions and fixes are still coming, and binaries built with the RC2 must be rebuilt for 1.0.0. Tell us what breaks: that is what this phase is for.</p>
     <p>After 1.0.0, <a href="/mesh/">Koloq Actor Mesh</a> is coming: the same actors, placed, supervised and moved across machines. It is not available yet, and we give it no date.</p>
 
     <h2 id="try">Try it</h2>
