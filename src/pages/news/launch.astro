@@ -2,7 +2,7 @@
 // Copyright (c) 2026 Koloq contributors
 // SPDX-License-Identifier: MIT OR Apache-2.0
 // The launch article (T296): a draft until the day of the announcement, when its date is
-// filled in src/data/news.mjs. Every technical sentence rests on the documentation of the
+// filled in src/data/news.mjs, with its author. Every technical sentence rests on the documentation of the
 // release, or on a measure whose source it names. The program is examples/launch.kq, which
 // scripts/check_examples.sh runs against the release.
 import Page from '../../layouts/Page.astro';
@@ -17,6 +17,7 @@ const guide = '/docs/latest/lang/guide/';
   <article class="wrap prose doc news" data-unfinished={ready(a) ? undefined : true}>
     <p class="when">{a.date || 'Date to come'} · {a.version}, build {a.tag}</p>
     <h1>{a.title}</h1>
+    <p class="byline">By {a.author || 'TODO: the author, at the review (M261)'}</p>
     <p class="lead">Koloq is a simple, object-oriented, general-purpose language that runs anywhere, with concurrency built in. Today its second release candidate, {a.version}, is public: the language, the virtual machine, the standard library and the tools, under the MIT and Apache 2.0 licences.</p>
 
     <h2 id="why">Why Koloq</h2>
@@ -39,7 +40,7 @@ const guide = '/docs/latest/lang/guide/';
     <p>The site's own checks compile and run it with {a.version} at every change, and compare what it prints with this output. Try it in <a href="https://play.koloq.org/">the playground</a>, without installing anything.</p>
 
     <h2 id="numbers">The numbers</h2>
-    <p class="todo">To be filled with the measures of {a.version}, each with its source (T296).</p>
+    <p class="todo">TODO: the measures of {a.version} (M2, M3, M5 of the signing bench, T306), each with its machine and command.</p>
 
     <h2 id="next">What comes next</h2>
     <p>{a.version} is a release candidate: the language, the binary format and the standard library are the ones 1.0.0 is meant to ship, and what changes before 1.0.0 is a fix. Tell us what breaks: that is what this phase is for.</p>

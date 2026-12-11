@@ -9,6 +9,7 @@ export const articles = [
     version: '1.0.0-rc.2',
     tag: 'b35',
     date: '',
+    author: '',
     summary: 'A simple, object-oriented, general-purpose language, with actors built in. The second release candidate is out: try it before 1.0.0.',
   },
   {
