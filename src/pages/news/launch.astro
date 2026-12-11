@@ -46,7 +46,7 @@ const bench = 'https://github.com/koloq-lang/koloq/tree/16cf33c/vm/bench/signatu
     <ul>
       <li><strong>An actor round trip</strong>, a call and its <code>await</code>, takes 6.2 µs (3,000 round trips, the empty program's time taken off).</li>
       <li><strong>Memory.</strong> An empty program uses 5.3 MB (peak RSS). Each actor adds about 16 KB: 200 actors fit in 8.4 MB.</li>
-      <li><strong>Speed.</strong> Seven small programs, each also written in Python, Lua and Java. The virtual machine is an interpreter, without a JIT. On these programs it runs 1.5 to 14 times as fast as CPython 3.14, and faster than Lua 5.4 on five of the seven; Lua is faster on <code>string</code> and <code>map</code>. Java 21 with its JIT is faster than Koloq on all seven.</li>
+      <li><strong>Speed.</strong> Seven small programs, each also written in Python, Lua and Java. The virtual machine is an interpreter, without a JIT. On these programs it runs 1.5 to 15 times as fast as CPython 3.14, and faster than Lua 5.4 on five of the seven; Lua is faster on <code>string</code> and <code>map</code>. Java 21 with its JIT is faster than Koloq on all seven.</li>
     </ul>
     <table>
       <thead><tr><th>program</th><th>Koloq</th><th>CPython 3.14</th><th>Lua 5.4</th></tr></thead>
