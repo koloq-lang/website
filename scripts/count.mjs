@@ -26,7 +26,8 @@ const compare = (what, real, listed) => {
   for (const x of listed) if (listed.indexOf(x) !== listed.lastIndexOf(x)) problems.push(`${what} ${x}: listed twice`);
 };
 compare('module', modules, catalog.domains.flatMap((d) => d.modules));
-compare('tool', tools, [...catalog.tools.filter((t) => !t.outside).map((t) => t.name), ...catalog.internal]);
+// A tool's sources are in toolchain/tools/<source>, which its command may not name (koloq-repl: kqrepl).
+compare('tool', tools, [...catalog.tools.filter((t) => !t.outside).map((t) => t.source ?? t.name), ...catalog.internal]);
 for (const p of problems) console.error(p);
 if (problems.length) process.exit(1);
 const counts = { tag, modules: modules.length, chapters };
