@@ -47,13 +47,20 @@ const c = r.pre ? { sh: d.shPre, shRuntime: d.shRuntimePre, ps1: d.ps1Pre, ps1Ru
       <pre class="term" tabindex="0"><code>{c.sh}</code></pre>
       <p>Or with Homebrew:</p>
       <pre class="term" tabindex="0"><code>{d.brew}</code></pre>
-      <p>On Debian and Ubuntu, <a href="/download/">download</a> the two kit packages of your architecture, then:</p>
+      <p>On Debian and Ubuntu, add the Koloq apt repository, signed by the key <code>298A 85E4 AF45 8042 7A4F 32A2 A98B B8E1 C58C 1B29</code> (amd64 and arm64):</p>
+      <pre class="term" tabindex="0"><code>{d.aptSetup}</code></pre>
+      <p>Then install the kit:</p>
+      <pre class="term" tabindex="0"><code>{d.aptKit}</code></pre>
+      <p><code>koloq</code> puts the commands of the current version in <code>/usr/bin</code>. Each version is also a package of its own, <code>koloq-&lt;version&gt;</code>, installed under <code>/usr/lib/koloq/&lt;version&gt;/</code> beside the others; the repository keeps the last 3 versions.</p>
+      <p>Or <a href="/download/">download</a> the two kit packages of your architecture, then:</p>
       <pre class="term" tabindex="0"><code>{d.deb}</code></pre>
       <h3>Runtime</h3>
       <pre class="term" tabindex="0"><code>{c.shRuntime}</code></pre>
       <p>Or with Homebrew:</p>
       <pre class="term" tabindex="0"><code>{d.brewRuntime}</code></pre>
-      <p>On Debian and Ubuntu, with the two runtime packages:</p>
+      <p>On Debian and Ubuntu, with the repository added as above:</p>
+      <pre class="term" tabindex="0"><code>{d.aptRuntime}</code></pre>
+      <p>Or with the two runtime packages:</p>
       <pre class="term" tabindex="0"><code>{d.debRuntime}</code></pre>
       <p><code>apt</code> keeps one product: the commands of one replace those of the other.</p>
       <p>Homebrew, scoop, winget and the <code>.msi</code> packages hold one product too: each refuses to install while the other is installed.</p>
