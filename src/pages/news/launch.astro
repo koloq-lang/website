@@ -1,0 +1,60 @@
+---
+// Copyright (c) 2026 Koloq contributors
+// SPDX-License-Identifier: MIT OR Apache-2.0
+// The launch article (T296): a draft until the day of the announcement, when its date is
+// filled in src/data/news.mjs. Every technical sentence rests on the documentation of the
+// release, or on a measure whose source it names. The program is examples/launch.kq, which
+// scripts/check_examples.sh runs against the release.
+import Page from '../../layouts/Page.astro';
+import { articles, ready } from '../../data/news.mjs';
+import d from '../../data/install.json';
+import program from '../../../examples/launch.kq?raw';
+import output from '../../../examples/launch.out?raw';
+const a = articles.find((x) => x.slug === 'launch')!;
+const guide = '/docs/latest/lang/guide/';
+---
+<Page title={`${a.title} — Koloq`} description={a.summary} draft={!ready(a)}>
+  <article class="wrap prose doc news" data-unfinished={ready(a) ? undefined : true}>
+    <p class="when">{a.date || 'Date to come'} · {a.version}, build {a.tag}</p>
+    <h1>{a.title}</h1>
+    <p class="lead">Koloq is a simple, object-oriented, general-purpose language that runs anywhere, with concurrency built in. Today its second release candidate, {a.version}, is public: the language, the virtual machine, the standard library and the tools, under the MIT and Apache 2.0 licences.</p>
+
+    <h2 id="why">Why Koloq</h2>
+    <p>Most programs start on one core and one machine, and many of them end up needing more. In most languages that is the moment you change tools: threads and locks, a framework, a message broker, another runtime. Koloq wants the program you start with to be the one that grows.</p>
+    <p>So Koloq is first a plain language: classes, interfaces, generics, enums, pattern matching, exceptions, <a href={`${guide}01-introduction.html`}>static types that are mostly inferred</a>. You can write a whole program without ever thinking about concurrency. When you need it, it is already there, in the language, not in a library: <strong>actors</strong>.</p>
+
+    <h2 id="different">What it does differently</h2>
+    <ul>
+      <li><strong>An actor is a class.</strong> You declare it with <code>actor class</code>, start it with <code>spawn</code>, and call its methods. A call returns at once; <code>await</code> waits for the answer. <a href={`${guide}38-actors-overview.html`}>The guide</a> says the rest: an actor handles one message at a time, so its fields need no lock.</li>
+      <li><strong>No shared mutable memory.</strong> Each actor has its own heap. What you send to an actor is copied (<code>clone</code>), given away (<code>mov</code>), or frozen and shared without a copy (<a href={`${guide}139-frozen-values.html`}><code>freeze</code></a>); a mutable reference cannot cross, and the compiler says so. <a href={`${guide}42-data-passing-move.html`}>Data passing, <code>mov</code> and <code>clone</code></a>.</li>
+      <li><strong>One kit, built by itself.</strong> The compiler is written in Koloq and compiles itself; the virtual machine is portable C99. The kit holds the compiler, the package manager, a debugger, a profiler, a language server, a REPL, a documentation generator and an MCP server for coding agents, on Linux, macOS and Windows. <a href="/why/">Why Koloq</a> gives the source of each claim.</li>
+      <li><strong>Portable bytecode.</strong> A package built once runs on every platform's virtual machine.</li>
+    </ul>
+
+    <h2 id="program">A program with actors</h2>
+    <p>This program counts the primes below 200,000 twice: once with a plain object, then with four actors that each take a quarter of the range and run at the same time. The class does the work in both cases; the actor only gives it a mailbox.</p>
+    <pre class="code" tabindex="0"><code>{program}</code></pre>
+    <p>What it prints:</p>
+    <pre class="term" tabindex="0"><code>{output}</code></pre>
+    <p>The site's own checks compile and run it with {a.version} at every change, and compare what it prints with this output. Try it in <a href="https://play.koloq.org/">the playground</a>, without installing anything.</p>
+
+    <h2 id="numbers">The numbers</h2>
+    <p class="todo">To be filled with the measures of {a.version}, each with its source (T296).</p>
+
+    <h2 id="next">What comes next</h2>
+    <p>{a.version} is a release candidate: the language, the binary format and the standard library are the ones 1.0.0 is meant to ship, and what changes before 1.0.0 is a fix. Tell us what breaks: that is what this phase is for.</p>
+    <p>After 1.0.0, <a href="/mesh/">Koloq Actor Mesh</a> is coming: the same actors, placed, supervised and moved across machines. It is not available yet, and we give it no date.</p>
+
+    <h2 id="try">Try it</h2>
+    <pre class="term" tabindex="0"><code># macOS and Linux
+{d.shPre}
+
+# Windows
+{d.ps1Pre}</code></pre>
+    <ul>
+      <li><a href="/start/">Start</a>: a first program in a few minutes.</li>
+      <li><a href="/contribute/">Contribute</a>: publish a library in the index; the <a href="/ecosystem/">ecosystem</a> lists what is wanted.</li>
+      <li><a href="/community/">Community</a>: where to ask, report and follow.</li>
+    </ul>
+  </article>
+</Page>
