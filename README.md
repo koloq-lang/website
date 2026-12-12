@@ -10,6 +10,9 @@ node scripts/check_site.mjs dist   # links, names, no resource of another site
 scripts/check_examples.sh          # examples/ with the kqc and kqvm of the PATH
 ```
 
+To run these checks against a given build of the toolchain (the kit's variables, the `koloq`
+checkout, small machines), see [`scripts/README.md`](scripts/README.md).
+
 **A built site is read through a local server**, never opened as a file: its addresses
 (`/_astro/…`) are absolute, and under `file://` the style sheet does not load. The CI's
 artifact `site` is read the same way:
