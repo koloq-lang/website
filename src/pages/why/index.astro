@@ -29,6 +29,8 @@ const id = (t: string) => 'part-' + t.toLowerCase().replaceAll(' ', '-');
     <dl class="uses more-list">
       {more.map(([title, text, c, anchor]: any) => <div><dt><a href={href(c, anchor)}>{title}</a></dt><dd set:html={code(text)} /></div>)}
     </dl>
+    <h2 id="name">The name</h2>
+    <p>Koloq comes from the Latin <em>colloquium</em>, speaking together: <em>colloquy</em> in English, <em>colloque</em> in French. It reads two ways. A language that speaks plainly, as <em>colloquial</em> speech does. And actors that talk to each other by messages. Say it as one word, ko-lok, /ko.lɔk/, and write it as one word too, in lower case when you can: <a href="/brand/">koloq</a>.</p>
     <p>To learn the language step by step: <a href="/start/">the tutorial</a>. To try it now: <a href="/install/">install it</a>.</p>
   </div>
 </Page>
