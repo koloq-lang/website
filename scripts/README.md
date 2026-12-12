@@ -27,7 +27,7 @@ version). So set them all, to the kit under test:
 
 ```bash
 export PATH="$kit/bin:$PATH"
-export KOLOQ_HOME="$kit_home"
+export KOLOQ_HOME="$work/home"   # the KOLOQ_HOME given to install.sh below
 export KOLOQ_STD_LIB="$kit/lib" KOLOQ_STD_BIN="$kit/bin" KOLOQ_STD_DOC="$kit/doc"
 kqc --version    # the build under test, not another
 ```
@@ -90,6 +90,6 @@ the CI job.
 ## Small machines
 
 `check_examples.sh` runs `koloq test` on `examples/contribute`, which compiles in parallel. On a
-small machine without swap that can run out of memory; run `koloq test -j 1` instead (`-j <n>` is how many tests run at once; edit the
-line in `check_examples.sh` for the run, or run the library's test by hand from a copy of
-`examples/contribute`). See T312 (the memory use of `koloq test`).
+small machine without swap that can run out of memory; run `koloq test -j 1` instead (`-j <n>` is
+how many tests run at once). Edit that line in `check_examples.sh` for the run, or run the
+library's test by hand from a copy of `examples/contribute`.
