@@ -46,7 +46,7 @@ const bench = 'https://github.com/koloq-lang/koloq/tree/16cf33c/vm/bench/signatu
     <h3 id="simple">If you want a language that stays simple: from Python</h3>
     <ul>
       <li>Types are <a href={`${guide}01-introduction.html`}>mostly inferred</a>: you write few of them, and the mistakes they catch are caught before the program runs, not in production.</li>
-      <li>Bindings are immutable by default: <code>val</code> for what does not change, <code>var</code> for what does.</li>
+      <li><code>val</code> for what does not change, <code>var</code> for what does: the compiler <a href={`${guide}04-declarations-immutability.html`}>refuses a change to a <code>val</code></a>.</li>
       <li><a href={`${guide}22-formatted-strings.html`}>Formatted strings</a> with Python-like format specifiers.</li>
       <li><code>koloq-repl</code> runs what you type, <a href={`${guide}appendix-m-koloq-repl.html`}>line by line</a>, and shows each value with its type. An error names the line, and often <a href={`${guide}appendix-i-error-codes.html`}>what to write instead</a>.</li>
       <li>A standard library for the everyday work: <a href={`${guide}65-encoding.json.html`}>JSON</a>, CSV, regular expressions, files, dates, <a href={`${guide}80-net.http.html`}>an HTTP client and server</a>, databases, cryptography. <code>koloq</code> creates, builds, tests and packages a project.</li>
@@ -55,7 +55,7 @@ const bench = 'https://github.com/koloq-lang/koloq/tree/16cf33c/vm/bench/signatu
     <h3 id="fast">If you care about speed: from C</h3>
     <ul>
       <li>Let us be plain: Koloq is not C. Programs run on a virtual machine, an interpreter written in portable C99, without a JIT.</li>
-      <li>It is a quick one. On seven small programs, it runs <strong>1.5 to 15 times as fast as CPython 3.14</strong>, and faster than Lua 5.4 on five of the seven; Lua is faster on strings and maps, and Java 21 with its JIT is faster than Koloq on all seven.</li>
+      <li>It is a quick one. On seven small programs, it runs <strong>1.5 to 15 times as fast as CPython 3.14</strong>. Lua 5.4 is faster on strings and maps, and Java 21 with its JIT is faster than Koloq on all seven.</li>
       <li>It is small: an empty program uses <strong>5.3 MB</strong> of memory.</li>
       <li><a href={`${guide}15-structs.html`}>Structs</a> are value types, and <a href={`${guide}90-lang.ffi.html`}><code>lang.ffi</code></a> calls the C functions of a native library (<code>.so</code>, <code>.dylib</code>, <code>.dll</code>), without writing glue code in C.</li>
     </ul>
