@@ -10,7 +10,7 @@ export const articles = [
     tag: 'b35',
     date: '',
     author: '',
-    summary: 'A simple, object-oriented, general-purpose language, with actors built in. The second release candidate is out: try it before 1.0.0.',
+    summary: 'A general-purpose language, typed and object-oriented, that runs on macOS, Linux and Windows. The second release candidate is out: try it before 1.0.0.',
   },
   {
     slug: 'rc1',

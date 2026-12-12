@@ -2,56 +2,46 @@ program main
 
 import io
 
-// Counts the primes below a bound, one number at a time.
-class Primes {
+// Counts the words of a text, whatever their case.
+class Tally {
+    var counts : map<string, int32> = {}
+
     fn init() {}
 
-    fn is_prime(n : int64) -> bool {
-        if n < 2 { return false }
-        var d : int64 = 2
-        while d * d <= n {
-            if n % d == 0 { return false }
-            d += 1
+    fn add(text : string) var {
+        for var word in text.lower().split(" ") {
+            val w = word.trim()
+            if w.len() > 0 {
+                self.counts[w] = self.counts.get_or(w, 0) + 1
+            }
         }
-        return true
     }
 
-    fn count(low : int64, high : int64) -> int64 {
-        var found : int64 = 0
-        for var n in low..high {
-            if self.is_prime(n) { found += 1 }
-        }
-        return found
-    }
-}
-
-// The same work, done by an actor: it runs beside the others.
-actor class Worker extends Actor {
-    fn count(low : int64, high : int64) -> int64 {
-        return Primes().count(low, high)
+    // The n most frequent words; at equal counts, in alphabetical order.
+    fn top(n : int32) -> array<string> {
+        val counts = self.counts
+        var words = counts.keys()
+        words.sort_by(| a : string, b : string | -> enum Ordering {
+            if counts[a] > counts[b] { return Ordering.LESS }
+            if counts[a] < counts[b] { return Ordering.GREATER }
+            if a < b { return Ordering.LESS }
+            return Ordering.GREATER
+        })
+        return words.slice(0, n)
     }
 }
 
 fn main() {
-    val bound : int64 = 200000
-
-    // One core: a plain object.
-    val alone = Primes().count(0, bound)
-    io.println("one object: {alone} primes below {bound}")
-
-    // Four actors, each with a quarter of the range.
-    val parts : int64 = 4
-    val size = bound / parts
-    var answers : array<future<int64>> = []
-    for var i in 0..parts {
-        val worker = spawn<Worker>()
-        val answer = async worker.count(i * size, (i + 1) * size)
-        answers.append(answer)
+    val lines = [
+        "the cat sat on the mat",
+        "The dog sat on the log",
+        "a cat and a dog"
+    ]
+    var tally = Tally()
+    for var line in lines {
+        tally.add(line)
     }
-    var together : int64 = 0
-    val counts = await all_responses(answers)
-    for var n in counts {
-        together += n
+    for var word in tally.top(3) {
+        io.println("{word:<6s} {tally.counts[word]}")
     }
-    io.println("four actors: {together} primes below {bound}")
 }

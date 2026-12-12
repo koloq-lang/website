@@ -2,14 +2,18 @@
 // Copyright (c) 2026 Koloq contributors
 // SPDX-License-Identifier: MIT OR Apache-2.0
 // The launch article (T296): a draft until the day of the announcement, when its date is
-// filled in src/data/news.mjs, with its author. Every technical sentence rests on the documentation of the
-// release, or on a measure whose source it names. The program is examples/launch.kq, which
+// filled in src/data/news.mjs, with its author. It speaks to an ordinary developer: what
+// Koloq gives each kind of programmer, actors as one reason among others. Every technical
+// sentence rests on the documentation of the release, or on a measure whose source it names.
+// Its programs are examples/launch.kq and examples/launch_actors.kq, which
 // scripts/check_examples.sh runs against the release.
 import Page from '../../layouts/Page.astro';
 import { articles, ready } from '../../data/news.mjs';
 import d from '../../data/install.json';
 import program from '../../../examples/launch.kq?raw';
 import output from '../../../examples/launch.out?raw';
+import actors from '../../../examples/launch_actors.kq?raw';
+import actorsOutput from '../../../examples/launch_actors.out?raw';
 const a = articles.find((x) => x.slug === 'launch')!;
 const guide = '/docs/latest/lang/guide/';
 // The bench of the numbers (T306), at the commit it was run from.
@@ -20,47 +24,57 @@ const bench = 'https://github.com/koloq-lang/koloq/tree/16cf33c/vm/bench/signatu
     <p class="when">{a.date || 'Date to come'} · {a.version}, build {a.tag}</p>
     <h1>{a.title}</h1>
     <p class="byline">By {a.author || 'TODO: the author, at the review (M261)'}</p>
-    <p class="lead">Koloq is a simple, object-oriented, general-purpose language that runs anywhere, with concurrency built in. Today its second release candidate, {a.version}, is public: the language, the virtual machine, the standard library and the tools, under your choice of the MIT or Apache 2.0 licence.</p>
+    <p class="lead">Koloq is a general-purpose programming language: classes, collections and strings, types checked before the program runs, a standard library for the everyday work, and one kit of tools, on macOS, Linux and Windows. Today its second release candidate, {a.version}, is public, under your choice of the MIT or Apache 2.0 licence. This article says what it can give you, whatever language you come from, and how to try it in a few minutes.</p>
 
-    <h2 id="why">Why Koloq</h2>
-    <p>Most programs start on one core and one machine, and many of them end up needing more. In most languages that is the moment you change tools: threads and locks, a framework, a message broker, another runtime. Koloq wants the program you start with to be the one that grows.</p>
-    <p>So Koloq is first a plain language: classes, interfaces, generics, enums, pattern matching, exceptions, <a href={`${guide}01-introduction.html`}>static types that are mostly inferred</a>. You can write a whole program without ever thinking about concurrency. When you need it, it is already there, in the language, not in a library: <strong>actors</strong>.</p>
-
-    <h2 id="different">What it does differently</h2>
-    <ul>
-      <li><strong>An actor is a class.</strong> You declare it with <code>actor class</code>, start it with <code>spawn</code>, and call its methods. A plain call sends the message and returns at once; <code>await</code> waits for the answer; <code>async</code> gives a future. <a href={`${guide}38-actors-overview.html`}>The guide</a> says the rest: an actor handles one message at a time, so its fields need no lock.</li>
-      <li><strong>No shared mutable memory.</strong> Each actor has its own heap. What you send to an actor is copied (<code>clone</code>), given away (<code>mov</code>), or frozen and shared without a copy (<a href={`${guide}139-frozen-values.html`}><code>freeze</code></a>); a mutable reference cannot cross, and the compiler says so. <a href={`${guide}42-data-passing-move.html`}>Data passing, <code>mov</code> and <code>clone</code></a>.</li>
-      <li><strong>One kit, built by itself.</strong> The compiler is written in Koloq and compiles itself; the virtual machine is portable C99. The kit holds the compiler, the package manager, a debugger, a profiler, a language server, a REPL, a documentation generator and an MCP server for coding agents, on Linux, macOS and Windows. <a href="/why/">Why Koloq</a> gives the source of each claim.</li>
-      <li><strong>Portable bytecode.</strong> A package built once runs on every platform's virtual machine.</li>
-    </ul>
-
-    <h2 id="program">A program with actors</h2>
-    <p>This program counts the primes below 200,000 twice: once with a plain object, then with four actors that each take a quarter of the range and run at the same time. The class <code>Primes</code> does the work in both cases, by trial division; the actor only gives it a mailbox.</p>
+    <h2 id="look">A first look</h2>
+    <p>A small everyday task: count the words of a few lines of text, whatever their case, and print the three most frequent.</p>
     <pre class="code" tabindex="0"><code>{program}</code></pre>
     <p>What it prints:</p>
     <pre class="term" tabindex="0"><code>{output}</code></pre>
-    <p>The site's own checks compile and run it with {a.version} at every change, and compare what it prints with this output. Try it in <a href="https://play.koloq.org/">the playground</a>, without installing anything.</p>
+    <p>If you know Python or Java, you can read it already. A class with a constructor, <code>init</code>, and methods. A <code>map</code> from words to counts, and <code>get_or</code> for a word not seen yet. A list sorted with a small function, a lambda. Strings with <code>{'{…}'}</code> placeholders, and a format, <code>:&lt;6s</code>, as in Python. Few types are written: <code>val lines = [...]</code> is enough, the compiler infers the rest and checks it before the program runs. The site's own checks compile and run this program with {a.version} at every change, and compare what it prints with this output. Try it in <a href="https://play.koloq.org/">the playground</a>, without installing anything.</p>
 
-    <h2 id="numbers">The numbers</h2>
-    <p>We measured {a.version}, build {a.tag}, with the bench that ships in the repository, <a href={bench}><code>vm/bench/signature</code></a>, on one ordinary desktop at rest: an Intel Core i5-11400F (6 cores, 12 threads), 30 GB, Ubuntu 26.04, Linux x86_64.</p>
+    <h2 id="you">What it gives you</h2>
+
+    <h3 id="powerful">If you want a language with power: from Java, C# or C++</h3>
     <ul>
-      <li><strong>An actor round trip</strong>, a call and its <code>await</code>, takes 6.2 µs (3,000 round trips, the empty program's time taken off).</li>
-      <li><strong>Memory.</strong> An empty program uses 5.3 MB (peak RSS). Each actor adds about 16 KB: 200 actors fit in 8.4 MB.</li>
-      <li><strong>Speed.</strong> Seven small programs, each also written in Python, Lua and Java. The virtual machine is an interpreter, without a JIT. On these programs it runs 1.5 to 15 times as fast as CPython 3.14, and faster than Lua 5.4 on five of the seven; Lua is faster on <code>string</code> and <code>map</code>. Java 21 with its JIT is faster than Koloq on all seven.</li>
+      <li>Classes with <a href={`${guide}33-inheritance.html`}>single and multiple inheritance</a>, <a href={`${guide}138-interfaces.html`}>interfaces</a>, access modifiers and <a href={`${guide}34-operator-overloading.html`}>operator overloading</a>.</li>
+      <li><a href={`${guide}18-generics.html`}>Generics</a> for functions, structs, classes, interfaces and typedefs; <a href={`${guide}36-extensions.html`}>extensions</a> that add methods to existing types, even <code>int32</code> or <code>string</code>.</li>
+      <li>Sum types and <a href={`${guide}25-match.html`}><code>match</code></a>: a <code>match</code> on an enum that forgets a member does not compile, and the error names it.</li>
+      <li><a href={`${guide}37-exceptions.html`}>Exceptions</a>, with <code>try</code>, <code>catch</code> and <code>finally</code>.</li>
     </ul>
-    <table>
-      <thead><tr><th>program</th><th>Koloq</th><th>CPython 3.14</th><th>Lua 5.4</th></tr></thead>
-      <tbody>
-        <tr><td>fib</td><td>0.079 s</td><td>0.184 s</td><td>0.111 s</td></tr>
-        <tr><td>loop</td><td>0.264 s</td><td>3.853 s</td><td>0.354 s</td></tr>
-        <tr><td>class</td><td>1.101 s</td><td>1.646 s</td><td>1.621 s</td></tr>
-        <tr><td>array</td><td>0.285 s</td><td>1.732 s</td><td>0.322 s</td></tr>
-        <tr><td>string</td><td>0.963 s</td><td>1.964 s</td><td>0.637 s</td></tr>
-        <tr><td>map</td><td>0.276 s</td><td>0.846 s</td><td>0.078 s</td></tr>
-        <tr><td>struct</td><td>0.851 s</td><td>1.390 s</td><td>1.078 s</td></tr>
-      </tbody>
-    </table>
-    <p>Each time is the best of three interleaved rounds. To run the bench yourself, from a checkout of the repository, with the kit of {a.version} unpacked in <code>$K</code>:</p>
+
+    <h3 id="simple">If you want a language that stays simple: from Python</h3>
+    <ul>
+      <li>Types are <a href={`${guide}01-introduction.html`}>mostly inferred</a>: you write few of them, and the mistakes they catch are caught before the program runs, not in production.</li>
+      <li>Bindings are immutable by default: <code>val</code> for what does not change, <code>var</code> for what does.</li>
+      <li><a href={`${guide}22-formatted-strings.html`}>Formatted strings</a> with Python-like format specifiers.</li>
+      <li><code>koloq-repl</code> runs what you type, <a href={`${guide}appendix-m-koloq-repl.html`}>line by line</a>, and shows each value with its type. An error names the line, and often <a href={`${guide}appendix-i-error-codes.html`}>what to write instead</a>.</li>
+      <li>A standard library for the everyday work: <a href={`${guide}65-encoding.json.html`}>JSON</a>, CSV, regular expressions, files, dates, <a href={`${guide}80-net.http.html`}>an HTTP client and server</a>, databases, cryptography. <code>koloq</code> creates, builds, tests and packages a project.</li>
+    </ul>
+
+    <h3 id="fast">If you care about speed: from C</h3>
+    <ul>
+      <li>Let us be plain: Koloq is not C. Programs run on a virtual machine, an interpreter written in portable C99, without a JIT.</li>
+      <li>It is a quick one. On seven small programs, it runs <strong>1.5 to 15 times as fast as CPython 3.14</strong>, and faster than Lua 5.4 on five of the seven; Lua is faster on strings and maps, and Java 21 with its JIT is faster than Koloq on all seven.</li>
+      <li>It is small: an empty program uses <strong>5.3 MB</strong> of memory.</li>
+      <li><a href={`${guide}15-structs.html`}>Structs</a> are value types, and <a href={`${guide}90-lang.ffi.html`}><code>lang.ffi</code></a> calls the C functions of a native library (<code>.so</code>, <code>.dylib</code>, <code>.dll</code>), without writing glue code in C.</li>
+    </ul>
+
+    <h3 id="portable">If you want portability and openness: from Java or Lua</h3>
+    <ul>
+      <li>A program compiles to bytecode, which does not depend on the machine: <a href={`${guide}appendix-g-koloq.html`}>one package, one <code>.kqp</code> file</a>, serves macOS (Apple silicon and x86_64), Linux (x86_64 and arm64) and Windows (x86_64 and arm64).</li>
+      <li>Whoever receives it needs only the runtime: <a href={`${guide}appendix-j-kqapp.html`}><code>kqapp</code></a> installs it as a command, without the compiler.</li>
+      <li>Everything is open, under your choice of the MIT or Apache 2.0 licence: the language, the virtual machine, the standard library and the tools. The compiler is written in Koloq and compiles itself. <a href="/why/">Why Koloq</a> gives the source of each claim.</li>
+    </ul>
+
+    <h3 id="concurrency">If you need concurrency: actors, in the language</h3>
+    <p>When one core is not enough, Koloq does not send you to threads and locks, nor to a framework. Concurrency is in the language: an <a href={`${guide}38-actors-overview.html`}>actor</a> is a class, declared with <code>actor class</code> and started with <code>spawn</code>. It handles one message at a time and has its own heap, so its fields need no lock, and a mutable reference cannot cross from one actor to another: the compiler says so. What you send is <a href={`${guide}42-data-passing-move.html`}>copied or given away</a>, or <a href={`${guide}139-frozen-values.html`}>frozen</a> and shared without a copy. An actor is light: each one adds about <strong>16 KB</strong>.</p>
+    <pre class="code" tabindex="0"><code>{actors}</code></pre>
+    <pre class="term" tabindex="0"><code>{actorsOutput}</code></pre>
+    <p>A plain call sends the message and returns at once; <code>await</code> waits for the answer; <code>async</code> gives a future, here one per actor, and <code>all_responses</code> waits for them all.</p>
+
+    <h2 id="numbers">Where the numbers come from</h2>
+    <p>We measured {a.version}, build {a.tag}, with the bench that ships in the repository, <a href={bench}><code>vm/bench/signature</code></a>, on one ordinary desktop at rest: an Intel Core i5-11400F (6 cores, 12 threads), 30 GB, Ubuntu 26.04, Linux x86_64. Each time is the best of three interleaved rounds; the memory is the peak RSS. To run it yourself, from a checkout of the repository, with the kit of {a.version} unpacked in <code>$K</code>:</p>
     <pre class="term" tabindex="0"><code>export KOLOQ_STD_BIN=$K/bin KOLOQ_STD_LIB=$K/lib KOLOQ_STD_DOC=$K/doc PATH=$K/bin:$PATH
 vm/bench/signature/signature.sh --out out --only M2,M3,M5</code></pre>
 
@@ -69,15 +83,21 @@ vm/bench/signature/signature.sh --out out --only M2,M3,M5</code></pre>
     <p>After 1.0.0, <a href="/mesh/">Koloq Actor Mesh</a> is coming: the same actors, placed, supervised and moved across machines. It is not available yet, and we give it no date.</p>
 
     <h2 id="try">Try it</h2>
+    <p>Install the kit with one command:</p>
     <pre class="term" tabindex="0"><code># macOS and Linux
 {d.shPre}
 
 # Windows
 {d.ps1Pre}</code></pre>
+    <p>Then a first program:</p>
+    <pre class="term" tabindex="0"><code>koloq new hello
+cd hello
+koloq run</code></pre>
+    <p>It prints <code>Hello, world!</code>. Where to go next:</p>
     <ul>
-      <li><a href="/start/">Start</a>: a first program in a few minutes.</li>
-      <li><a href="/contribute/">Contribute</a>: publish a library in the index; the <a href="/ecosystem/">ecosystem</a> lists what is wanted.</li>
-      <li><a href="/community/">Community</a>: where to ask, report and follow.</li>
+      <li><a href="/start/">Start</a>: one application built step by step, from a function to a package that serves over HTTP.</li>
+      <li><a href={`${guide}01-introduction.html`}>The guide</a>: the whole language and its standard library.</li>
+      <li><a href="/community/">Community</a>: where to ask, report and follow. And <a href="/contribute/">Contribute</a>, to publish a library in the index.</li>
     </ul>
   </article>
 </Page>
