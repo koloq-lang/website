@@ -7,6 +7,8 @@ import d from '../data/install.json';
 import r from '../data/release.json';
 // Until 1.0.0 every release is a pre-release, which the scripts take with --pre.
 const c = r.pre ? { sh: d.shPre, shRuntime: d.shRuntimePre, ps1: d.ps1Pre, ps1Runtime: d.ps1RuntimePre } : d;
+// A build's full name, as --version and --list show it.
+const full = `${r.version}+${r.tag}`;
 ---
 <Page title="Install Koloq" description="Install the Koloq Development Kit or the Koloq Runtime on macOS, Linux or Windows, check it, update it, remove it.">
   <div class="wrap prose doc">
@@ -51,7 +53,7 @@ const c = r.pre ? { sh: d.shPre, shRuntime: d.shRuntimePre, ps1: d.ps1Pre, ps1Ru
       <pre class="term" tabindex="0"><code>{d.aptSetup}</code></pre>
       <p>Then install the kit:</p>
       <pre class="term" tabindex="0"><code>{d.aptKit}</code></pre>
-      <p><code>koloq</code> puts the commands of the current version in <code>/usr/bin</code>. Each version is also a package of its own, <code>koloq-&lt;version&gt;</code>, installed under <code>/usr/lib/koloq/&lt;version&gt;/</code> beside the others; the repository keeps the last 3 versions.</p>
+      <p><code>koloq</code> puts the commands of the current version in <code>/usr/bin</code>. Each build is also a package of its own, <code>koloq-&lt;version&gt;.b&lt;N&gt;</code>, installed under <code>/usr/lib/koloq/&lt;version&gt;+b&lt;N&gt;/</code> beside the others; the repository keeps the last 3 versions.</p>
       <p>Or <a href="/download/">download</a> the two kit packages of your architecture, then:</p>
       <pre class="term" tabindex="0"><code>{d.deb}</code></pre>
       <h3>Runtime</h3>
@@ -92,7 +94,8 @@ const c = r.pre ? { sh: d.shPre, shRuntime: d.shRuntimePre, ps1: d.ps1Pre, ps1Ru
     <p>Or, in VS Code: <em>Extensions › … › Install from VSIX…</em>. The extension will come to the Visual Studio Marketplace later.</p>
 
     <h2 id="check">Check it</h2>
-    <p>The scripts put each version in <code>~/.koloq/toolchains/&lt;version&gt;</code>, <code>runtime-&lt;version&gt;</code> for the runtime, and the commands of the version in use in <code>~/.koloq/bin</code>. On macOS and Linux, <code>install.sh</code> tells you when that directory is missing from your <code>PATH</code>; on Windows, <code>install.ps1</code> adds it, and a new terminal sees it.</p>
+    <p>The scripts put each build in a directory of its own, <code>~/.koloq/toolchains/&lt;version&gt;+b&lt;N&gt;/</code>, or <code>runtime-&lt;version&gt;+b&lt;N&gt;/</code> for the runtime. <code>&lt;version&gt;+b&lt;N&gt;</code> is the build's full name, the one <code>--version</code> shows: <code>{full}</code>, for example. A directory that an earlier script named by the version alone is renamed at the next install.</p>
+    <p>The commands of the build in use are in <code>~/.koloq/bin</code> on macOS and Linux, and in <code>~\.koloq\toolchain\bin</code> on Windows. <code>install.sh</code> tells you when that directory is missing from your <code>PATH</code>; <code>install.ps1</code> adds it, and a new terminal sees it.</p>
     <pre class="term" tabindex="0"><code># Development Kit
 kqc --version
 
@@ -101,14 +104,14 @@ kqvm --version</code></pre>
     <p>Neither needs an environment variable.</p>
 
     <h2 id="update">Update</h2>
-    <p>With the scripts, run the same command again. The new version goes beside the old one and becomes the one in use.</p>
+    <p>With the scripts, run the same command again. The new build goes beside the old one, even when both have the same version, and becomes the one in use.</p>
     <dl class="uses">
       <div><dt>winget</dt><dd><code>winget upgrade koloq.koloq</code>, or <code>koloq.Runtime</code></dd></div>
       <div><dt>.deb</dt><dd>Install the newer packages. The files of two versions live side by side; the commands are those of the last one.</dd></div>
       <div><dt>.msi</dt><dd>Install the newer one: it replaces the older one of the same product.</dd></div>
       <div><dt>Homebrew, scoop</dt><dd>As any other package they installed.</dd></div>
     </dl>
-    <p>With the scripts, list the versions installed and switch from one to another:</p>
+    <p>With the scripts, list the builds installed and switch from one to another:</p>
     <pre class="term" tabindex="0"><code># macOS and Linux
 curl -fsSL https://koloq.org/install.sh | sh -s -- --list
 curl -fsSL https://koloq.org/install.sh | sh -s -- --use &lt;version&gt;
@@ -116,11 +119,12 @@ curl -fsSL https://koloq.org/install.sh | sh -s -- --use &lt;version&gt;
 # Windows
 & ([scriptblock]::Create((irm https://koloq.org/install.ps1))) -List
 & ([scriptblock]::Create((irm https://koloq.org/install.ps1))) -Use &lt;version&gt;</code></pre>
+    <p>Give the full name <code>--list</code> shows, such as <code>{full}</code>. The version alone, <code>{r.version}</code>, is enough when only one build of it is installed.</p>
     <p>A given build: <code>--version b&lt;N&gt;</code>, or <code>-Version b&lt;N&gt;</code> on Windows. It goes with <code>--runtime</code> or <code>-Runtime</code> too.</p>
-    <p>To go from the runtime to the kit, install the kit, then remove <code>runtime-&lt;version&gt;</code>.</p>
+    <p>To go from the runtime to the kit, install the kit, then remove <code>runtime-&lt;version&gt;+b&lt;N&gt;</code>.</p>
 
     <h2 id="remove">Remove</h2>
-    <p>The version is the name <code>--list</code> gives: <code>runtime-&lt;version&gt;</code> for a runtime.</p>
+    <p>Here too, give the name <code>--list</code> shows: for a runtime, it starts with <code>runtime-</code>.</p>
     <pre class="term" tabindex="0"><code># macOS and Linux
 curl -fsSL https://koloq.org/install.sh | sh -s -- --uninstall &lt;version&gt;
 
