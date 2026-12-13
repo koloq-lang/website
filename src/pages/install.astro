@@ -92,9 +92,9 @@ const key = `https://github.com/koloq-lang/koloq/releases/download/${r.tag}/${r.
     </section>
 
     <h2 id="editor">The VS Code extension</h2>
-    <p>Highlighting, completion, diagnostics as you type, and the debugger, in Visual Studio Code. Download <a href={`https://github.com/${d.vscodeRepo}/releases/download/${d.vsixTag}/${d.vsix}`}><code>{d.vsix}</code></a> from its release, <code>{d.vsixTag}</code>, then:</p>
+    <p>Highlighting, completion, diagnostics as you type, and the debugger, in Visual Studio Code. The extension is on the <a href={`https://marketplace.visualstudio.com/items?itemName=${d.vscodeId}`}>Visual Studio Marketplace</a>:</p>
     <pre class="term" tabindex="0"><code>{d.code}</code></pre>
-    <p>Or, in VS Code: <em>Extensions › … › Install from VSIX…</em>. The extension will come to the Visual Studio Marketplace later.</p>
+    <p>Or, in VS Code, open <em>Extensions</em> and search for <code>{d.vscodeId}</code>.</p>
 
     <h2 id="check">Check it</h2>
     <p>The scripts put each build in a directory of its own, <code>~/.koloq/toolchains/&lt;version&gt;+b&lt;N&gt;/</code>, or <code>runtime-&lt;version&gt;+b&lt;N&gt;/</code> for the runtime. <code>&lt;version&gt;+b&lt;N&gt;</code> is the build's full name, the one <code>--version</code> shows: <code>{full}</code>, for example. A directory that an earlier script named by the version alone is renamed at the next install.</p>

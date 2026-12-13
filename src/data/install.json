@@ -21,9 +21,6 @@
   "apkKey": "cp koloq-packages.rsa.pub /etc/apk/keys/",
   "apk": "apk add ./koloq-1*.apk",
   "apkRuntime": "apk add ./koloq-runtime-1*.apk",
-  "vscodeRepo": "koloq-lang/vscode-koloq",
-  "vscodeVersion": "0.20.0",
-  "vsixTag": "v0.20.0",
-  "vsix": "koloq-vscode-0.20.0.vsix",
-  "code": "code --install-extension koloq-vscode-0.20.0.vsix"
+  "vscodeId": "koloq.koloq-vscode",
+  "code": "code --install-extension koloq.koloq-vscode"
 }

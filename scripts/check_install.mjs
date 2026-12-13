@@ -4,7 +4,7 @@
 // commands (src/data/install.json), the options, what the runtime holds, the project's key.
 // The archives' names are not there: the Download page reads them from a release.
 // With a checkout of the VS Code extension and its ref, also that its package.json is the
-// extension the page names (the .vsix, its tag): it lives in its own repository.
+// extension the page names (<publisher>.<name>): it lives in its own repository.
 //   node scripts/check_install.mjs <checkout of the toolchain> <ref> [<checkout of vscode-koloq> <ref>]
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
@@ -48,9 +48,9 @@ for (const [path, texts] of Object.entries(expected)) {
 }
 if (vscodeRepo) {
   const pkg = JSON.parse(execFileSync('git', ['-C', vscodeRepo, 'show', `${vscodeRef}:package.json`], { encoding: 'utf8' }));
-  const want = { name: 'koloq-vscode', publisher: 'koloq', version: d.vscodeVersion };
-  for (const [k, v] of Object.entries(want)) if (pkg[k] !== v) { console.error(`vscode-koloq package.json: ${k} is ${JSON.stringify(pkg[k])}, not ${JSON.stringify(v)}`); bad++; }
-  if (d.vsix !== `${pkg.name}-${pkg.version}.vsix` || d.vsixTag !== `v${pkg.version}` || !d.code.endsWith(d.vsix)) { console.error('install.json: vsix, vsixTag or code do not follow the extension\'s name and version'); bad++; }
+  const id = `${pkg.publisher}.${pkg.name}`;
+  if (d.vscodeId !== id) { console.error(`install.json: vscodeId is ${JSON.stringify(d.vscodeId)}, not ${JSON.stringify(id)}`); bad++; }
 }
+if (d.code !== `code --install-extension ${d.vscodeId}`) { console.error('install.json: code does not install vscodeId'); bad++; }
 console.log(bad ? `${bad} problem(s)` : `install: ok (${ref})`);
 process.exit(bad ? 1 : 0);
