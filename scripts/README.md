@@ -39,6 +39,9 @@ that the chapters the page links exist.
 
 ## Run against a build (`b36` as the example)
 
+`gh` must be logged in (`gh auth login`, or `GH_TOKEN` set): the repository is public, but `gh` refuses
+anonymous calls.
+
 Download the kit from the build's release and verify it before installing anything. The kit
 is the `koloq-<version>-linux-x86_64.tar.gz` of the release; `--from` makes `install.sh`
 install from the files you checked, and its `KOLOQ_HOME` keeps everything inside the directory
@@ -53,7 +56,8 @@ gh release download "$build" -R koloq-lang/koloq -D "$work/files" \
     -p SHA256SUMS -p SHA256SUMS.minisig -p 'koloq-[0-9]*-linux-x86_64.tar.gz'
 (cd "$work/files" && sha256sum -c --ignore-missing SHA256SUMS)   # every file must say OK
 
-# 2. Install it, into the work directory only.
+# 2. Install it, into the work directory only. The warning "SHA256SUMS's signature not checked"
+#    is expected here: `scripts/ci_toolchain.sh` (below) is the signed path.
 KOLOQ_HOME="$work/home" HOME="$work" sh <(gh api -H 'Accept: application/vnd.github.raw' \
     "repos/koloq-lang/koloq/contents/install/install.sh?ref=$build") --from "$work/files"
 kit="$(echo "$work"/home/toolchains/*)"
@@ -89,7 +93,7 @@ the CI job.
 
 ## Small machines
 
-`check_examples.sh` runs `koloq test` on `examples/contribute`, which compiles in parallel. On a
-small machine without swap that can run out of memory; run `koloq test -j 1` instead (`-j <n>` is
-how many tests run at once). Edit that line in `check_examples.sh` for the run, or run the
-library's test by hand from a copy of `examples/contribute`.
+With b36 and earlier builds, `koloq test` on a machine without swap can fail with
+`cannot allocate memory (ENOMEM)` when it starts `kqvm`, even with free memory, and `-j 1` does not
+help (this affects the `examples/contribute` step of `check_examples.sh`). Builds after b36 fix it. On
+b36, add swap or run `sysctl vm.overcommit_memory=1`.
