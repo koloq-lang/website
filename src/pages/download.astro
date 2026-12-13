@@ -8,6 +8,10 @@ import d from '../data/install.json';
 const url = (name: string) => `https://github.com/koloq-lang/koloq/releases/download/${r.tag}/${encodeURIComponent(name)}`;
 const size = (n: number) => n >= 1e6 ? `${(n / 1e6).toFixed(1)} MB` : `${Math.max(1, Math.round(n / 1e3))} kB`;
 const kinds: Record<string, string> = { archive: 'Archive', deb: 'Debian package', apk: 'Alpine package', msi: 'Windows Installer', docs: 'The documentation, in HTML', sbom: 'The software bill of materials (SPDX)' };
+// What a reader must know of one build, from its release notes; shown with that build only.
+const notes: Record<string, string> = {
+  b36: 'Build b36 is a test build: programs and libraries built with b35 must be rebuilt.',
+};
 const products = [['kit', 'Development Kit'], ['runtime', 'Runtime']] as const;
 ---
 <Page title="Download Koloq" description="The Koloq Development Kit and the Koloq Runtime for each system, with their sizes, sums and signature." draft={r.example}>
@@ -16,6 +20,7 @@ const products = [['kit', 'Development Kit'], ['runtime', 'Runtime']] as const;
     {r.example && <p class="example-note" data-example><strong>This is an example.</strong> No release is public yet: the names, sizes and sums below are made up, and nothing can be downloaded.</p>}
     <p class="lead">Version {r.version}, build {r.tag}.</p>
     {r.pre && <p class="callout" data-pre>This version is a pre-release, to be tried before 1.0.0.</p>}
+    {notes[r.tag] && <p class="callout">{notes[r.tag]}</p>}
     <dl class="uses">
       <div><dt>Koloq Development Kit</dt><dd>To write programs: the compiler, the tools, the standard library and the documentation. It runs programs too.</dd></div>
       <div><dt>Koloq Runtime</dt><dd>To run programs only: the virtual machine, <code>kqapp</code> and the data of the standard library.</dd></div>
