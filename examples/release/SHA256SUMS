@@ -1,4 +1,6 @@
+94a10200fd4e89273cfe24303fc1aed1bfd93fc94a4df8196bbc6735b3d9e20c  koloq-1.0.0-example-linux-arm64-musl.tar.gz
 ea63af0ac795fc9ad9436676a054f9e4d77fa1c3d48c57fa5a2f7eb72fc8b7b0  koloq-1.0.0-example-linux-arm64.tar.gz
+305e9f502d4e8f923514d21a40414a684b216e2bc03aee1cf4efa5c1bbf4a2e6  koloq-1.0.0-example-linux-x86_64-musl.tar.gz
 3fe2d368a78d0c7c5f5f10365ee6db72d115297419a49ca6591b82378f6095d3  koloq-1.0.0-example-linux-x86_64.tar.gz
 e323ededd02f8d8c9c8200865d38db7a3d2a1e6bee5b2da942fc0574a54805a4  koloq-1.0.0-example-macos-universal.tar.gz
 63e9f65b7b92782205a464a3a9cfa6c319efd2b08b859ba3bed2e1f5adcf80d3  koloq-1.0.0-example-windows-arm64.msi
@@ -8,8 +10,13 @@ e323ededd02f8d8c9c8200865d38db7a3d2a1e6bee5b2da942fc0574a54805a4  koloq-1.0.0-ex
 5c3fbe2c1f059505c9e521463946b3dcde3a4bb5573b374e3e810b1c3f35ad6c  koloq-1.0.0-example.spdx.json
 b2f0a416c5503c291f04a45b13bcf7e34ef25a22677bcace4c315963de123602  koloq-1.0.0-example_amd64.deb
 960c52aba6f76fe80edef81ba72e57b742eac15637e43964f2e8b4ee62bf6935  koloq-1.0.0-example_arm64.deb
+fcee08b9bb80e92ff63d4c26a08fc68c72876366de0610f0b2805bccec7ffd46  koloq-1.0.0_example_p0-r0.aarch64.apk
+eefeffaacecf34e4aa7c2c6e472f67cb8ca35e171d29505d190b69b7d578d118  koloq-1.0.0_example_p0-r0.x86_64.apk
 c71c629683b3101245a9e7eb2f736c303e3ffd1203bb90e6681d10f9f5bdd61a  koloq-docs-1.0.0-example.tar.gz
+d61c49372c7227aeee55e4aef1ed81283222fd1b5a79a10ab1e49311b149ce1b  koloq-packages.rsa.pub
+5842550ebeec6c6343a1edae1cf086343afbf7a822315cecb578dfc617d8d67a  koloq-runtime-1.0.0-example-linux-arm64-musl.tar.gz
 72ce9b5a310c56fcc2f313cb15b9dfb93f58d941ff48530ae2f4f72fe12ffe7b  koloq-runtime-1.0.0-example-linux-arm64.tar.gz
+f95077cb6f759cbd3217353d0c548e05ba4c9f4960a10dc6cb68e188b6ee338b  koloq-runtime-1.0.0-example-linux-x86_64-musl.tar.gz
 064ab10b8b6503dd608d273082e0b1f715ca1db9f0eb2d7442adc75debc1db56  koloq-runtime-1.0.0-example-linux-x86_64.tar.gz
 9f317c75192775807ba72cf6718c5489c6b706edbabbb086ba78daf523471044  koloq-runtime-1.0.0-example-macos-universal.tar.gz
 dbf73dbde4d83f0a04d1971c949d1329c0c910139d08694bebefd11a1fe8e614  koloq-runtime-1.0.0-example-windows-arm64.msi
@@ -18,6 +25,8 @@ e0bdc65b7af5b4d7d62dafc2e2f2eb4500b49b8bfc6bf536af249a7d88c88291  koloq-runtime-
 c903decd7d53fc91884e625f26c7dd138f15170ae36c0e004ff5d3aee10b917e  koloq-runtime-1.0.0-example-windows-x86_64.zip
 85792325b7d3c6b347b8572b1b9bf087e1b41225e36e56ae050ef249e2cce33b  koloq-runtime-1.0.0-example_amd64.deb
 ec763c8dc88684a9c0e67e607735d9147874c3325f96f7fe4f542afba593967d  koloq-runtime-1.0.0-example_arm64.deb
+a110a5ca1d008a981909a96c6353aa6451d84818f1710d0ba0a1132b179758fb  koloq-runtime-1.0.0_example_p0-r0.aarch64.apk
+7550b01dbb8554ef220a81ec75645dface6e507d23b2e38dd501f79251ec255c  koloq-runtime-1.0.0_example_p0-r0.x86_64.apk
 f2a635c8bb71ad9e43bc67236bcb3c5105d915f3f4270abed4b421b2da080587  koloq-runtime_1.0.0-example_amd64.deb
 f6951f754bf31d67efd928fdbffcdb7ce54630f54d831a0115cbfb84d05e7581  koloq-runtime_1.0.0-example_arm64.deb
 0b3bf0c62f9226a7bf9df07c96487d73b0e0a4fb5f1b2a67249bbbd359a809ec  koloq_1.0.0-example_amd64.deb

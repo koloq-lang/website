@@ -24,7 +24,7 @@ const show = (path) => {
 const d = JSON.parse(readFileSync(new URL('../src/data/install.json', import.meta.url)));
 const expected = {
   'install/install.sh': [d.sh, d.publicKey, '--version', '--use', '--list', '--uninstall', '--require-signature',
-    'macos-universal', 'linux-x86_64', 'linux-arm64', '.koloq/toolchains/<version>+b<N>/', 'is renamed for its build first', 'or the version alone when one build of\nit is installed', 'minisign -V -q -P',
+    'macos-universal', 'linux-x86_64', 'linux-arm64', 'linux-x86_64-musl or linux-arm64-musl', '.koloq/toolchains/<version>+b<N>/', 'is renamed for its build first', 'or the version alone when one build of\nit is installed', 'minisign -V -q -P',
     '--runtime) RUNTIME=1', 'V="runtime-$V"', 'no build for', '--pre) PRE=1', '--pre installs the newest pre-release'],
   'install/install.ps1': [d.ps1, d.publicKey, '[scriptblock]::Create((irm https://koloq.org/install.ps1))',
     d.ps1Runtime.slice(0, -' -Runtime'.length), '[switch]$Runtime', '$V = "runtime-$V"', '-Version', '-Use', '-List', '-Uninstall', '~\\.koloq\\toolchains\\<version>+b<N>\\', 'is renamed for its build first', '~\\.koloq\\toolchain\\bin', 'windows-x86_64', 'windows-arm64', 'Windows PowerShell 5.1 or PowerShell 7', 'Get-FileHash -Algorithm SHA256', '[switch]$Pre'],
@@ -34,6 +34,8 @@ const expected = {
   'install/winget.sh': [d.winget, `(or ${d.wingetRuntime.split(' ').pop()})`, 'winget upgrade', 'each MSI refuses to install'],
   'install/deb.sh': ['koloq-<version>_<arch>.deb', 'koloq_<version>_<arch>.deb', 'write `+` as `.`: a GitHub release renames a `~`', '/usr/lib/koloq/<version>/',
     "<version> is the build's full name", "tr 'A-Z+_' 'a-z..'", 'koloq-runtime-<version>', 'other=koloq-runtime', 'Conflicts: $other'],
+  'install/apk.sh': ['One package for each', 'each conflicts with the other', 'depends="!$other"', '<name>-<apkver>-r0.<arch>.apk'],
+  'install/apk_release.sh': ['koloq-packages.rsa.pub', '/etc/apk/keys/', 'apk add $trust "$kit_apk"', 'apk add $trust "$runtime_apk"', 'apk del koloq', 'apk del koloq-runtime'],
   'install/msi.sh': ['msiexec /i <file> /qn', '%ProgramFiles%\\koloq\\<version>\\', 'runtime-<version> for the runtime', 'RUNTIME_UPGRADE_CODE='],
   '.github/workflows/release.yml': ["/koloq-1*.deb", "/koloq_*.deb", "/koloq-runtime*.deb", "purge -y 'koloq*'", "'/x'", 'glibc 2.31', 'macOS 12'],
   'build/dist.sh': ['bin/kqvm, bin/kqapp', 'A program carries its standard library, linked in: the runtime', 'holds only the data files unicode, datetime and locale read'],

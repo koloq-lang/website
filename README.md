@@ -53,7 +53,8 @@ node scripts/release.mjs --example examples/release/SHA256SUMS examples/release/
 node --test scripts/release.test.mjs
 ```
 
-For a release, the two files come from `gh` (see the head of `scripts/release.mjs`).
+For a release, the two files come from `gh` (see the head of `scripts/release.mjs`). The debug
+packages (`*-debug.kqp`) are in the release, not on the page.
 
 **The Why page's sentences have their sources** in `src/data/why.mjs`; the words they rest on
 are looked for in the toolchain's documentation:

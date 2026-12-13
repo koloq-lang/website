@@ -9,6 +9,7 @@ import r from '../data/release.json';
 const c = r.pre ? { sh: d.shPre, shRuntime: d.shRuntimePre, ps1: d.ps1Pre, ps1Runtime: d.ps1RuntimePre } : d;
 // A build's full name, as --version and --list show it.
 const full = `${r.version}+${r.tag}`;
+const key = `https://github.com/koloq-lang/koloq/releases/download/${r.tag}/${r.apkKey.name}`;
 ---
 <Page title="Install Koloq" description="Install the Koloq Development Kit or the Koloq Runtime on macOS, Linux or Windows, check it, update it, remove it.">
   <div class="wrap prose doc">
@@ -44,7 +45,7 @@ const full = `${r.version}+${r.tag}`;
 
     <section class="platform">
       <h2 id="linux">Linux</h2>
-      <p>x86_64 or arm64, with glibc 2.31 or later. Systems built on musl, such as Alpine, are not supported yet.</p>
+      <p>x86_64 or arm64, with glibc 2.31 or later, or with musl, such as <a href="#alpine">Alpine</a>: the script takes the build for your system.</p>
       <h3>Development Kit</h3>
       <pre class="term" tabindex="0"><code>{c.sh}</code></pre>
       <p>Or with Homebrew:</p>
@@ -65,7 +66,13 @@ const full = `${r.version}+${r.tag}`;
       <p>Or with the two runtime packages:</p>
       <pre class="term" tabindex="0"><code>{d.debRuntime}</code></pre>
       <p><code>apt</code> keeps one product: the commands of one replace those of the other.</p>
-      <p>Homebrew, scoop, winget and the <code>.msi</code> packages hold one product too: each refuses to install while the other is installed.</p>
+      <p>Homebrew, scoop, winget, the <code>.msi</code> and the <code>.apk</code> packages hold one product too: each refuses to install while the other is installed.</p>
+      <h3 id="alpine">Alpine</h3>
+      <p>The script above needs <code>curl</code>, which <code>apk add curl</code> installs. Or with the package: <a href="/download/#linux-x86_64-musl">download</a> the <code>.apk</code> of your architecture, and the key that signs it, <a href={key}><code>{r.apkKey.name}</code></a>, whose SHA-256 is <code>{r.apkKey.sha256}</code>. Then, as root, in their directory:</p>
+      <pre class="term" tabindex="0"><code>{d.apkKey}
+{d.apk}</code></pre>
+      <p>For the runtime, the second command is:</p>
+      <pre class="term" tabindex="0"><code>{d.apkRuntime}</code></pre>
     </section>
 
     <section class="platform">
@@ -108,6 +115,7 @@ kqvm --version</code></pre>
     <dl class="uses">
       <div><dt>winget</dt><dd><code>winget upgrade koloq.koloq</code>, or <code>koloq.Runtime</code></dd></div>
       <div><dt>.deb</dt><dd>Install the newer packages. The files of two versions live side by side; the commands are those of the last one.</dd></div>
+      <div><dt>.apk</dt><dd>Install the newer one: it replaces the older one of the same product.</dd></div>
       <div><dt>.msi</dt><dd>Install the newer one: it replaces the older one of the same product.</dd></div>
       <div><dt>Homebrew, scoop</dt><dd>As any other package they installed.</dd></div>
     </dl>
@@ -132,6 +140,7 @@ curl -fsSL https://koloq.org/install.sh | sh -s -- --uninstall &lt;version&gt;
 & ([scriptblock]::Create((irm https://koloq.org/install.ps1))) -Uninstall &lt;version&gt;</code></pre>
     <dl class="uses">
       <div><dt>Debian and Ubuntu</dt><dd><code>sudo apt-get purge 'koloq*'</code></dd></div>
+      <div><dt>Alpine</dt><dd><code>apk del koloq</code>, or <code>koloq-runtime</code></dd></div>
       <div><dt>.msi</dt><dd><code>msiexec /x &lt;file&gt; /qn</code>, with the file it was installed from</dd></div>
       <div><dt>Homebrew, scoop, winget</dt><dd>As any other package they installed.</dd></div>
     </dl>

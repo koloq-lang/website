@@ -3,7 +3,15 @@
   "isDraft": false,
   "assets": [
     {
+      "name": "koloq-1.0.0-example-linux-arm64-musl.tar.gz",
+      "size": 20000000
+    },
+    {
       "name": "koloq-1.0.0-example-linux-arm64.tar.gz",
+      "size": 20000000
+    },
+    {
+      "name": "koloq-1.0.0-example-linux-x86_64-musl.tar.gz",
       "size": 20000000
     },
     {
@@ -31,6 +39,10 @@
       "size": 20000000
     },
     {
+      "name": "koloq-1.0.0-example.spdx.json",
+      "size": 40000
+    },
+    {
       "name": "koloq-1.0.0-example_amd64.deb",
       "size": 18000000
     },
@@ -39,16 +51,32 @@
       "size": 18000000
     },
     {
-      "name": "koloq-1.0.0-example.spdx.json",
-      "size": 40000
+      "name": "koloq-1.0.0_example_p0-r0.aarch64.apk",
+      "size": 20000000
+    },
+    {
+      "name": "koloq-1.0.0_example_p0-r0.x86_64.apk",
+      "size": 20000000
     },
     {
       "name": "koloq-docs-1.0.0-example.tar.gz",
       "size": 5000000
     },
     {
+      "name": "koloq-packages.rsa.pub",
+      "size": 800
+    },
+    {
+      "name": "koloq-runtime-1.0.0-example-linux-arm64-musl.tar.gz",
+      "size": 5000000
+    },
+    {
       "name": "koloq-runtime-1.0.0-example-linux-arm64.tar.gz",
       "size": 1100000
+    },
+    {
+      "name": "koloq-runtime-1.0.0-example-linux-x86_64-musl.tar.gz",
+      "size": 5000000
     },
     {
       "name": "koloq-runtime-1.0.0-example-linux-x86_64.tar.gz",
@@ -81,6 +109,14 @@
     {
       "name": "koloq-runtime-1.0.0-example_arm64.deb",
       "size": 1000000
+    },
+    {
+      "name": "koloq-runtime-1.0.0_example_p0-r0.aarch64.apk",
+      "size": 5000000
+    },
+    {
+      "name": "koloq-runtime-1.0.0_example_p0-r0.x86_64.apk",
+      "size": 5000000
     },
     {
       "name": "koloq-runtime_1.0.0-example_amd64.deb",

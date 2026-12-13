@@ -7,7 +7,7 @@ import r from '../data/release.json';
 import d from '../data/install.json';
 const url = (name: string) => `https://github.com/koloq-lang/koloq/releases/download/${r.tag}/${encodeURIComponent(name)}`;
 const size = (n: number) => n >= 1e6 ? `${(n / 1e6).toFixed(1)} MB` : `${Math.max(1, Math.round(n / 1e3))} kB`;
-const kinds: Record<string, string> = { archive: 'Archive', deb: 'Debian package', msi: 'Windows Installer', docs: 'The documentation, in HTML', sbom: 'The software bill of materials (SPDX)' };
+const kinds: Record<string, string> = { archive: 'Archive', deb: 'Debian package', apk: 'Alpine package', msi: 'Windows Installer', docs: 'The documentation, in HTML', sbom: 'The software bill of materials (SPDX)' };
 const products = [['kit', 'Development Kit'], ['runtime', 'Runtime']] as const;
 ---
 <Page title="Download Koloq" description="The Koloq Development Kit and the Koloq Runtime for each system, with their sizes, sums and signature." draft={r.example}>
@@ -44,6 +44,8 @@ const products = [['kit', 'Development Kit'], ['runtime', 'Runtime']] as const;
       </section>
     ))}
     <p>The <code>.deb</code> packages go by two: one holds the files of its version, the other its commands. <a href="/install/#linux">Install</a> gives the command for both.</p>
+    <p id="alpine">The Alpine archives are built for musl, and run on other systems built on it too. The <code>.apk</code> packages are signed with a key of their own, {r.example ? <code>{r.apkKey.name}</code> : <a href={url(r.apkKey.name)}><code>{r.apkKey.name}</code></a>}, which <code>apk</code> needs first: <a href="/install/#alpine">Install</a> gives the commands.</p>
+    <p>Its SHA-256: <code>{r.apkKey.sha256}</code></p>
 
     <section class="target">
       <h2 id="every">Every system</h2>
