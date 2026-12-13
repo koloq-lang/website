@@ -31,7 +31,7 @@ const expected = {
   'install/homebrew.sh': [d.brew, d.brewRuntime.replace('koloq-lang/tap/koloq-runtime', '(or koloq-lang/tap/koloq-runtime)').replace('brew install ', ''),
     'each formula conflicts with the other'],
   'install/scoop.sh': [d.scoopBucket, d.scoop, `(or ${d.scoopRuntime.split(' ').pop()})`, 'refuses to\n# install while the other app is installed'],
-  'install/winget.sh': [d.winget, `(or ${d.wingetRuntime.split(' ').pop()})`, 'winget upgrade', 'each MSI refuses to install'],
+  'install/msi/koloq.wxs': ['refuses to install while the other is'],
   'install/deb.sh': ['koloq-<version>_<arch>.deb', 'koloq_<version>_<arch>.deb', 'write `+` as `.`: a GitHub release renames a `~`', '/usr/lib/koloq/<version>/',
     "<version> is the build's full name", "tr 'A-Z+_' 'a-z..'", 'koloq-runtime-<version>', 'other=koloq-runtime', 'Conflicts: $other'],
   'install/apk.sh': ['One package for each', 'each conflicts with the other', 'depends="!$other"', '<name>-<apkver>-r0.<arch>.apk'],

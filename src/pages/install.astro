@@ -15,7 +15,7 @@ const key = `https://github.com/koloq-lang/koloq/releases/download/${r.tag}/${r.
   <div class="wrap prose doc">
     <h1>Install</h1>
     <p class="lead">There are two products. Install one or the other, never both.</p>
-    {r.pre && <p class="callout" data-pre>Version {r.version} is a pre-release: the scripts take it with <code>--pre</code> (<code>-Pre</code> on Windows), as below. Homebrew, scoop, winget and the <code>.deb</code> packages offer it as they are.</p>}
+    {r.pre && <p class="callout" data-pre>Version {r.version} is a pre-release: the scripts take it with <code>--pre</code> (<code>-Pre</code> on Windows), as below. Homebrew, scoop and the <code>.deb</code> packages offer it as they are.</p>}
     <div class="two">
       <div class="card">
         <h3>Koloq Development Kit</h3>
@@ -66,7 +66,7 @@ const key = `https://github.com/koloq-lang/koloq/releases/download/${r.tag}/${r.
       <p>Or with the two runtime packages:</p>
       <pre class="term" tabindex="0"><code>{d.debRuntime}</code></pre>
       <p><code>apt</code> keeps one product: the commands of one replace those of the other.</p>
-      <p>Homebrew, scoop, winget, the <code>.msi</code> and the <code>.apk</code> packages hold one product too: each refuses to install while the other is installed.</p>
+      <p>Homebrew, scoop, the <code>.msi</code> and the <code>.apk</code> packages hold one product too: each refuses to install while the other is installed.</p>
       <h3 id="alpine">Alpine</h3>
       <p>The script above needs <code>curl</code>, which <code>apk add curl</code> installs. Or with the package: <a href="/download/#linux-x86_64-musl">download</a> the <code>.apk</code> of your architecture, and the key that signs it, <a href={key}><code>{r.apkKey.name}</code></a>, whose SHA-256 is <code>{r.apkKey.sha256}</code>. Then, as root, in their directory:</p>
       <pre class="term" tabindex="0"><code>{d.apkKey}
@@ -82,14 +82,10 @@ const key = `https://github.com/koloq-lang/koloq/releases/download/${r.tag}/${r.
       <pre class="term" tabindex="0"><code>{c.ps1}</code></pre>
       <p>Or with scoop, without administrator right either:</p>
       <pre class="term" tabindex="0"><code>{d.scoopBucket}{'\n'}{d.scoop}</code></pre>
-      <p>Or with winget, which installs for the whole machine:</p>
-      <pre class="term" tabindex="0"><code>{d.winget}</code></pre>
       <h3>Runtime</h3>
       <pre class="term" tabindex="0"><code>{c.ps1Runtime}</code></pre>
       <p>Or with scoop, from the same bucket:</p>
       <pre class="term" tabindex="0"><code>{d.scoopRuntime}</code></pre>
-      <p>Or with winget:</p>
-      <pre class="term" tabindex="0"><code>{d.wingetRuntime}</code></pre>
       <h3>By .msi</h3>
       <p>Each product has its own <a href="/download/"><code>.msi</code></a>, for a deployment by GPO or Intune. It installs under <code>%ProgramFiles%\koloq</code>, silently with:</p>
       <pre class="term" tabindex="0"><code>msiexec /i &lt;file&gt; /qn</code></pre>
@@ -113,7 +109,6 @@ kqvm --version</code></pre>
     <h2 id="update">Update</h2>
     <p>With the scripts, run the same command again. The new build goes beside the old one, even when both have the same version, and becomes the one in use.</p>
     <dl class="uses">
-      <div><dt>winget</dt><dd><code>winget upgrade koloq.koloq</code>, or <code>koloq.Runtime</code></dd></div>
       <div><dt>.deb</dt><dd>Install the newer packages. The files of two versions live side by side; the commands are those of the last one.</dd></div>
       <div><dt>.apk</dt><dd>Install the newer one: it replaces the older one of the same product.</dd></div>
       <div><dt>.msi</dt><dd>Install the newer one: it replaces the older one of the same product.</dd></div>
@@ -142,7 +137,7 @@ curl -fsSL https://koloq.org/install.sh | sh -s -- --uninstall &lt;version&gt;
       <div><dt>Debian and Ubuntu</dt><dd><code>sudo apt-get purge 'koloq*'</code></dd></div>
       <div><dt>Alpine</dt><dd><code>apk del koloq</code>, or <code>koloq-runtime</code></dd></div>
       <div><dt>.msi</dt><dd><code>msiexec /x &lt;file&gt; /qn</code>, with the file it was installed from</dd></div>
-      <div><dt>Homebrew, scoop, winget</dt><dd>As any other package they installed.</dd></div>
+      <div><dt>Homebrew, scoop</dt><dd>As any other package they installed.</dd></div>
     </dl>
     <p>What was downloaded into <code>~/.koloq/store</code> stays there; delete it if you no longer need it.</p>
 

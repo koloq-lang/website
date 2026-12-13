@@ -13,8 +13,6 @@
   "scoopBucket": "scoop bucket add koloq https://github.com/koloq-lang/scoop-bucket",
   "scoop": "scoop install koloq",
   "scoopRuntime": "scoop install koloq-runtime",
-  "winget": "winget install koloq.koloq",
-  "wingetRuntime": "winget install koloq.Runtime",
   "aptSetup": "sudo install -d /etc/apt/keyrings\ncurl -fsSL https://koloq-lang.github.io/apt/koloq.gpg | sudo tee /etc/apt/keyrings/koloq.gpg >/dev/null\necho \"deb [signed-by=/etc/apt/keyrings/koloq.gpg] https://koloq-lang.github.io/apt stable main\" | sudo tee /etc/apt/sources.list.d/koloq.list\nsudo apt update",
   "aptKit": "sudo apt install koloq",
   "aptRuntime": "sudo apt install koloq-runtime",
