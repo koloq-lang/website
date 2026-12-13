@@ -2,7 +2,7 @@
 // Copyright (c) 2026 Koloq contributors
 // SPDX-License-Identifier: MIT OR Apache-2.0
 // The press kit: the logo , its rules, the colours and the fonts. The files are
-// public/brand/, made by brand/src/build_koloq_logo.py; never edit an SVG by hand.
+// public/brand/, made by brand/src/build_koloq_logo.py and build_koloq_mesh_logo.py; never edit an SVG by hand.
 import Page from '../layouts/Page.astro';
 const files = [
   ['koloq_logo_horizontal_dark.svg', 'The logo, on a dark background', 'dark'],
@@ -15,6 +15,16 @@ const files = [
   ['koloq_mark_mono_white.svg', 'The mark in one colour, white', 'dark'],
   ['koloq_card_dark.svg', 'The sharing image, dark (1200 × 630)', 'dark'],
   ['koloq_card_light.svg', 'The sharing image, light (1200 × 630)', 'light'],
+];
+const meshFiles = [
+  ['koloq_mesh_logo_dark.svg', 'The logo, on a dark background', 'dark'],
+  ['koloq_mesh_logo_light.svg', 'The logo, on a light background', 'light'],
+  ['koloq_mesh_logo_mono_black.svg', 'The logo in one colour, black', 'light'],
+  ['koloq_mesh_logo_mono_white.svg', 'The logo in one colour, white', 'dark'],
+  ['koloq_mesh_mark.svg', 'The mark alone, transparent background', 'light'],
+  ['koloq_mesh_app_icon.svg', 'The mark on its tile', 'light'],
+  ['koloq_mesh_mark_mono_black.svg', 'The mark in one colour, black', 'light'],
+  ['koloq_mesh_mark_mono_white.svg', 'The mark in one colour, white', 'dark'],
 ];
 const colours = [['Cyan', '#00F0FF'], ['Cobalt', '#0052FF'], ['Violet', '#7928CA']];
 ---
@@ -34,6 +44,19 @@ const colours = [['Cyan', '#00F0FF'], ['Cobalt', '#0052FF'], ['Violet', '#7928CA
       ))}
     </div>
     <p>Also: <a href="/brand/koloq_favicon.svg" download><code>koloq_favicon.svg</code></a> for browsers, and the Windows installer's icon, <a href="/brand/koloq_installer.ico" download><code>koloq_installer.ico</code></a>, with its source <a href="/brand/koloq_installer_icon.svg" download><code>koloq_installer_icon.svg</code></a>.</p>
+
+    <h2 id="actor-mesh">Koloq Actor Mesh</h2>
+    <p class="note badge">Coming after Koloq 1.0. Not available yet.</p>
+    <p><a href="/mesh/">Koloq Actor Mesh</a> uses Koloq's mark, with its bar split into three dots: three machines.</p>
+    <div class="brand-files">
+      {meshFiles.map(([file, what, bg]) => (
+        <figure class={'brand-file ' + bg}>
+          <a href={'/brand/' + file} download><img src={'/brand/' + file} alt={'Koloq Actor Mesh: ' + what} loading="lazy" /></a>
+          <figcaption>{what}<br /><a href={'/brand/' + file} download><code>{file}</code></a></figcaption>
+        </figure>
+      ))}
+    </div>
+    <p>Also: <a href="/brand/koloq_mesh_favicon.svg" download><code>koloq_mesh_favicon.svg</code></a>, the mark for the smallest sizes.</p>
 
     <h2 id="rules">The rules</h2>
     <ul>
@@ -62,6 +85,6 @@ const colours = [['Cyan', '#00F0FF'], ['Cobalt', '#0052FF'], ['Violet', '#7928CA
     <p>Both are under the SIL Open Font License 1.1.</p>
 
     <h2 id="source">The source</h2>
-    <p>The files are made by a script, <code>brand/src/build_koloq_logo.py</code> in the site's repository, from the font: change the geometry there, never in an SVG by hand. They are under MIT OR Apache-2.0, like the rest of the repository.</p>
+    <p>The files are made by a script, <code>brand/src/build_koloq_logo.py</code> in the site's repository, from the font (those of Koloq Actor Mesh by <code>build_koloq_mesh_logo.py</code>, beside it): change the geometry there, never in an SVG by hand. They are under MIT OR Apache-2.0, like the rest of the repository.</p>
   </div>
 </Page>

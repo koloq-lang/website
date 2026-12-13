@@ -203,6 +203,12 @@ main { background: var(--glow) no-repeat center top / 100% 44rem; }
 .doc hr { border: 0; border-top: 1px solid var(--border); margin: 2rem 0; }
 
 /* The press kit. */
+/* A logo in its two versions: the one of the theme, the visitor's choice first. */
+.mesh-logo { margin: 0 0 1.5rem; } .mesh-logo img { max-width: 100%; height: auto; } .mesh-logo .on-dark { display: none; }
+:root[data-theme='dark'] .mesh-logo .on-light { display: none; } :root[data-theme='dark'] .mesh-logo .on-dark { display: inline; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .mesh-logo .on-light { display: none; } :root:not([data-theme='light']) .mesh-logo .on-dark { display: inline; }
+}
 .brand-files { display: grid; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); gap: 1rem; margin: 1rem 0 1.5rem; }
 .brand-file { margin: 0; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; background: var(--card-bg); }
 .brand-file > a { display: flex; align-items: center; justify-content: center; height: 8rem; padding: 1rem; }

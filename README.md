@@ -87,7 +87,8 @@ for an older tag checks it and deploys nothing.
 the diagnostics that refuse it (`.err`).
 
 **The logo** is in `public/brand/`, shown and explained by the Brand page: SVG
-drawings made by `brand/src/build_koloq_logo.py` from the font, never edited by hand
+drawings made by `brand/src/build_koloq_logo.py` from the font (those of Koloq Actor Mesh by
+`brand/src/build_koloq_mesh_logo.py`), never edited by hand
 (`brand/src/make_ico.py` makes the Windows installer's `.ico`). `public/mark.svg` and
 `public/favicon.svg` are copies of two of them; `public/mark.webp`, `public/favicon.png` and
 the sharing image `public/card.png` are converted by `scripts/icons.mjs`, not redrawn.
