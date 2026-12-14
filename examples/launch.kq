@@ -1,0 +1,47 @@
+program main
+
+import io
+
+// Counts the words of a text, whatever their case.
+class Tally {
+    var counts : map<string, int32> = {}
+
+    fn init() {}
+
+    fn add(text : string) var {
+        for var word in text.lower().split(" ") {
+            val w = word.trim()
+            if w.len() > 0 {
+                self.counts[w] = self.counts.get_or(w, 0) + 1
+            }
+        }
+    }
+
+    // The n most frequent words; at equal counts, in alphabetical order.
+    fn top(n : int32) -> array<string> {
+        val counts = self.counts
+        var words = counts.keys()
+        words.sort_by(| a : string, b : string | -> enum Ordering {
+            if counts[a] > counts[b] { return Ordering.LESS }
+            if counts[a] < counts[b] { return Ordering.GREATER }
+            if a < b { return Ordering.LESS }
+            return Ordering.GREATER
+        })
+        return words.slice(0, n)
+    }
+}
+
+fn main() {
+    val lines = [
+        "the cat sat on the mat",
+        "The dog sat on the log",
+        "a cat and a dog"
+    ]
+    var tally = Tally()
+    for var line in lines {
+        tally.add(line)
+    }
+    for var word in tally.top(3) {
+        io.println("{word:<6s} {tally.counts[word]}")
+    }
+}

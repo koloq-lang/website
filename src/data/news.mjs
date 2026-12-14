@@ -4,6 +4,15 @@
 // (written before the cut) shows them as missing and stays out of search engines.
 export const articles = [
   {
+    slug: 'launch',
+    title: 'Introducing Koloq',
+    version: '1.0.0-rc.2',
+    tag: 'b35',
+    date: '',
+    author: 'Jérôme DANIEL and the Koloq team',
+    summary: 'A general-purpose language, typed and object-oriented, that runs on macOS, Linux and Windows. The second release candidate is out: try it before 1.0.0.',
+  },
+  {
     slug: 'rc1',
     title: 'Koloq 1.0.0-rc.1, the first release candidate',
     version: '1.0.0-rc.1',

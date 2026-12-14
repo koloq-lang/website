@@ -1,0 +1,30 @@
+program main
+
+import io
+
+// An actor is a class: it handles its messages one at a time, beside the others.
+actor class Summer extends Actor {
+    fn sum(low : int64, high : int64) -> int64 {
+        var total : int64 = 0
+        for var n in low..high {
+            total += n
+        }
+        return total
+    }
+}
+
+fn main() {
+    // Four actors, each with a quarter of the range, running at the same time.
+    var parts : array<future<int64>> = []
+    for var i in 0..4 {
+        val summer = spawn<Summer>()
+        val part = async summer.sum(i * 250000, (i + 1) * 250000)
+        parts.append(part)
+    }
+    var total : int64 = 0
+    val sums = await all_responses(parts)
+    for var s in sums {
+        total += s
+    }
+    io.println("0 + 1 + ... + 999999 = {total}")
+}
