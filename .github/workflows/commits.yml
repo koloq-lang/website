@@ -1,0 +1,27 @@
+# Copyright (c) 2026 Koloq contributors
+# SPDX-License-Identifier: MIT OR Apache-2.0
+# Checks the commits of a branch before main moves to it: their author, and their messages
+# (scripts/check_commits.mjs). On main, site.yml does it before the site is deployed.
+name: commits
+on:
+  push:
+    branches-ignore: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  commits:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          # A pull request's own head, not the merge commit GitHub makes to test it.
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - run: node --test scripts/check_commits.test.mjs
+      - run: node scripts/check_commits.mjs

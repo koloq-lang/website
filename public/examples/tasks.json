@@ -1,0 +1,5 @@
+[
+  { "title": "Buy bread", "done": true },
+  { "title": "Call Alice", "done": false },
+  { "title": "Water the plants", "done": false }
+]

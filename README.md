@@ -71,6 +71,12 @@ its steps, whose pages `check_site.mjs` finds once the documentation is in place
 **`public/llms.txt`** says what Koloq is to a model, with its links; `check_site.mjs`
 checks them and the name rule.
 
+**The commits are checked too**: `scripts/check_commits.mjs` refuses one whose author or
+committer is not `Koloq contributors <noreply@koloq.org>`, or whose message names a co-author
+or a tool. It runs on every branch (`.github/workflows/commits.yml`): `main` moves only to a
+head that passed, since a pushed commit is not rewritten. On `main` it runs again, and a commit
+it refuses is not deployed.
+
 **The CI's `examples` job** installs the newest release's kit (`scripts/ci_toolchain.sh`) and
 runs the checks above with it, and the site with that release's documentation. It waits for
 the repository variable `KOLOQ_REPO`; a private toolchain repository also needs the secret

@@ -106,6 +106,13 @@ kqc --version
 kqvm --version</code></pre>
     <p>Neither needs an environment variable.</p>
 
+    <h3 id="what">What the scripts write</h3>
+    <dl class="uses">
+      <div><dt>Where</dt><dd>Everything goes under <code>~/.koloq</code> (<code>~\.koloq</code> on Windows). Set <code>KOLOQ_HOME</code> to put it elsewhere: the scripts then write nothing outside that folder, but for the <code>PATH</code> <code>install.ps1</code> updates.</dd></div>
+      <div><dt>Skills for coding agents</dt><dd>The kit's skills are linked into <code>~/.claude/skills</code> and <code>~/.agents/skills</code>, where coding agents look for them. <code>--no-skills</code> (<code>-NoSkills</code> on Windows) leaves them out; with <code>KOLOQ_HOME</code> set, they are left out unless <code>--skills</code> (<code>-Skills</code>) asks for them.</dd></div>
+      <div><dt>The signature</dt><dd>When <a href="https://jedisct1.github.io/minisign/">minisign</a> is installed, the scripts check the release's <code>SHA256SUMS</code> with the project's key, then each archive's SHA-256. <code>--require-signature</code> (<code>-RequireSignature</code>) refuses to install without that check. The key is <code>{d.publicKey}</code>.</dd></div>
+    </dl>
+
     <h2 id="update">Update</h2>
     <p>With the scripts, run the same command again. The new build goes beside the old one, even when both have the same version, and becomes the one in use.</p>
     <dl class="uses">
@@ -133,6 +140,7 @@ curl -fsSL https://koloq.org/install.sh | sh -s -- --uninstall &lt;version&gt;
 
 # Windows
 & ([scriptblock]::Create((irm https://koloq.org/install.ps1))) -Uninstall &lt;version&gt;</code></pre>
+    <p>The last build removed, <code>install.ps1</code> takes its two directories off your <code>PATH</code>; <code>install.sh</code> never writes your profile, and says which directory to take off it. Both keep the packages you fetched, in <code>~/.koloq/store</code> and <code>~/.koloq/refs</code>: remove that folder by hand once you are done with Koloq.</p>
     <dl class="uses">
       <div><dt>Debian and Ubuntu</dt><dd><code>sudo apt-get purge 'koloq*'</code></dd></div>
       <div><dt>Alpine</dt><dd><code>apk del koloq</code>, or <code>koloq-runtime</code></dd></div>
