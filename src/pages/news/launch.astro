@@ -75,7 +75,7 @@ const bench = 'https://github.com/koloq-lang/koloq/tree/16cf33c/vm/bench/signatu
     <p>A plain call sends the message and returns at once; <code>await</code> waits for the answer; <code>async</code> gives a future, here one per actor, and <code>all_responses</code> waits for them all.</p>
 
     <h2 id="numbers">Where the numbers come from</h2>
-    <p>We measured {a.version}, build {a.tag}, with the bench that ships in the repository, <a href={bench}><code>vm/bench/signature</code></a>, on one ordinary desktop at rest: an Intel Core i5-11400F (6 cores, 12 threads), 30 GB, Ubuntu 26.04, Linux x86_64. Each time is the best of three interleaved rounds; the memory is the peak RSS. To run it yourself, from a checkout of the repository, with the kit of {a.version} unpacked in <code>$K</code>:</p>
+    <p>We measured {a.version}, build {a.benchTag}, with the bench that ships in the repository, <a href={bench}><code>vm/bench/signature</code></a>, on one ordinary desktop at rest: an Intel Core i5-11400F (6 cores, 12 threads), 30 GB, Ubuntu 26.04, Linux x86_64. Each time is the best of three interleaved rounds; the memory is the peak RSS. To run it yourself, from a checkout of the repository, with the kit of {a.version} unpacked in <code>$K</code>:</p>
     <pre class="term" tabindex="0"><code>export KOLOQ_STD_BIN=$K/bin KOLOQ_STD_LIB=$K/lib KOLOQ_STD_DOC=$K/doc PATH=$K/bin:$PATH
 vm/bench/signature/signature.sh --out out --only M2,M3,M5</code></pre>
 

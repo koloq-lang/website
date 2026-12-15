@@ -7,8 +7,10 @@ export const articles = [
     slug: 'launch',
     title: 'Introducing Koloq',
     version: '1.0.0-rc.2',
-    tag: 'b35',
-    date: '',
+    tag: 'b37',
+    // The build the numbers were measured on, with the bench at the commit the article links.
+    benchTag: 'b35',
+    date: '2026-12-16',
     author: 'Jérôme DANIEL and the Koloq team',
     summary: 'A general-purpose language, typed and object-oriented, that runs on macOS, Linux and Windows. The second release candidate is out: try it before 1.0.0.',
   },
