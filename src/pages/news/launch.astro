@@ -16,6 +16,7 @@ import actors from '../../../examples/launch_actors.kq?raw';
 import actorsOutput from '../../../examples/launch_actors.out?raw';
 const a = articles.find((x) => x.slug === 'launch')!;
 const guide = '/docs/latest/lang/guide/';
+const library = '/docs/latest/stdlib/guide/';
 // The bench of the numbers (T306), at the commit it was run from.
 const bench = 'https://github.com/koloq-lang/koloq/tree/16cf33c/vm/bench/signature';
 ---
@@ -50,7 +51,7 @@ const bench = 'https://github.com/koloq-lang/koloq/tree/16cf33c/vm/bench/signatu
       <li><code>val</code> for what does not change, <code>var</code> for what does: the compiler <a href={`${guide}04-declarations-immutability.html`}>refuses a change to a <code>val</code></a>.</li>
       <li><a href={`${guide}22-formatted-strings.html`}>Formatted strings</a> with Python-like format specifiers.</li>
       <li><code>koloq-repl</code> runs what you type, <a href={`${guide}appendix-m-koloq-repl.html`}>line by line</a>, and shows each value with its type. An error names the line, and often <a href={`${guide}appendix-i-error-codes.html`}>what to write instead</a>.</li>
-      <li>A standard library for the everyday work: <a href={`${guide}65-encoding.json.html`}>JSON</a>, CSV, regular expressions, files, dates, <a href={`${guide}80-net.http.html`}>an HTTP client and server</a>, databases, cryptography. <code>koloq</code> creates, builds, tests and packages a project.</li>
+      <li>A standard library for the everyday work: <a href={`${library}65-encoding.json.html`}>JSON</a>, CSV, regular expressions, files, dates, <a href={`${library}80-net.http.html`}>an HTTP client and server</a>, databases, cryptography. <code>koloq</code> creates, builds, tests and packages a project.</li>
     </ul>
 
     <h3 id="fast">If you care about speed: from C</h3>
@@ -58,7 +59,7 @@ const bench = 'https://github.com/koloq-lang/koloq/tree/16cf33c/vm/bench/signatu
       <li>Let us be plain: Koloq is not C. Programs run on a virtual machine, an interpreter written in portable C99, without a JIT.</li>
       <li>It is a quick one. On seven small programs, it runs <strong>1.5 to 15 times as fast as CPython 3.14</strong>. Lua 5.4 is faster on strings and maps, and Java 21 with its JIT is faster than Koloq on all seven.</li>
       <li>It is small: an empty program uses <strong>5.3 MB</strong> of memory.</li>
-      <li><a href={`${guide}15-structs.html`}>Structs</a> are value types, and <a href={`${guide}90-lang.ffi.html`}><code>lang.ffi</code></a> calls the C functions of a native library (<code>.so</code>, <code>.dylib</code>, <code>.dll</code>), without writing glue code in C.</li>
+      <li><a href={`${guide}15-structs.html`}>Structs</a> are value types, and <a href={`${library}90-lang.ffi.html`}><code>lang.ffi</code></a> calls the C functions of a native library (<code>.so</code>, <code>.dylib</code>, <code>.dll</code>), without writing glue code in C.</li>
     </ul>
 
     <h3 id="portable">If you want portability and openness: from Java or Lua</h3>
