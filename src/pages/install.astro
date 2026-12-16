@@ -140,14 +140,19 @@ curl -fsSL https://koloq.org/install.sh | sh -s -- --uninstall &lt;version&gt;
 
 # Windows
 & ([scriptblock]::Create((irm https://koloq.org/install.ps1))) -Uninstall &lt;version&gt;</code></pre>
-    <p>The last build removed, <code>install.ps1</code> takes its two directories off your <code>PATH</code>; <code>install.sh</code> never writes your profile, and says which directory to take off it. Both keep the packages you fetched, in <code>~/.koloq/store</code> and <code>~/.koloq/refs</code>: remove that folder by hand once you are done with Koloq.</p>
+    <p>Once the last build is removed, its directories go too: <code>~/.koloq/toolchains</code>, and <code>~/.koloq/bin</code> unless it holds commands of yours.</p>
+    <ul>
+      <li><code>install.ps1</code> takes them off your <code>PATH</code>; with <code>-NoModifyPath</code>, it only says which to take off.</li>
+      <li><code>install.sh</code> never writes your profile. If <code>~/.koloq/bin</code> is gone but still on your <code>PATH</code>, it says so: take it off where you added it.</li>
+      <li>Both keep what Koloq downloaded, the packages you fetched, in <code>~/.koloq/store</code> and <code>~/.koloq/refs</code>. Remove <code>~/.koloq</code> by hand once you are done with Koloq.</li>
+    </ul>
     <dl class="uses">
       <div><dt>Debian and Ubuntu</dt><dd><code>sudo apt-get purge 'koloq*'</code></dd></div>
       <div><dt>Alpine</dt><dd><code>apk del koloq</code>, or <code>koloq-runtime</code></dd></div>
       <div><dt>.msi</dt><dd><code>msiexec /x &lt;file&gt; /qn</code>, with the file it was installed from</dd></div>
       <div><dt>Homebrew, scoop</dt><dd>As any other package they installed.</dd></div>
     </dl>
-    <p>What was downloaded into <code>~/.koloq/store</code> stays there; delete it if you no longer need it.</p>
+    <p>What Koloq downloaded into <code>~/.koloq/store</code> and <code>~/.koloq/refs</code> stays there; delete it if you no longer need it.</p>
 
     <h2 id="trust">What the scripts check</h2>
     <p>They always check the archive's SHA-256, and refuse an archive that differs. They check the signature of the sums too when <code>minisign</code> is installed; <code>--require-signature</code> (<code>-RequireSignature</code> on Windows) makes it mandatory. To check a file yourself, see <a href="/download/#check">Download</a>.</p>
