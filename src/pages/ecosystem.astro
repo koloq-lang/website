@@ -1,9 +1,11 @@
 ---
 // Copyright (c) 2026 Koloq contributors
 // SPDX-License-Identifier: MIT OR Apache-2.0
-// The ecosystem: the call to build libraries, the wishlist (src/data/wishlist.md), and
-// the community's packages once the official index has some.
+// The ecosystem: the call to build libraries, the editors and notebooks that know Koloq,
+// the wishlist (src/data/wishlist.md), and the community's packages once the official index
+// has some.
 import Page from '../layouts/Page.astro';
+import d from '../data/install.json';
 import { Content as Wishlist } from '../data/wishlist.md';
 ---
 <Page title="Ecosystem — Koloq" description="The libraries Koloq needs, by domain: what the standard library already does, what is missing, and how hard each library would be. Pick one and publish it.">
@@ -22,6 +24,17 @@ import { Content as Wishlist } from '../data/wishlist.md';
       <div class="card">
         <h4>Community packages</h4>
         <p>The packages of the official index will be listed here, with their authors.</p>
+      </div>
+    </div>
+    <h2 id="editors">Editors and notebooks</h2>
+    <div class="cards">
+      <div class="card">
+        <h4>VS Code extension</h4>
+        <p>Highlighting, completion, diagnostics as you type, the tests and the debugger, in Visual Studio Code: <a href={`https://marketplace.visualstudio.com/items?itemName=${d.vscodeId}`}><code>{d.vscodeId}</code></a>. <a href="/install/#editor">Install</a></p>
+      </div>
+      <div class="card">
+        <h4>Jupyter kernel</h4>
+        <p>Koloq in Jupyter notebooks, a <code>koloq-repl</code> session per notebook, with what the <code>display</code> module shows: <a href={`https://github.com/${d.jupyterRepo}`}><code>{d.jupyterRepo}</code></a>. <a href="/install/#jupyter">Install</a></p>
       </div>
     </div>
     <h2 id="wishlist">Libraries we'd love</h2>

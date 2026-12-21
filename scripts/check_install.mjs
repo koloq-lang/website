@@ -4,12 +4,15 @@
 // commands (src/data/install.json), the options, what the runtime holds, the project's key.
 // The archives' names are not there: the Download page reads them from a release.
 // With a checkout of the VS Code extension and its ref, also that its package.json is the
-// extension the page names (<publisher>.<name>): it lives in its own repository.
-//   node scripts/check_install.mjs <checkout of the toolchain> <ref> [<checkout of vscode-koloq> <ref>]
+// extension the page names (<publisher>.<name>): it lives in its own repository. With a
+// checkout of the Jupyter kernel and its ref, also that its README gives the commands and
+// the needs the page gives.
+//   node scripts/check_install.mjs <checkout of the toolchain> <ref> [<checkout of vscode-koloq> <ref>
+//     [<checkout of jupyter-koloq> <ref>]]
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 
-const [repo, ref, vscodeRepo, vscodeRef] = process.argv.slice(2);
+const [repo, ref, vscodeRepo, vscodeRef, jupyterRepo, jupyterRef] = process.argv.slice(2);
 if (!repo || !ref) { console.error('usage: node scripts/check_install.mjs <checkout> <ref>'); process.exit(2); }
 const git = (path) => execFileSync('git', ['-C', repo, 'show', `${ref}:${path}`], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
 // The toolchain's layout changed (install/ and build/ were under impl/): an older ref keeps the old paths.
@@ -54,6 +57,12 @@ if (vscodeRepo) {
   const pkg = JSON.parse(execFileSync('git', ['-C', vscodeRepo, 'show', `${vscodeRef}:package.json`], { encoding: 'utf8' }));
   const id = `${pkg.publisher}.${pkg.name}`;
   if (d.vscodeId !== id) { console.error(`install.json: vscodeId is ${JSON.stringify(d.vscodeId)}, not ${JSON.stringify(id)}`); bad++; }
+}
+if (jupyterRepo) {
+  const readme = execFileSync('git', ['-C', jupyterRepo, 'show', `${jupyterRef}:README.md`], { encoding: 'utf8' });
+  for (const t of [d.jupyter, `**build ${d.jupyterMinBuild}** or later`, `${d.jupyterPython} or later`, 'macOS and Linux']) {
+    if (!readme.includes(t)) { console.error(`${jupyterRepo}: README.md: no ${JSON.stringify(t)}`); bad++; }
+  }
 }
 if (d.code !== `code --install-extension ${d.vscodeId}`) { console.error('install.json: code does not install vscodeId'); bad++; }
 console.log(bad ? `${bad} problem(s)` : `install: ok (${ref})`);

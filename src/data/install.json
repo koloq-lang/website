@@ -22,5 +22,9 @@
   "apk": "apk add ./koloq-1*.apk",
   "apkRuntime": "apk add ./koloq-runtime-1*.apk",
   "vscodeId": "koloq.koloq-vscode",
-  "code": "code --install-extension koloq.koloq-vscode"
+  "code": "code --install-extension koloq.koloq-vscode",
+  "jupyterRepo": "koloq-lang/jupyter-koloq",
+  "jupyterMinBuild": 32,
+  "jupyterPython": "3.10",
+  "jupyter": "pip install jupyter-koloq\njupyter-koloq-install            # the kernel spec `koloq`, in this environment"
 }

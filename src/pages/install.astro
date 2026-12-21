@@ -28,7 +28,7 @@ const key = `https://github.com/koloq-lang/koloq/releases/download/${r.tag}/${r.
         <p>The virtual machine <code>kqvm</code>, <code>kqapp</code>, which installs applications, and the data of the standard library. No compiler.</p>
       </div>
     </div>
-    <p class="jump"><a href="#macos">macOS</a> · <a href="#linux">Linux</a> · <a href="#windows">Windows</a> · <a href="#editor">VS Code</a> · <a href="#check">Check it</a> · <a href="#update">Update</a> · <a href="#remove">Remove</a> · <a href="/download/">Download the files</a></p>
+    <p class="jump"><a href="#macos">macOS</a> · <a href="#linux">Linux</a> · <a href="#windows">Windows</a> · <a href="#editor">Editors and notebooks</a> · <a href="#check">Check it</a> · <a href="#update">Update</a> · <a href="#remove">Remove</a> · <a href="/download/">Download the files</a></p>
 
     <section class="platform">
       <h2 id="macos">macOS</h2>
@@ -91,10 +91,15 @@ const key = `https://github.com/koloq-lang/koloq/releases/download/${r.tag}/${r.
       <pre class="term" tabindex="0"><code>msiexec /i &lt;file&gt; /qn</code></pre>
     </section>
 
-    <h2 id="editor">The VS Code extension</h2>
+    <h2 id="editor">Editors and notebooks</h2>
+    <h3>The VS Code extension</h3>
     <p>Highlighting, completion, diagnostics as you type, and the debugger, in Visual Studio Code. The extension is on the <a href={`https://marketplace.visualstudio.com/items?itemName=${d.vscodeId}`}>Visual Studio Marketplace</a>:</p>
     <pre class="term" tabindex="0"><code>{d.code}</code></pre>
     <p>Or, in VS Code, open <em>Extensions</em> and search for <code>{d.vscodeId}</code>.</p>
+    <h3 id="jupyter">The Jupyter kernel</h3>
+    <p>Koloq in Jupyter notebooks. A notebook is one <code>koloq-repl</code> session: what a cell declares serves the cells after it, and what a cell shows with the <code>display</code> module (HTML, Markdown, an image) is rendered in the notebook. It needs a Development Kit of build {d.jupyterMinBuild} or later, which puts <code>koloq-repl</code> on the <code>PATH</code>, and Python {d.jupyterPython} or later, on macOS or Linux. Then, in the Python environment that runs Jupyter:</p>
+    <pre class="term" tabindex="0"><code>{d.jupyter}</code></pre>
+    <p>Pick the kernel <em>Koloq</em> in Jupyter. The kernel lives in its own repository, <a href={`https://github.com/${d.jupyterRepo}`}><code>{d.jupyterRepo}</code></a>, with what a cell gives and how to work on it.</p>
 
     <h2 id="check">Check it</h2>
     <p>The scripts put each build in a directory of its own, <code>~/.koloq/toolchains/&lt;version&gt;+b&lt;N&gt;/</code>, or <code>runtime-&lt;version&gt;+b&lt;N&gt;/</code> for the runtime. <code>&lt;version&gt;+b&lt;N&gt;</code> is the build's full name, the one <code>--version</code> shows: <code>{full}</code>, for example. A directory that an earlier script named by the version alone is renamed at the next install.</p>
