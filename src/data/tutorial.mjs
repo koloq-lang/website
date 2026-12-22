@@ -22,8 +22,7 @@ export const steps = [
   ['11-where-does-the-time-go', 'Where does the time go', 'Reading your own program.', '`koloq profile` and `koloq prof`: hot functions, lines, the heap.', 20],
   ['12-share-it', 'Share it', 'Dependencies and the manifest.', '`koloq add`, `koloq pack` into a `.kqp`, `kqapp install` on the runtime alone.', 25],
   ['13-with-a-coding-agent', 'With a coding agent', 'Nothing new in the language.', 'The skills for coding agents, and `koloq mcp`.', 10],
-  ['14-working-in-vs-code', 'Working in VS Code', 'Nothing new in the language: a small project of its own, `tally`, from start to profile.', 'The VS Code extension: create a package, build and run it, test, debug, profile.', 20],
-  ['15-where-to-go-next', 'Where to go next', 'What the tutorial leaves out: FFI, reflection, signals, timers and supervision, links between nodes.', 'The guide, the specification, the demonstrations.', 5],
+  ['14-where-to-go-next', 'Where to go next', 'What the tutorial leaves out: FFI, reflection, signals, timers and supervision, links between nodes.', 'The guide, the specification, the demonstrations.', 5],
 ];
 
 // The short path: steps 0 to 5 are enough to write, test, debug and document a program.
