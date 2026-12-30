@@ -6,6 +6,7 @@ import Example from '../components/Example.astro';
 import catalog from '../data/catalog.json';
 import counts from '../data/counts.json';
 import r from '../data/release.json';
+import { kamSite, kamIs } from '../data/kam.mjs';
 const guide = '/docs/latest/lang/guide/';
 // The stage of the release Download offers, from its version: a release candidate, a beta, or a release.
 const stage = /-rc\./.test(r.version) ? 'Release candidate' : /beta/.test(r.version) ? 'Beta' : '';
@@ -162,8 +163,10 @@ Hello, world!</code></pre>
     <div class="wrap">
       <h2>Next: from one core <span class="grad">to many machines</span></h2>
       <p class="intro">Koloq Actor Mesh is coming after 1.0: a runtime, built on Koloq, that will place, supervise and move actors across machines, and resume resident actors on another node after a crash. A call to an actor will be written the same way, local or remote.</p>
+      <p class="intro">Koloq Actor Mesh (KAM) has its own site: {kamIs}. Its first step is for the programs of one machine.</p>
       <div class="buttons">
         <a class="button" href="/mesh/">What Actor Mesh will bring</a>
+        <a class="button" href={kamSite}>The KAM site</a>
       </div>
     </div>
   </section>

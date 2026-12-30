@@ -5,6 +5,7 @@
 // the community's packages once the official index has some.
 import Page from '../layouts/Page.astro';
 import { Content as Wishlist } from '../data/wishlist.md';
+import { kamSite, kamIs } from '../data/kam.mjs';
 ---
 <Page title="Ecosystem — Koloq" description="The libraries Koloq needs, by domain: what the standard library already does, what is missing, and how hard each library would be. Pick one and publish it.">
   <div class="wrap prose doc wide">
@@ -22,6 +23,10 @@ import { Content as Wishlist } from '../data/wishlist.md';
       <div class="card">
         <h4>Community packages</h4>
         <p>The packages of the official index will be listed here, with their authors.</p>
+      </div>
+      <div class="card">
+        <h4>Koloq Actor Mesh</h4>
+        <p>With KAM, {kamIs}: first on one machine, with more machines coming. <a href={kamSite}>The KAM site</a></p>
       </div>
     </div>
     <h2 id="wishlist">Libraries we'd love</h2>
