@@ -4,6 +4,14 @@
 // (written before the cut) shows them as missing and stays out of search engines.
 export const articles = [
   {
+    slug: 'rc3',
+    title: 'Koloq 1.0.0-rc.3, the third release candidate',
+    version: '1.0.0-rc.3',
+    tag: 'b38',
+    date: '2026-12-31',
+    summary: 'Links between nodes get call context, tracing and recovery of a lost node; the standard library gains metrics and lang.vm; kqapp installs an application with its Runtime. The links are not compatible with the earlier release candidates: update every node together.',
+  },
+  {
     slug: 'launch',
     title: 'Introducing Koloq',
     version: '1.0.0-rc.2',

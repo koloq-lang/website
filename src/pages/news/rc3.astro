@@ -1,0 +1,32 @@
+---
+// Copyright (c) 2026 Koloq contributors
+// SPDX-License-Identifier: MIT OR Apache-2.0
+// From the b38 release note.
+import Page from '../../layouts/Page.astro';
+import { articles, ready } from '../../data/news.mjs';
+const a = articles.find((x) => x.slug === 'rc3')!;
+---
+<Page title={`${a.title} — Koloq`} description={a.summary} draft={!ready(a)}>
+  <article class="wrap prose doc news" data-unfinished={ready(a) ? undefined : true}>
+    <p class="when">{a.date || 'Date to come'} · build {a.tag}</p>
+    <h1>{a.title}</h1>
+    <p class="lead">{a.summary}</p>
+
+    <h2 id="compat">Before you update</h2>
+    <ul>
+      <li>The format revision is the one of the previous release candidate (f9): what it built runs on this build, what this build builds does not run on it.</li>
+      <li>The links are not compatible: nodes of this build and of the earlier release candidates no longer understand each other. Update every node together.</li>
+    </ul>
+
+    <h2 id="changes">What changes since the previous release candidate</h2>
+    <ul>
+      <li><strong>Between nodes</strong>: the call context, the call id and the trace cross a link; a call that finds a full mailbox is refused at once with a retry delay; an exception from another node keeps its fields; a node that goes down and comes back is reached again; a node lost is told to whoever watches its actors; a node's identity over TLS is the one its certificate proves.</li>
+      <li><strong>New modules</strong>: <code>metrics</code> and <code>metrics.health</code> give a program its counters, gauges, histograms and its liveness and readiness probes; <code>lang.vm</code> gives its own VM metrics and the names its package declares on the bus.</li>
+      <li><strong>Applications</strong>: <code>kqapp</code> installs the Runtime an application brings, can make a container image, runs a program as a service of the system and exports an application for a machine without Koloq. <code>koloq add bus-actor</code> publishes an actor class without an editor.</li>
+      <li><strong>Terminal and system</strong>: <code>shell.LineReader</code> has the usual editing keys and draws long and multi-line inputs; what is typed ahead is no longer lost; <code>fs.is_private</code>, <code>Child.terminate</code> and <code>sys.user_name()</code> are new or corrected; Windows behaves as POSIX where it differed.</li>
+      <li><strong>Fixes</strong>: maps, tuples and fixed-size arrays cross a link; several races around actors, timers and <code>os.exit</code> are gone; <code>koloq test</code> names the cases and values of a red test.</li>
+      <li><strong>Documentation</strong>: the tutorial has a step on working in VS Code, and the guide an appendix on the extension.</li>
+    </ul>
+    <p>The full list, change by change, is in the release note and the <code>CHANGELOG.md</code> of the release. <a href="/download/">Download</a> it, or see <a href="/install/">Install</a>.</p>
+  </article>
+</Page>
