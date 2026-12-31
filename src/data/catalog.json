@@ -6,11 +6,11 @@
     { "name": "Text and languages", "modules": ["text", "regex", "unicode", "convert", "locale", "i18n"] },
     { "name": "Numbers and collections", "modules": ["math", "bigint", "decimal", "random", "stats", "collections", "iter", "sort", "func", "bytes"] },
     { "name": "Security and identity", "modules": ["crypto", "crypto.cipher", "crypto.jwt", "crypto.kdf", "crypto.pkey", "crypto.sign", "crypto.x509", "hash", "uuid"] },
-    { "name": "System and time", "modules": ["os", "os.signal", "env", "process", "sys", "time", "datetime", "appdata", "config", "resources", "runtime", "kqp", "semver"] },
+    { "name": "System and time", "modules": ["os", "os.signal", "env", "process", "sys", "time", "datetime", "appdata", "config", "resources", "runtime", "kqp", "semver", "metrics", "metrics.health"] },
     { "name": "Command line and terminal", "modules": ["cli", "term", "tui", "shell", "log", "display"] },
     { "name": "Tests", "modules": ["test", "test.bench", "test.clock", "test.fixture"] },
     { "name": "AI and assistants", "modules": ["ai", "ai.acp", "ai.schema", "ai.testing", "mcp"] },
-    { "name": "Language and actors", "modules": ["root", "stdext", "lang.actor", "lang.dynlib", "lang.ffi", "lang.gc", "lang.reflect", "lang.rtti"] }
+    { "name": "Language and actors", "modules": ["root", "stdext", "lang.actor", "lang.dynlib", "lang.ffi", "lang.gc", "lang.reflect", "lang.rtti", "lang.vm"] }
   ],
   "tools": [
     { "name": "koloq", "does": "creates, builds, runs and tests a project, and manages its dependencies" },
