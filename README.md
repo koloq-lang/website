@@ -65,6 +65,23 @@ node scripts/check_demo.mjs [<checkout> <ref>]   # the 28 programs of Why, run; 
 node scripts/check_demo.mjs --falsify            # each falsified result must be refused
 ```
 
+**The Quick card page** offers the card of the toolchain's repository (`doc/quick-card`) as a
+PDF and shows its pages. Its files (`public/quick-card/`, `src/data/quick-card.json`) are
+never edited by hand: they are rebuilt, at each release, once `src/data/release.json` names
+it, with that release's signed kit on the `PATH` (`scripts/ci_toolchain.sh`, or the steps of
+[`scripts/README.md`](scripts/README.md)), then committed:
+
+```bash
+KOLOQ_CARD_FONTS=<Noto Sans's folder> scripts/quick_card.sh <checkout of the toolchain> main
+```
+
+It refuses a `.dev` build or any other release than the site's, and writes nothing when an
+example of the card fails with it: the card then waits for the next release. The card also
+needs [Typst](https://github.com/typst/typst/releases) (0.15.1 built the committed one),
+`pdftotext` or `gs`, and [Noto Sans](https://github.com/notofonts/latin-greek-cyrillic/releases)
+(`NotoSans-v2.015`, its `NotoSans/hinted/ttf`); with other versions, look at the pages again.
+No check fails when the card is older than the release: the page says which version checked it.
+
 **The tutorial is the documentation's**: Start is its index, `src/data/tutorial.mjs`
 its steps, whose pages `check_site.mjs` finds once the documentation is in place.
 
