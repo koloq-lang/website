@@ -9,6 +9,7 @@ The documentation below is the one of the latest release, versioned with the too
 - [Tutorial](https://koloq.org/docs/latest/lang/tutorial/index.html): one application, built step by step, from a first function to an installed package
 - [Why Koloq](https://koloq.org/why/): the language by its code, one feature at a time, each with an example and what it prints
 - [Install](https://koloq.org/install/): the Development Kit or the Runtime, on macOS, Linux and Windows
+- [Quick card](https://koloq.org/quick-card/): the language on three A4 sheets, a PDF
 
 ## Reference
 

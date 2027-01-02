@@ -221,3 +221,9 @@ main { background: var(--glow) no-repeat center top / 100% 44rem; }
 .doc .step { margin-bottom: 1rem; } .doc .step ol li { margin-bottom: 1rem; } .doc .step ol pre { margin-top: .5rem; }
 /* A button whose target does not exist yet (the Actor Mesh beta). */
 .button[aria-disabled="true"], .button[aria-disabled="true"]:hover { display: inline-block; border-style: dashed; color: var(--soft); border-color: var(--border); cursor: default; }
+
+/* The quick card's pages: sheets of paper, light in both themes. */
+.sheets { display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: 1.25rem; }
+.sheets a { display: block; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; box-shadow: var(--shadow); }
+.sheets a:hover { border-color: var(--link); box-shadow: var(--shadow-hover); }
+.sheets img { display: block; width: 100%; height: auto; }

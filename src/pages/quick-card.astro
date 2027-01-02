@@ -1,0 +1,35 @@
+---
+// Copyright (c) 2026 Koloq contributors
+// SPDX-License-Identifier: MIT OR Apache-2.0
+// The PDF, its pages and src/data/quick-card.json are written by scripts/quick_card.sh.
+import Page from '../layouts/Page.astro';
+import card from '../data/quick-card.json';
+const dir = '/quick-card/';
+const size = `${Math.round(card.pdf.size / 1024)} KB`;
+const sources = `https://github.com/koloq-lang/koloq/tree/${card.source}/doc/quick-card`;
+---
+<Page title="Quick card — Koloq" description="The Koloq language on three A4 sheets: a PDF to print and keep beside you, with every listing compiled and run.">
+  <div class="wrap prose doc wide">
+    <h1>Quick <span class="grad">card</span></h1>
+    <p class="lead">The Koloq language on three A4 sheets: six sides in three columns, to print and keep beside you.</p>
+    <div class="buttons">
+      <a class="button main" href={dir + card.pdf.file} download>Download the PDF</a>
+      <a class="button" href={dir + card.pdf.file}>Open it</a>
+    </div>
+    <p class="note">PDF, A4, {size}. Every listing is compiled and run, and every cited error reproduced, with Koloq <code>{card.release}</code>. <a href={sources}>Sources</a></p>
+
+    <h2>What it holds</h2>
+    <ol>
+      {card.topics.map((t) => <li>{t}</li>)}
+    </ol>
+    <p>It ends with how to build and run a program, and the error codes it cites. For the whole language, read <a href="/docs/latest/lang/">the guide</a>; to learn it step by step, <a href="/start/">the tutorial</a>.</p>
+
+    <h2>The pages</h2>
+    <p>Select a page to see it at full size.</p>
+    <div class="sheets">
+      {card.pages.map((p, i) => (
+        <a href={dir + p.file}><img src={dir + p.file} width={p.width} height={p.height} alt={`Page ${i + 1} of ${card.pages.length} of the quick card`} loading="lazy" /></a>
+      ))}
+    </div>
+  </div>
+</Page>

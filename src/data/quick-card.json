@@ -1,0 +1,53 @@
+{
+  "release": "1.0.0-rc.3+b38",
+  "source": "18892f558b2f015275cbc08f32ac71ee41dd047f",
+  "pdf": {
+    "file": "koloq-quick-card.pdf",
+    "size": 387001
+  },
+  "pages": [
+    {
+      "file": "koloq-quick-card-1.png",
+      "width": 1075,
+      "height": 1520
+    },
+    {
+      "file": "koloq-quick-card-2.png",
+      "width": 1075,
+      "height": 1520
+    },
+    {
+      "file": "koloq-quick-card-3.png",
+      "width": 1075,
+      "height": 1520
+    },
+    {
+      "file": "koloq-quick-card-4.png",
+      "width": 1075,
+      "height": 1520
+    },
+    {
+      "file": "koloq-quick-card-5.png",
+      "width": 1075,
+      "height": 1520
+    },
+    {
+      "file": "koloq-quick-card-6.png",
+      "width": 1075,
+      "height": 1520
+    }
+  ],
+  "topics": [
+    "Lexical structure",
+    "Types",
+    "Declarations and scopes",
+    "Expressions and statements",
+    "Functions",
+    "Classes and interfaces",
+    "Exceptions",
+    "Memory: clone, mov, freeze, lifetimes",
+    "Actors",
+    "Modules",
+    "Native interface: lang.ffi"
+  ]
+}

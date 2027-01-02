@@ -22,6 +22,6 @@ const parts = [['short', 'The short path', 'Steps 0 to 5 are enough to write, te
         {steps.slice(from, to).map(([page, name, learn, tool, m]: any) => <li><a href={href(page)}>{name}</a> <span class="time">{time(m)}</span><p set:html={code(learn)} /><p class="tool" set:html={code(tool)} /></li>)}
       </ol>
     </>)}
-    <p>The tutorial is part of the documentation, versioned with the toolchain: <a href={root}>read it there</a>, beside <a href="/docs/latest/lang/">the guide</a>.</p>
+    <p>The tutorial is part of the documentation, versioned with the toolchain: <a href={root}>read it there</a>, beside <a href="/docs/latest/lang/">the guide</a>. To keep the language at hand, print <a href="/quick-card/">the quick card</a>.</p>
   </div>
 </Page>
